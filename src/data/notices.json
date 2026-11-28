@@ -2,7 +2,7 @@
   {
     "id": "app",
     "name": "Besin Matriksi",
-    "version": "1.1.2-beta.77",
+    "version": "1.1.2-beta.78",
     "license": "MIT",
     "text": "MIT License\n\nCopyright (c) 2026 Kaan Savukduran\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
   },
@@ -243,6 +243,13 @@
     "version": "2023, UAE-N-SATIVA",
     "license": "CC BY 4.0",
     "text": "Al Dhaheri et al. (2023). https://doi.org/10.1017/jns.2023.52\nLicence: https://creativecommons.org/licenses/by/4.0/\nTables 2 and 3, ground whole dried Nigella sativa seeds, per 100 g of the sample. Carbohydrate excludes AOAC dietary fiber. Energy was calculated by the authors."
+  },
+  {
+    "id": "study-gl-yu-2020",
+    "name": "Analysis of Nutritional Composition in 23 Kinds of Edible Fungi",
+    "version": "2020, GL-YU-2020",
+    "license": "CC BY 4.0",
+    "text": "Yu et al. (2020). https://doi.org/10.1155/2020/8821315\nLicence: https://creativecommons.org/licenses/by/4.0/\nTable 1, row 6, dried Ganoderma lucidum, per 100 g of the dried sample. Available carbohydrate excludes dietary fiber. The authors report 751 kJ, converted to kcal with 1 kcal = 4.184 kJ."
   },
   {
     "id": "apricot-kuus-tr",

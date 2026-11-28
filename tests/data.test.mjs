@@ -225,7 +225,7 @@ test('USDA FNDDS hazır içecekler: Türk kahvesi ve bitkisel sütlü latte N et
 test("yalnız FDC Foundation'da olan mantarlar (aslan yelesi vb.) F etiketli; Türkiye'ye özgü ölçümsüz besinler açık notla (B119)", () => {
   const lm = DB.foods.find((f) => f.id === 'aslan_yelesi').forms[0];
   assert.ok(lm.v.energy > 0 && lm.v.protein > 0); assert.equal(lm.s.protein, 'F'); assert.ok(lm.usda.fdc);
-  for (const id of ['gemlik_zeytini', 'taflan', 'reishi']) {
+  for (const id of ['gemlik_zeytini', 'taflan']) {
     const f = DB.foods.find((x) => x.id === id); assert.ok(f, id); assert.deepEqual(f.forms[0].v, {}); assert.ok(f.forms[0].unavailable);
   }
   const pk = DB.foods.find((f) => f.id === 'patates_kizartmasi');

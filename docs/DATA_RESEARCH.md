@@ -244,3 +244,9 @@ Küratörlü katalogda 70 biçime 135 kaynaklı hücre eklendi. Başlangıç kay
 - **Ağırlık temeli ve lisans.** Sade Türk kahvesinde doğrulanan çalışma hacim üzerinden raporlanıyor. Jaggery için IFCT’nin ürün içinde dağıtım izni doğrulanmadı.
 
 Bu sayım tablodaki veri bulunurluğunu ölçer. Bir hücrenin boş olması bileşenin o besinde bulunduğunu ya da ölçümün her besin için yapılması gerektiğini göstermez. Parti bazlı bulaşanlar ve tespit sınırının altındaki değerler genel profilin sıfırı sayılmaz.
+
+## B273 kurutulmuş reishi ölçümü
+
+Yu ve ark. Tablo 1, 6. satırdaki kurutulmuş *Ganoderma lucidum* örneğini 100 g başına raporladı. Kataloğa su 15,51 g, kül 3,85 g, protein 9,31 g, yağ 0,59 g, toplam diyet lifi 70,2 g ve lif hariç karbonhidrat 0,54 g eklendi. Yazarların hesapladığı 751 kJ enerji 179,49 kcal olarak da gösterilir. Kaynak çalışmada kullanılan kurutulmuş örneğe aittir. Çay ve ekstre için ayrı analiz gerekir. [Yu ve ark., 2020, CC BY 4.0](https://doi.org/10.1155/2020/8821315)
+
+B272 ile birlikte 71 biçime 143 sayısal alan eklendi. Tamamen boş biçim sayısı 32’den 24’e düştü. B272 listesindeki reishi dışında kalan gerekçeler geçerlidir. Güncel biçim envanteri `node scripts/report-data-gaps.mjs` ile üretilebilir.

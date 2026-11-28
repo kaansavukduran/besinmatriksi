@@ -1,5 +1,5 @@
 Besin Matriksi
-Version: 1.1.2-beta.77
+Version: 1.1.2-beta.78
 License: MIT
 
 MIT License
@@ -1227,6 +1227,16 @@ License: CC BY 4.0
 Al Dhaheri et al. (2023). https://doi.org/10.1017/jns.2023.52
 Licence: https://creativecommons.org/licenses/by/4.0/
 Tables 2 and 3, ground whole dried Nigella sativa seeds, per 100 g of the sample. Carbohydrate excludes AOAC dietary fiber. Energy was calculated by the authors.
+
+========================================
+
+Analysis of Nutritional Composition in 23 Kinds of Edible Fungi
+Version: 2020, GL-YU-2020
+License: CC BY 4.0
+
+Yu et al. (2020). https://doi.org/10.1155/2020/8821315
+Licence: https://creativecommons.org/licenses/by/4.0/
+Table 1, row 6, dried Ganoderma lucidum, per 100 g of the dried sample. Available carbohydrate excludes dietary fiber. The authors report 751 kJ, converted to kcal with 1 kcal = 4.184 kJ.
 
 ========================================
 

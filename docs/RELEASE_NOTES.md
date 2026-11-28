@@ -1,4 +1,11 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 77
+# 🫐 Besin Matriksi 1.1.2 Beta 78
+
+- Kurutulmuş reishi mantarına sekiz kaynaklı alan eklendi. 100 g örnekte 70,2 g toplam diyet lifi ve 9,31 g protein ölçüldü.
+- Son iki güncellemede 71 tüketim biçimine 143 sayısal alan eklendi. Tamamen boş biçim sayısı 24'e düştü.
+
+[Reishi ölçümü ve kapsam](DATA_RESEARCH.md#b273-kurutulmuş-reishi-ölçümü)
+
+## Beta 77
 
 - 70 tüketim biçiminde 135 alan kaynaklı veriyle tamamlandı.
 - Üzüm pekmezi, sumak, kanlıca mantarı, Seylan tarçını, çörek otu, ristretto ve lungo için araştırma verileri eklendi.

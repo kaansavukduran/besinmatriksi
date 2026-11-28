@@ -62,3 +62,16 @@ test('B272 records the study and aggregates only measured fields', () => {
   assert.equal(total.v.energy, 19);
   assert.equal(total.cov.energy, 1);
 });
+
+test('B273 matches dried reishi and preserves available carbohydrate as reported', () => {
+  const reishi = find('reishi', 'kurutulmus');
+  assert.equal(reishi.study.id, 'GL-YU-2020');
+  assert.equal(reishi.study.url, 'https://doi.org/10.1155/2020/8821315');
+  assert.equal(reishi.v.energy_kj, 751);
+  assert.equal(reishi.v.energy, 179.49);
+  assert.equal(reishi.v.carb_avail, 0.54);
+  assert.equal(reishi.v.carb, undefined);
+  assert.equal(reishi.v.fiber, 70.2);
+  assert.equal(reishi.s.fiber, 'S');
+  assert.equal(scaleItem(reishi, 50).v.fiber, 35.1);
+});

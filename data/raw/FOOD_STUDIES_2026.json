@@ -94,5 +94,24 @@
       "na": 23.62,
       "p": 649.15
     }
+  },
+  {
+    "id": "GL-YU-2020",
+    "author": "Yu et al.",
+    "year": 2020,
+    "url": "https://doi.org/10.1155/2020/8821315",
+    "licence": "CC BY 4.0",
+    "title": "Analysis of Nutritional Composition in 23 Kinds of Edible Fungi",
+    "basis": "Table 1, row 6, dried Ganoderma lucidum, per 100 g of the dried sample. Available carbohydrate excludes dietary fiber. The authors report 751 kJ, converted to kcal with 1 kcal = 4.184 kJ.",
+    "values": {
+      "water": 15.51,
+      "ash": 3.85,
+      "protein": 9.31,
+      "fat": 0.59,
+      "fiber": 70.2,
+      "carb_avail": 0.54,
+      "energy_kj": 751,
+      "energy": 179.49
+    }
   }
 ]

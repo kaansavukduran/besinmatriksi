@@ -1560,3 +1560,9 @@
 - Taban `main/6a07e02`. Küratörlü katalogda 70 mevcut tüketim biçimine 135 değer eklendi. Tamamen boş biçim 32 → 25. Önceki sayılar, kaynak etiketleri ve biçim indeksleri karşılaştırmada eşleşti. [Doğrulanan kaynaklar ve kalan boşluklar](../docs/DATA_RESEARCH.md#b272-katalogda-eksik-bileşenlerin-taranması).
 - `npm run data`, `npm test`, `npm run build`, `node scripts/check-bundle.mjs dist` ve `npm run build:single` yerelde geçti. Frida kaynak kimliği, molibden tarif katkısı, pekmez ayrıntısı ve ristretto kafeini Türkçe telefon ve İngilizce masaüstü Chromium akışında, çevrimdışı yeniden açılışla sınandı.
 - Sonraki veri kontrolü, 25 boş biçimde uygun lisanslı yenebilir ağırlık kayıtlarının araştırılmasıdır. Önceki cihaz denetimi ayrıca durum kaydındaki sırada sürer.
+
+## B273 · Kurutulmuş reishi · 28 Kasım 2026
+
+- B272 (`10b1b8e`) GitHub Pages ve Cloudflare Pages üzerinde Türkçe telefon ve İngilizce masaüstü Chromium akışlarında doğrulandı. İki sitede molibden kaynağı, tarif katkısı, pekmez, ristretto ve çevrimdışı yeniden açılış geçti.
+- Kurutulmuş reishiye sekiz alan eklendi. Toplam 143 yeni sayısal alan, 71 biçim ve 24 tamamen boş biçim. B271'e göre mevcut sayısal değerler, kaynak etiketleri ve biçim sırası karşılaştırıldı. İki katalog için 9.078 biçimin veri boşluğu raporlandı. [Ölçüm](../docs/DATA_RESEARCH.md#b273-kurutulmuş-reishi-ölçümü)
+- `npm test`, PWA derlemesi, paket bütçesi, tek HTML ve yerel Chromium akışları geçti. İki dilde reishi kaynağı ile toplam diyet lifi açıldı. Çevrimdışı yeniden açılış ve diğer yeni kaynaklar tekrar sınandı.

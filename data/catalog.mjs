@@ -517,7 +517,7 @@ export const FOODS = [
   F('kavak_mantari', 'Kavak mantarı (pioppino)', 'pioppino mushroom', 'mantar', [['cig', 'F100265', null]]),
   F('kanlica', 'Kanlıca / çıntar mantarı (Lactarius deliciosus)', 'saffron milk cap', 'mantar', [['cig', 'SLD-FRESH-CAPS', null]], { note: "Araştırmada çiğ kanlıca mantarının yalnız şapkası analiz edildi. Yalnız uzmanca tanınmış mantarları tüketin; zehirli benzerleri vardır." }),
   F('yumurta_mantari', 'Yumurta mantarı (Amanita caesarea)', 'caesar’s mushroom', 'mantar', [['cig', null, null]], { unavailable: "Bu yabani mantar için USDA SR28 / FoodData Central'da ölçülmüş kayıt yok. Yalnız uzmanca tanınmış mantarları tüketin; zehirli benzerleri vardır. Etiketli/ölçülmüş bir ürünün değerleriyle “Kendi besinlerim”den ekleyebilirsin." }),
-  F('reishi', 'Reishi (Ganoderma)', 'reishi', 'mantar', [['kurutulmus', null, null]], { unavailable: "Reishi (Ganoderma) genelde kurutulmuş dilim, çay ya da ekstre olarak kullanılır; USDA SR28 / FoodData Central'da besin bileşim kaydı yok. Takviye/ekstre içeriği ürüne göre çok değişir; etiketten ekle. Kan sulandırıcı vb. ilaç kullananlar hekimine danışmalı." }),
+  F('reishi', 'Reishi (Ganoderma)', 'reishi', 'mantar', [['kurutulmus', 'SGL-YU-2020', null]], { note: "Kurutulmuş Ganoderma lucidum örneğinin ölçümü. Reishi çayı ve ekstrelerinin bileşimi farklıdır. Kan sulandırıcı vb. ilaç kullananlar hekimine danışmalı." }),
   // B119 (2026-11-13): hayvansal kategoriler — Kaan'ın isteğiyle zenginleştirildi (USDA SR28)
   F('keci_sutu', 'Keçi sütü', 'goat milk', 'sut', [['icecek', '01106', null, 'Süt']], { allergens: ['sut'] }),
   F('koyun_sutu', 'Koyun sütü', 'sheep milk', 'sut', [['icecek', '01109', null, 'Süt']], { allergens: ['sut'] }),
