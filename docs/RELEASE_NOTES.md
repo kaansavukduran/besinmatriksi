@@ -1,4 +1,11 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 78
+# 🫐 Besin Matriksi 1.1.2 Beta 79
+
+- Demlenmiş rooibos ve nane çayı için BLS 4.0'dan sekizer ölçülmüş mineral eklendi. Kaynak kartından ilgili tablo satırına ulaşılabilir.
+- Bu veri çalışmasında 73 tüketim biçimine 159 sayısal alan eklendi. Tamamen boş biçim sayısı 22'ye düştü.
+
+[Demleme ölçümleri ve kalan boşluklar](DATA_RESEARCH.md#b274-rooibos-ve-nane-demlemesindeki-mineraller)
+
+## Beta 78
 
 - Kurutulmuş reishi mantarına sekiz kaynaklı alan eklendi. 100 g örnekte 70,2 g toplam diyet lifi ve 9,31 g protein ölçüldü.
 - Son iki güncellemede 71 tüketim biçimine 143 sayısal alan eklendi. Tamamen boş biçim sayısı 24'e düştü.

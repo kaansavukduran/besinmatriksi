@@ -1566,3 +1566,10 @@
 - B272 (`10b1b8e`) GitHub Pages ve Cloudflare Pages üzerinde Türkçe telefon ve İngilizce masaüstü Chromium akışlarında doğrulandı. İki sitede molibden kaynağı, tarif katkısı, pekmez, ristretto ve çevrimdışı yeniden açılış geçti.
 - Kurutulmuş reishiye sekiz alan eklendi. Toplam 143 yeni sayısal alan, 71 biçim ve 24 tamamen boş biçim. B271'e göre mevcut sayısal değerler, kaynak etiketleri ve biçim sırası karşılaştırıldı. İki katalog için 9.078 biçimin veri boşluğu raporlandı. [Ölçüm](../docs/DATA_RESEARCH.md#b273-kurutulmuş-reishi-ölçümü)
 - `npm test`, PWA derlemesi, paket bütçesi, tek HTML ve yerel Chromium akışları geçti. İki dilde reishi kaynağı ile toplam diyet lifi açıldı. Çevrimdışı yeniden açılış ve diğer yeni kaynaklar tekrar sınandı.
+
+## B274 · BLS demleme ölçümleri · 28 Kasım 2026
+
+- B273 (`776b816`) GitHub Pages ve Cloudflare Pages üzerinde Türkçe telefon ve İngilizce masaüstü Chromium akışlarında doğrulandı. Kurutulmuş reishi, kaynak bağlantısı ve çevrimdışı yeniden açılış geçti.
+- BLS 4.0 kaynak sayfalarıyla karşılaştırılan 16 mineral değeri demlenmiş nane ve rooibosa eklendi. B271'e göre 73 biçimde 159 yeni alan ve 22 tamamen boş biçim. [Kaynaklar ve boşluklar](../docs/DATA_RESEARCH.md#b274-rooibos-ve-nane-demlemesindeki-mineraller)
+- B272 CI, Bilgi ekranında İngilizce kaynak özetinin Türkçeye döndüğünü yakaladı. İki dilin özetleri katalogda tutuluyor. B051 ve B171 dört Chromium denemesinde geçti. Yerel Chromium, Firefox ve WebKit'te Türkçe ve İngilizce yeni kaynaklar ile çevrimdışı yeniden açılış geçti.
+- Yeniden üretimde katalog özetleri eşleşti. 39 lisans bildirimi doğrulandı. Birim testleri, web ve tek HTML derlemeleri ile paket bütçesi geçti.

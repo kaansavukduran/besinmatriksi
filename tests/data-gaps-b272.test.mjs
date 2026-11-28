@@ -75,3 +75,20 @@ test('B273 matches dried reishi and preserves available carbohydrate as reported
   assert.equal(reishi.s.fiber, 'S');
   assert.equal(scaleItem(reishi, 50).v.fiber, 35.1);
 });
+
+test('B274 matches brewed peppermint and rooibos to their own measured BLS minerals', () => {
+  for (const [foodId, recordId, potassium, manganese] of [
+    ['nane_cayi', 'BLS-N721000', 14.4, 0.0182],
+    ['rooibos_cayi', 'BLS-N601000', 1.81, 0.0271],
+  ]) {
+    const tea = find(foodId, 'demleme');
+    assert.equal(tea.study.id, recordId);
+    assert.equal(tea.usda, null);
+    assert.equal(tea.v.k, potassium);
+    assert.equal(tea.v.mn, manganese);
+    assert.equal(tea.s.mn, 'S');
+    assert.equal(tea.v.iodine, undefined);
+    assert.equal(tea.v.energy, undefined);
+    assert.equal(Object.keys(tea.v).length, 8);
+  }
+});

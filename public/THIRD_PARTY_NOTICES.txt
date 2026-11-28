@@ -1,5 +1,5 @@
 Besin Matriksi
-Version: 1.1.2-beta.78
+Version: 1.1.2-beta.79
 License: MIT
 
 MIT License
@@ -1237,6 +1237,26 @@ License: CC BY 4.0
 Yu et al. (2020). https://doi.org/10.1155/2020/8821315
 Licence: https://creativecommons.org/licenses/by/4.0/
 Table 1, row 6, dried Ganoderma lucidum, per 100 g of the dried sample. Available carbohydrate excludes dietary fiber. The authors report 751 kJ, converted to kcal with 1 kcal = 4.184 kJ.
+
+========================================
+
+German Food Composition Database (BLS 4.0): Brewed rooibos tea
+Version: 2025, BLS-N601000
+License: CC BY 4.0
+
+Max Rubner-Institut (2025). https://www.blsdb.de/food?foodId=38706
+Licence: https://creativecommons.org/licenses/by/4.0/
+N601000, beverage as prepared, per 100 g edible portion. Positive concentrations marked Analyse. Manganese converted from µg to mg. Iodide excluded from the total iodine field. Dataset DOI: https://doi.org/10.25826/Data20251217-134202-0
+
+========================================
+
+German Food Composition Database (BLS 4.0): Brewed peppermint tea
+Version: 2025, BLS-N721000
+License: CC BY 4.0
+
+Max Rubner-Institut (2025). https://www.blsdb.de/food?foodId=39031
+Licence: https://creativecommons.org/licenses/by/4.0/
+N721000, peppermint tea as prepared, per 100 g edible portion. Positive concentrations marked Analyse. Manganese converted from µg to mg. Iodide excluded from the total iodine field. Dataset DOI: https://doi.org/10.25826/Data20251217-134202-0
 
 ========================================
 

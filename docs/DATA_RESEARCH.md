@@ -249,4 +249,10 @@ Bu sayım tablodaki veri bulunurluğunu ölçer. Bir hücrenin boş olması bile
 
 Yu ve ark. Tablo 1, 6. satırdaki kurutulmuş *Ganoderma lucidum* örneğini 100 g başına raporladı. Kataloğa su 15,51 g, kül 3,85 g, protein 9,31 g, yağ 0,59 g, toplam diyet lifi 70,2 g ve lif hariç karbonhidrat 0,54 g eklendi. Yazarların hesapladığı 751 kJ enerji 179,49 kcal olarak da gösterilir. Kaynak çalışmada kullanılan kurutulmuş örneğe aittir. Çay ve ekstre için ayrı analiz gerekir. [Yu ve ark., 2020, CC BY 4.0](https://doi.org/10.1155/2020/8821315)
 
-B272 ile birlikte 71 biçime 143 sayısal alan eklendi. Tamamen boş biçim sayısı 32’den 24’e düştü. B272 listesindeki reishi dışında kalan gerekçeler geçerlidir. Güncel biçim envanteri `node scripts/report-data-gaps.mjs` ile üretilebilir.
+B272 ile birlikte 71 biçime 143 sayısal alan eklendi. B273 sonunda tamamen boş biçim sayısı 24'tü.
+
+## B274 rooibos ve nane demlemesindeki mineraller
+
+Max Rubner-Institut BLS 4.0 veri tabanındaki `N601000` (rooibos) ve `N721000` (biber nanesi) için 100 g hazır demlemede analizle bulunan sekizer mineral alındı. Rooibos kaydı 1,81 mg potasyum ve 5 mg kalsiyum bildiriyor. Nane çayı kaydı 14,4 mg potasyum ve 7,4 mg kalsiyum bildiriyor. Kaynaktaki manganez µg'dan mg'a çevrildi. İzler, varsayılan veya hesaplanan sıfırlar ve miktarı bilinmeyen alanlar boş bırakıldı. İyodür için ayrı ölçüm var. Toplam iyot satırı için toplamı bildiren bir ölçüm gerekir. [BLS 4.0, CC BY 4.0](https://doi.org/10.25826/Data20251217-134202-0) · [N601000](https://www.blsdb.de/food?foodId=38706) · [N721000](https://www.blsdb.de/food?foodId=39031)
+
+B272–B274 toplamı 73 tüketim biçiminde 159 sayısal alan. 22 biçim tamamen boş. B272 listesindeki reishi, nane ve rooibos dışında kalan gerekçeler geçerlidir. Ihlamur ve adaçayı için incelenen demleme çalışması değerleri 200 mL başına bildirir. BLS kuru çilek verileri ölçeklendirme yöntemiyle tahmin edilmiştir. [Bitki çayı çalışması](https://dergipark.org.tr/en/pub/ngumuh/article/525995) · [BLS kuru çilek kaydı](https://www.blsdb.de/food?foodId=39748)

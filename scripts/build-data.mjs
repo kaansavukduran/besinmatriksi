@@ -439,7 +439,10 @@ for (const food of FOODS) {
     let usda = null, ic = null, cofidCode = null, iodineSource = null, ciqualSource = null, fridaSource = null;
     if (ndb?.startsWith('S')) {
       const record = research.get(ndb.slice(1));
-      if (!record || new URL(record.url).origin !== 'https://doi.org') throw new Error('Araştırma kaydı yok: ' + ndb);
+      if (!record) throw new Error('Araştırma kaydı yok: ' + ndb);
+      const reference = new URL(record.url);
+      const isBlsRecord = reference.origin === 'https://www.blsdb.de' && reference.pathname === '/food' && /^\d+$/.test(reference.searchParams.get('foodId') ?? '');
+      if (reference.origin !== 'https://doi.org' && !isBlsRecord) throw new Error('Araştırma kaynağı geçersiz: ' + ndb);
       const { id, author, year, url, values } = record;
       for (const [nutrient, amount] of Object.entries(values)) {
         if (!NUTRIENT_BY_KEY[nutrient] || !Number.isFinite(amount) || amount <= 0) {
@@ -684,7 +687,8 @@ for (const fm of allForms) {
   if (fm.usda?.fndds) fnddsForms++;
 }
 const meta = {
-  sources: 'USDA SR28 (2015) tam ASCII; USDA FoodData Central Foundation Foods (2026); USDA Flavonoid 3.3 (2018); USDA İzoflavon 2.1 (2015); USDA SR Legacy (2018); USDA İyot 4.0 (2024); USDA Kolin 2 (2008); USDA Proantosiyanidin 2.1 (2018); USDA Pürin 3 (2026); UK CoFID 2021 (boşluk doldurma); Matvaretabellen (CC BY 4.0); Anses–Ciqual 2025 ve DTU Frida 5.5 (CC BY 4.0)',
+  sources: 'USDA SR28 (2015) tam ASCII; USDA FoodData Central Foundation Foods (2026); USDA Flavonoid 3.3 (2018); USDA İzoflavon 2.1 (2015); USDA SR Legacy (2018); USDA İyot 4.0 (2024); USDA Kolin 2 (2008); USDA Proantosiyanidin 2.1 (2018); USDA Pürin 3 (2026); UK CoFID 2021 (boşluk doldurma); Matvaretabellen, Anses–Ciqual 2025, DTU Frida 5.5 ve BLS 4.0 (CC BY 4.0)',
+  sourcesEn: 'USDA SR28 (2015) full ASCII; USDA FoodData Central Foundation Foods (2026); USDA Flavonoid 3.3 (2018); USDA Isoflavone 2.1 (2015); USDA SR Legacy (2018); USDA Iodine 4.0 (2024); USDA Choline 2 (2008); USDA Proanthocyanidin 2.1 (2018); USDA Purine 3 (2026); UK CoFID 2021 (gap filling); Matvaretabellen, Anses–Ciqual 2025, DTU Frida 5.5 and BLS 4.0 (CC BY 4.0)',
   dataPolicy: 'USDA public domain / CC0; IFCT ve IFCT tabanlı tahminler dağıtıma dahil değil',
   unavailableForms: allForms.filter((f) => f.unavailable).length,
   curated: foods.length,

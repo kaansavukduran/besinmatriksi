@@ -31,7 +31,7 @@ test('B151 beverages collect coffee, cold coffee, tea, milks and juices without 
  for(const g of DRINK_GROUPS)assert.ok(EN_CATEGORIES[g.id],g.id);
 });
 test('B151 brewed herbal identities do not reuse spice/generic tea measurements; measured zero stays measured',()=>{
- for(const id of ['adacayi_demleme','ihlamur_cayi','nane_cayi','rooibos_cayi']){const fm=food(id).forms[0];assert.deepEqual(fm.v,{});assert.equal(fm.usda,null);assert.ok(fm.unavailable);}
+ for(const id of ['adacayi_demleme','ihlamur_cayi']){const fm=food(id).forms[0];assert.deepEqual(fm.v,{});assert.equal(fm.usda,null);assert.ok(fm.unavailable);}
  assert.ok(food('adacayi').forms[0].v.energy>100);assert.ok(food('bitki_cayi').forms[0].usda.ndb);
  assert.equal(food('soguk_yesil_cay').forms[0].v.energy,0);assert.equal(food('soguk_yesil_cay').forms[0].s.energy,'u');
  for(const id of ['sicak_cikolata','buzlu_cay_limonlu','soguk_yesil_cay','limonata'])assert.ok(food(id).forms[0].usda.ndb);

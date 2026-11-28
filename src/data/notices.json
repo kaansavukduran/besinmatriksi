@@ -2,7 +2,7 @@
   {
     "id": "app",
     "name": "Besin Matriksi",
-    "version": "1.1.2-beta.78",
+    "version": "1.1.2-beta.79",
     "license": "MIT",
     "text": "MIT License\n\nCopyright (c) 2026 Kaan Savukduran\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
   },
@@ -250,6 +250,20 @@
     "version": "2020, GL-YU-2020",
     "license": "CC BY 4.0",
     "text": "Yu et al. (2020). https://doi.org/10.1155/2020/8821315\nLicence: https://creativecommons.org/licenses/by/4.0/\nTable 1, row 6, dried Ganoderma lucidum, per 100 g of the dried sample. Available carbohydrate excludes dietary fiber. The authors report 751 kJ, converted to kcal with 1 kcal = 4.184 kJ."
+  },
+  {
+    "id": "study-bls-n601000",
+    "name": "German Food Composition Database (BLS 4.0): Brewed rooibos tea",
+    "version": "2025, BLS-N601000",
+    "license": "CC BY 4.0",
+    "text": "Max Rubner-Institut (2025). https://www.blsdb.de/food?foodId=38706\nLicence: https://creativecommons.org/licenses/by/4.0/\nN601000, beverage as prepared, per 100 g edible portion. Positive concentrations marked Analyse. Manganese converted from µg to mg. Iodide excluded from the total iodine field. Dataset DOI: https://doi.org/10.25826/Data20251217-134202-0"
+  },
+  {
+    "id": "study-bls-n721000",
+    "name": "German Food Composition Database (BLS 4.0): Brewed peppermint tea",
+    "version": "2025, BLS-N721000",
+    "license": "CC BY 4.0",
+    "text": "Max Rubner-Institut (2025). https://www.blsdb.de/food?foodId=39031\nLicence: https://creativecommons.org/licenses/by/4.0/\nN721000, peppermint tea as prepared, per 100 g edible portion. Positive concentrations marked Analyse. Manganese converted from µg to mg. Iodide excluded from the total iodine field. Dataset DOI: https://doi.org/10.25826/Data20251217-134202-0"
   },
   {
     "id": "apricot-kuus-tr",

@@ -113,5 +113,25 @@
       "energy_kj": 751,
       "energy": 179.49
     }
+  },
+  {
+    "id": "BLS-N601000",
+    "author": "Max Rubner-Institut",
+    "year": 2025,
+    "url": "https://www.blsdb.de/food?foodId=38706",
+    "licence": "CC BY 4.0",
+    "title": "German Food Composition Database (BLS 4.0): Brewed rooibos tea",
+    "basis": "N601000, beverage as prepared, per 100 g edible portion. Positive concentrations marked Analyse. Manganese converted from µg to mg. Iodide excluded from the total iodine field. Dataset DOI: https://doi.org/10.25826/Data20251217-134202-0",
+    "values": {"na":2,"k":1.81,"ca":5,"mg":1.42,"p":0.2,"fe":0.007,"zn":0.0123,"mn":0.0271}
+  },
+  {
+    "id": "BLS-N721000",
+    "author": "Max Rubner-Institut",
+    "year": 2025,
+    "url": "https://www.blsdb.de/food?foodId=39031",
+    "licence": "CC BY 4.0",
+    "title": "German Food Composition Database (BLS 4.0): Brewed peppermint tea",
+    "basis": "N721000, peppermint tea as prepared, per 100 g edible portion. Positive concentrations marked Analyse. Manganese converted from µg to mg. Iodide excluded from the total iodine field. Dataset DOI: https://doi.org/10.25826/Data20251217-134202-0",
+    "values": {"na":2.9,"k":14.4,"ca":7.4,"mg":2.9,"p":0.8,"fe":0.006,"zn":0.0171,"mn":0.0182}
   }
 ]

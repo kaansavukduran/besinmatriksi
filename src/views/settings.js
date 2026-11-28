@@ -2,7 +2,7 @@ import { plateIllustration } from '../kitchen-art.js';
 // B225: Ayarlar ve Bilgi sekmeleri app.js'ten ayrıldı; davranış aynı
 import { S } from '../state.js';
 import { esc, fmtNum } from '../util.js';
-import { L, t as tr } from '../i18n.js';
+import { getLanguage, L, t as tr } from '../i18n.js';
 import { withSettingsToc } from '../settings-toc.js';
 import { renderAppearance, settingSlider } from '../appearance.js';
 import { THEMES, ACCENTS } from '../store.js';
@@ -151,7 +151,7 @@ export function renderAbout() {
     ${S.settings.emoji ? plateIllustration : ''}
     <h1>Besin Matriksi</h1>
     <p>${L("Çevrimdışı çalışan, ayrıntılı besin bileşimi gezgini ve tarif hesaplayıcı. Bitkisel besinler ağırlıklı; hayvansal besinler ayrı kategorilerde ve etiketli (Ayarlar'dan gizlenebilir). İnternet bağlantısı gerekmez; hiçbir veri cihazdan çıkmaz.")}</p>
-    <p class="hint">${L("Sürüm {v} · veri: {src} · {n} küratörlü besin / {f} biçim.", { v: esc(window.__APP_VERSION__ || ''), src: esc(L(META.sources)), n: META.curated, f: META.forms })}</p>
+    <p class="hint">${L("Sürüm {v} · veri: {src} · {n} küratörlü besin / {f} biçim.", { v: esc(window.__APP_VERSION__ || ''), src: esc(getLanguage() === 'en' ? META.sourcesEn : META.sources), n: META.curated, f: META.forms })}</p>
     ${META.recipeEstimatedForms != null ? `<p class="hint">${L("Kapsam özeti: {r} tarif hesabı (tahmin) biçimi, {u} verisiz biçim, {z} varsayılan sıfır hücresi, {e} geniş katalog kaydı.", { r: fmtNum(META.recipeEstimatedForms), u: fmtNum(META.unavailableForms), z: fmtNum(META.assumedZeroCells || 0), e: fmtNum(META.ext) })}</p>` : ''}
     <h3>${L("Veri dürüstlüğü")}</h3>
     <ul>
