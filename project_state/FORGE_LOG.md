@@ -1554,3 +1554,9 @@
 - `e737617` main'e ve çalışma dalına gönderildi (Kaan onayı). CI 45768379018: "Tarayıcı uyumu" (Firefox, Safari/WebKit, iPhone, iPad) **yeşil**: `first-use.spec.mjs:37` artık geçiyor (D4 doğrulandı). Kalan kararsızlar: B186 (iPhone, iPad) ve `b252-ux.spec.mjs:78` (iPhone), yeniden denemede geçti.
 - Chromium "test" işi kırmızı: `micro-catalog.spec.mjs:205` (B142). Kök neden B270'teki `#foodlist .foods { content-visibility: auto }`: tek sonuç ekran dışında kalınca grup çizilmiyor, `innerText` boş dönüyor (ad "" okunuyor). Uygulama kodu `innerText` kullanmıyor; kullanıcı kaydırınca öğe çiziliyor. Ama çizime bağlı ölçümler ekran dışında farklılaşıyor ve kazanç küçüktü (4× CPU ~25 ms). Test esnetilmedi; optimizasyon ve testi geri alındı. Paket bütçesi ve D1–D4 kalır.
 - Kanıt: `npm test` 368/368; build + build:single; bütçe ilk yük 461,6 / 580 KB; micro-catalog + ux-flow + first-use 36/36; Playwright Chromium tam koşu 437/437.
+
+## B272 · Katalog boşlukları · 28 Kasım 2026
+
+- Taban `main/6a07e02`. Küratörlü katalogda 70 mevcut tüketim biçimine 135 değer eklendi. Tamamen boş biçim 32 → 25. Önceki sayılar, kaynak etiketleri ve biçim indeksleri karşılaştırmada eşleşti. [Doğrulanan kaynaklar ve kalan boşluklar](../docs/DATA_RESEARCH.md#b272-katalogda-eksik-bileşenlerin-taranması).
+- `npm run data`, `npm test`, `npm run build`, `node scripts/check-bundle.mjs dist` ve `npm run build:single` yerelde geçti. Frida kaynak kimliği, molibden tarif katkısı, pekmez ayrıntısı ve ristretto kafeini Türkçe telefon ve İngilizce masaüstü Chromium akışında, çevrimdışı yeniden açılışla sınandı.
+- Sonraki veri kontrolü, 25 boş biçimde uygun lisanslı yenebilir ağırlık kayıtlarının araştırılmasıdır. Önceki cihaz denetimi ayrıca durum kaydındaki sırada sürer.

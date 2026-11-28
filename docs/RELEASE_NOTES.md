@@ -1,4 +1,12 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 76
+# 🫐 Besin Matriksi 1.1.2 Beta 77
+
+- 70 tüketim biçiminde 135 alan kaynaklı veriyle tamamlandı.
+- Üzüm pekmezi, sumak, kanlıca mantarı, Seylan tarçını, çörek otu, ristretto ve lungo için araştırma verileri eklendi.
+- İyot, biyotin, molibden, klorür ve K2 boşlukları Frida ve Ciqual kayıtlarıyla azaltıldı.
+
+[Kapsam tablosu ve kaynaklar](DATA_RESEARCH.md#b272-katalogda-eksik-bileşenlerin-taranması)
+
+## Beta 76
 
 - Gün kurusu kayısıya Türkiye kökenli kükürtsüz örnekten 28 bileşen eklendi. Protein, yağ, ölçülen şekerler, amino asitler, mineraller ve C vitamini ayrıntıda görülebilir.
 - Çalışmada bildirilmeyen enerji ve toplam diyet lifi açık veri boşluğu olarak gösterilir.

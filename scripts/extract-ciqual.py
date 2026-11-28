@@ -32,9 +32,49 @@ profiles = {
     '11069': 'Sage, fresh',
     '18316': 'Water kefir or Tibicos, prepacked',
 }
-chloride_matches = {
-    '20057': ('brokoli/cig', 'Broccoli, raw'),
-    '20059': ('ispanak/cig', 'Spinach, raw'),
+supplement_matches = {
+    '20057': ('brokoli/cig', 'Broccoli, raw', ('chloride',)),
+    '20059': ('ispanak/cig', 'Spinach, raw', ('chloride',)),
+    '13007': ('frenk_uzumu/cig', 'Black currant, raw', ('iodine',)),
+    '13020': ('bektasi/cig', 'Gooseberry, raw', ('iodine',)),
+    '13126': ('murver/cig', 'Elderberry, berries, raw', ('iodine',)),
+    '53100': ('plantain/cig', 'Plantain banana, raw', ('iodine',)),
+    '13054': ('karambola/cig', 'Carambola, flesh and skin, raw', ('iodine',)),
+    '13056': ('cerimoya/cig', 'Cherimoya, flesh without skin, raw', ('iodine',)),
+    '20116': ('lahana/cig', 'White cabbage, raw', ('chloride',)),
+    '20052': ('enginar/cig', 'Artichoke, globe, raw', ('iodine',)),
+    '20065': ('alabas/cig', 'Kohlrabi, raw', ('iodine',)),
+    '20171': ('marul/cig', 'Cos or romaine lettuce, raw', ('chloride', 'iodine')),
+    '20127': ('semizotu/cig', 'Purslane, leaf, raw', ('iodine',)),
+    '20199': ('tere/cig', 'Garden cress, raw', ('iodine',)),
+    '20022': ('su_teresi/cig', 'Watercress, raw', ('iodine',)),
+    '20038': ('karahindiba/cig', 'Dandelion, raw', ('iodine',)),
+    '20196': ('yer_elmasi/cig', 'Jerusalem artichoke, raw', ('iodine',)),
+    '20181': ('yaban_havucu/cig', 'Parsnip, raw', ('iodine',)),
+    '20201': ('isvec_salgami/cig', 'Rutabaga or Swede, raw', ('iodine',)),
+    '9690': ('bulgur/kuru', 'Wheat, bulgur, raw', ('iodine',)),
+    '9610': ('irmik/toz', 'Durum wheat semolina, raw', ('iodine',)),
+    '9322': ('arpa_inci/pismis', 'Pearled barley, boiled/cooked in water, no added salt', ('iodine',)),
+    '9390': ('cavdar/kuru', 'Rye, wholegrain, raw', ('chloride', 'iodine')),
+    '9380': ('karabugday/kuru', 'Buckwheat, wholegrain, raw', ('iodine',)),
+    '9621': ('bugday_kepegi/kuru', 'Wheat bran', ('iodine',)),
+    '9320': ('arpa/kuru', 'Barley, wholegrain, raw', ('chloride',)),
+    '9360': ('sorgum/kuru', 'Sorghum, wholegrain, raw', ('chloride',)),
+    '15026': ('pekan/cig', 'Pecan nut, no added salt', ('iodine',)),
+    '15027': ('makadamya/cig', 'Macadamia nut, no added salt', ('iodine',)),
+    '20105': ('kuzugobegi/cig', 'Morel, raw', ('chloride',)),
+    '20103': ('horoz_mantari/cig', 'Chanterelle or girolle mushroom, raw', ('chloride', 'iodine')),
+    '11014': ('maydanoz/taze', 'Parsley, fresh', ('chloride',)),
+    '18073': ('hazir_kahve/icecek', 'Instant coffee, no added sugars, ready-to-drink', ('iodine',)),
+    '19021': ('sut_tozu/toz', 'Milk powder, whole', ('iodine',)),
+    '19250': ('koyun_sutu/icecek', 'Sheep milk, whole', ('chloride', 'iodine')),
+    '22000': ('yumurta/cig', 'Egg, raw', ('k2',)),
+    '22001': ('yumurta_aki/cig', 'Egg white, raw', ('iodine', 'k2')),
+    '22002': ('yumurta_sarisi/cig', 'Egg yolk, raw', ('iodine', 'k2')),
+    '16414': ('tereyagi/yag', 'Butter, unknown fat content, unsalted (average)', ('k2',)),
+    '40052': ('dana_yurek/cig', 'Heart, beef, raw', ('iodine',)),
+    '40111': ('tavuk_ciger/cig', 'Liver, chicken, raw', ('chloride', 'iodine')),
+    '27009': ('alabalik/cig', 'Rainbow trout, raw, farmed', ('chloride', 'iodine', 'k2')),
 }
 
 
@@ -49,24 +89,29 @@ book = openpyxl.load_workbook(workbook_path, read_only=True, data_only=True)
 records = {}
 for row in book['food composition'].iter_rows(values_only=True):
     code = str(row[6])
-    if code not in profiles and code not in chloride_matches:
+    if code not in profiles and code not in supplement_matches:
         continue
     actual_name = ' '.join(row[7].split())
-    expected_name = profiles[code] if code in profiles else chloride_matches[code][1]
+    expected_name = profiles[code] if code in profiles else supplement_matches[code][1]
     if actual_name != expected_name or code in records:
         raise SystemExit(f'Unexpected Ciqual food number or name: {code} ({actual_name})')
     values = {}
     for index, key in columns.items():
-        if code in chloride_matches and key not in {'water', 'protein', 'fat', 'na', 'chloride'}:
+        if code in supplement_matches and key not in {'water', 'protein', 'fat', 'na', *supplement_matches[code][2]}:
             continue
         amount = positive_amount(row[index])
         if amount is not None:
             values[key] = amount
     record = {'id': code, 'name': actual_name, 'values': values}
-    if code in chloride_matches:
-        record['form'] = chloride_matches[code][0]
+    if code in supplement_matches:
+        record['form'] = supplement_matches[code][0]
+        keys = supplement_matches[code][2]
+        if not set(keys) <= values.keys():
+            raise SystemExit(f'Missing selected Ciqual values: {code}')
+        if keys != ('chloride',):
+            record['nutrients'] = list(keys)
     records[code] = record
-if set(records) != set(profiles) | set(chloride_matches):
+if set(records) != set(profiles) | set(supplement_matches):
     raise SystemExit('Missing Ciqual food record.')
 
 output = {

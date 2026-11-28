@@ -177,20 +177,50 @@ const matvaretabellen = new Map(matvaretabellenData.records.map(row => [row.id, 
 const matvaretabellenIodine = new Map(matvaretabellenData.iodineRecords.map(row => [row.form, row]));
 const ciqualData = JSON.parse(fs.readFileSync(path.join(root, 'data/raw/CIQUAL_2025_SUBSET.json'), 'utf8'));
 const ciqual = new Map(ciqualData.records.filter(row => !row.form).map(row => [row.id, row]));
-const ciqualChloride = new Map(ciqualData.records.filter(row => row.form).map(row => [row.form, row]));
-const apricotStudy = JSON.parse(fs.readFileSync(path.join(root, 'data/raw/APRICOT_KUUS_TR_2026.json'), 'utf8'));
-function fillCiqualChloride(foodId, key, v, s) {
-  const row = ciqualChloride.get(`${foodId}/${key}`);
-  if (!row || v.chloride != null) return null;
+const ciqualMatches = new Map(ciqualData.records.filter(row => row.form).map(row => [row.form, row]));
+const fridaMatches = new Map(JSON.parse(raw('FRIDA_55_SUBSET.json')).records.map(row => [row.form, row]));
+const research = new Map([JSON.parse(raw('APRICOT_KUUS_TR_2026.json')), ...JSON.parse(raw('FOOD_STUDIES_2026.json'))]
+  .map(record => [record.id, record]));
+function fillFromCiqual(foodId, key, v, s) {
+  const row = ciqualMatches.get(`${foodId}/${key}`);
+  if (!row) return null;
   const other = row.values;
+  const missing = (row.nutrients ?? ['chloride']).filter(nutrient => v[nutrient] == null);
+  if (!missing.length) return null;
   const compatible = (nutrient, tolerance) => Math.abs(v[nutrient] - other[nutrient]) <= tolerance;
-  if (!Number.isFinite(other.chloride) || other.chloride <= 0 || !compatible('water', 3) ||
-      !compatible('protein', 1) || !compatible('fat', 1) ||
-      !Number.isFinite(other.na) || !Number.isFinite(v.na) || deviates(other.na, v.na, 0.25, 5)) {
-    throw new Error(`Ciqual klorür karşılaştırması geçersiz: ${row.form} (${row.id})`);
+  if (!compatible('water', 3) || !compatible('protein', 1) || !compatible('fat', 1) ||
+      missing.includes('chloride') && !compatibleSodium(v, other)) {
+    throw new Error(`Ciqual bileşim karşılaştırması geçersiz: ${row.form} (${row.id})`);
   }
-  v.chloride = other.chloride;
-  s.chloride = 'A';
+  for (const nutrient of missing) {
+    if (!['chloride', 'iodine', 'k2'].includes(nutrient) || !Number.isFinite(other[nutrient]) || other[nutrient] <= 0) {
+      throw new Error(`Ciqual değeri geçersiz: ${row.form}/${nutrient}`);
+    }
+    v[nutrient] = other[nutrient];
+    s[nutrient] = 'A';
+  }
+  return { id: row.id, name: row.name };
+}
+function fillFromFrida(foodId, key, v, s) {
+  const row = fridaMatches.get(`${foodId}/${key}`);
+  if (!row) return null;
+  const other = row.comparison;
+  const missing = Object.entries(row.values).filter(([nutrient]) => v[nutrient] == null);
+  if (!missing.length) return null;
+  const within = (nutrient, rel, abs) => Number.isFinite(v[nutrient]) && Number.isFinite(other[nutrient]) &&
+    Math.abs(v[nutrient] - other[nutrient]) <= Math.max(abs, rel * v[nutrient]);
+  if (!within('water', 0, 5) || !within('protein', 0.25, 1) || !within('fat', 0.3, 1.5) ||
+      missing.some(([nutrient]) => nutrient === 'chloride') && !compatibleSodium(v, other)) {
+    throw new Error(`Frida bileşim karşılaştırması geçersiz: ${row.form} (${row.id})`);
+  }
+  for (const [nutrient, { amount, unit, analyses }] of missing) {
+    if (!['biotin', 'mo', 'iodine', 'chloride'].includes(nutrient) || NUTRIENT_BY_KEY[nutrient].unit !== unit ||
+        !Number.isFinite(amount) || amount <= 0 || !Number.isInteger(analyses) || analyses < 1) {
+      throw new Error(`Frida değeri veya birimi geçersiz: ${row.form}/${nutrient}`);
+    }
+    v[nutrient] = amount;
+    s[nutrient] = 'D';
+  }
   return { id: row.id, name: row.name };
 }
 function fillMatvaretabellenIodine(foodId, key, v, s) {
@@ -228,6 +258,7 @@ function fillFromCofid(foodId, formKey, v, s) {
 // ---------- Veri tutarlılık kapıları (B157, veri denetimi) ----------
 // 1) FDC dolgusu: aynı NDB'nin FDC numunesi ana bileşimde SR28'den belirgin sapıyorsa (farklı ürün/numune) boş hücre doldurulmaz.
 const deviates = (a, b, rel, abs) => a != null && b != null && Math.abs(a - b) > Math.max(abs, rel * Math.max(a, b));
+const compatibleSodium = (a, b) => Number.isFinite(a.na) && Number.isFinite(b.na) && !deviates(a.na, b.na, 0.25, 5);
 const ffMismatch = (ff, v) => deviates(v.fat, ff.v.fat, 0.25, 1) || deviates(v.protein, ff.v.protein, 0.25, 1) || deviates(v.water, ff.v.water, 0, 5);
 // 2) Alt bileşenler üst toplamı aşıyorsa başka kaynaktan (farklı numune) doldurulan alt bileşenler atılır; üstle aynı kaynaktakiler kalır.
 const AA_KEYS = ['his', 'ile', 'leu', 'lys', 'met', 'phe', 'thr', 'trp', 'val', 'cys', 'tyr', 'arg', 'gly', 'pro', 'ala', 'asp', 'glu', 'ser'];
@@ -405,10 +436,11 @@ for (const food of FOODS) {
   const forms = food.forms.map(([key, ndb, ifc, custom]) => {
     if (!FORM_LABELS[key]) throw new Error('Bilinmeyen form: ' + key);
     const v = {}, s = {}, alt = {}, sd = {};
-    let usda = null, ic = null, cofidCode = null, iodineSource = null, chlorideSource = null;
+    let usda = null, ic = null, cofidCode = null, iodineSource = null, ciqualSource = null, fridaSource = null;
     if (ndb?.startsWith('S')) {
-      const { id, author, year, url, values } = apricotStudy;
-      if (ndb !== `S${id}` || new URL(url).origin !== 'https://doi.org') throw new Error('Araştırma kaydı yok: ' + ndb);
+      const record = research.get(ndb.slice(1));
+      if (!record || new URL(record.url).origin !== 'https://doi.org') throw new Error('Araştırma kaydı yok: ' + ndb);
+      const { id, author, year, url, values } = record;
       for (const [nutrient, amount] of Object.entries(values)) {
         if (!NUTRIENT_BY_KEY[nutrient] || !Number.isFinite(amount) || amount <= 0) {
           throw new Error(`Araştırma değeri geçersiz: ${id}/${nutrient}`);
@@ -474,7 +506,8 @@ for (const food of FOODS) {
       fillFromExtra(ndb, v, s);
       if (fillFromCofid(food.id, key, v, s) > 0) cofidCode = COFID_MAP[food.id][key];
       iodineSource = fillMatvaretabellenIodine(food.id, key, v, s);
-      chlorideSource = fillCiqualChloride(food.id, key, v, s);
+      ciqualSource = fillFromCiqual(food.id, key, v, s);
+      fridaSource = fillFromFrida(food.id, key, v, s);
       usda = { ndb, desc: d.long, refuse: d.refuse, refDesc: d.refDesc || null, sci: d.sci || null, ...(ffId ? { fdc: ffId } : {}) };
     }
     if (!ndb && food.recipe) {
@@ -524,7 +557,8 @@ for (const food of FOODS) {
       usda,
       ...(cofidCode ? { cofid: cofidCode } : {}),
       ...(iodineSource ? { matvaretabellen: iodineSource } : {}),
-      ...(chlorideSource ? { ciqual: chlorideSource } : {}),
+      ...(ciqualSource ? { ciqual: ciqualSource } : {}),
+      ...(fridaSource ? { frida: fridaSource } : {}),
       ifct: ic,
       estFrom: null,
       ...(unavailable ? { unavailable } : {}),
@@ -650,7 +684,7 @@ for (const fm of allForms) {
   if (fm.usda?.fndds) fnddsForms++;
 }
 const meta = {
-  sources: 'USDA SR28 (2015) tam ASCII; USDA FoodData Central Foundation Foods (2026); USDA Flavonoid 3.3 (2018); USDA İzoflavon 2.1 (2015); USDA SR Legacy (2018); USDA İyot 4.0 (2024); USDA Kolin 2 (2008); USDA Proantosiyanidin 2.1 (2018); USDA Pürin 3 (2026); UK CoFID 2021 (boşluk doldurma); Matvaretabellen (CC BY 4.0); Anses–Ciqual 2025 (CC BY 4.0)',
+  sources: 'USDA SR28 (2015) tam ASCII; USDA FoodData Central Foundation Foods (2026); USDA Flavonoid 3.3 (2018); USDA İzoflavon 2.1 (2015); USDA SR Legacy (2018); USDA İyot 4.0 (2024); USDA Kolin 2 (2008); USDA Proantosiyanidin 2.1 (2018); USDA Pürin 3 (2026); UK CoFID 2021 (boşluk doldurma); Matvaretabellen (CC BY 4.0); Anses–Ciqual 2025 ve DTU Frida 5.5 (CC BY 4.0)',
   dataPolicy: 'USDA public domain / CC0; IFCT ve IFCT tabanlı tahminler dağıtıma dahil değil',
   unavailableForms: allForms.filter((f) => f.unavailable).length,
   curated: foods.length,

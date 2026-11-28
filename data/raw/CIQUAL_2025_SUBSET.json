@@ -9,6 +9,51 @@
   },
   "records": [
     {
+      "id": "20022",
+      "name": "Watercress, raw",
+      "values": {
+        "water": 95.1,
+        "protein": 2.3,
+        "fat": 0.1,
+        "iodine": 13.8,
+        "na": 41.0
+      },
+      "form": "su_teresi/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "20038",
+      "name": "Dandelion, raw",
+      "values": {
+        "water": 85.6,
+        "protein": 2.7,
+        "fat": 0.7,
+        "iodine": 0.4,
+        "na": 87.8
+      },
+      "form": "karahindiba/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "20052",
+      "name": "Artichoke, globe, raw",
+      "values": {
+        "water": 84.9,
+        "protein": 3.27,
+        "fat": 0.15,
+        "iodine": 1.08,
+        "na": 94.0
+      },
+      "form": "enginar/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
       "id": "20057",
       "name": "Broccoli, raw",
       "values": {
@@ -31,6 +76,288 @@
         "na": 79.5
       },
       "form": "ispanak/cig"
+    },
+    {
+      "id": "20065",
+      "name": "Kohlrabi, raw",
+      "values": {
+        "water": 91.0,
+        "protein": 1.7,
+        "fat": 0.1,
+        "iodine": 0.71,
+        "na": 20.0
+      },
+      "form": "alabas/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "20103",
+      "name": "Chanterelle or girolle mushroom, raw",
+      "values": {
+        "water": 89.9,
+        "protein": 1.49,
+        "fat": 0.53,
+        "chloride": 50.0,
+        "iodine": 2.15,
+        "na": 9.0
+      },
+      "form": "horoz_mantari/cig",
+      "nutrients": [
+        "chloride",
+        "iodine"
+      ]
+    },
+    {
+      "id": "20105",
+      "name": "Morel, raw",
+      "values": {
+        "water": 89.6,
+        "protein": 3.12,
+        "fat": 0.57,
+        "chloride": 8.0,
+        "na": 21.0
+      },
+      "form": "kuzugobegi/cig"
+    },
+    {
+      "id": "20116",
+      "name": "White cabbage, raw",
+      "values": {
+        "water": 90.0,
+        "protein": 1.38,
+        "fat": 0.6,
+        "chloride": 50.0,
+        "na": 13.0
+      },
+      "form": "lahana/cig"
+    },
+    {
+      "id": "20127",
+      "name": "Purslane, leaf, raw",
+      "values": {
+        "water": 92.9,
+        "protein": 2.03,
+        "fat": 0.36,
+        "iodine": 0.4,
+        "na": 45.0
+      },
+      "form": "semizotu/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "20171",
+      "name": "Cos or romaine lettuce, raw",
+      "values": {
+        "water": 94.6,
+        "protein": 1.23,
+        "fat": 0.3,
+        "chloride": 48.0,
+        "iodine": 1.25,
+        "na": 8.0
+      },
+      "form": "marul/cig",
+      "nutrients": [
+        "chloride",
+        "iodine"
+      ]
+    },
+    {
+      "id": "20181",
+      "name": "Parsnip, raw",
+      "values": {
+        "water": 79.5,
+        "protein": 1.2,
+        "fat": 0.3,
+        "iodine": 0.28,
+        "na": 10.0
+      },
+      "form": "yaban_havucu/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "20199",
+      "name": "Garden cress, raw",
+      "values": {
+        "water": 89.4,
+        "protein": 2.6,
+        "fat": 0.7,
+        "iodine": 0.9,
+        "na": 14.0
+      },
+      "form": "tere/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "20201",
+      "name": "Rutabaga or Swede, raw",
+      "values": {
+        "water": 89.4,
+        "protein": 1.08,
+        "fat": 0.16,
+        "iodine": 0.75,
+        "na": 12.0
+      },
+      "form": "isvec_salgami/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "53100",
+      "name": "Plantain banana, raw",
+      "values": {
+        "water": 65.3,
+        "protein": 1.3,
+        "fat": 0.37,
+        "iodine": 2.5,
+        "na": 4.0
+      },
+      "form": "plantain/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "20196",
+      "name": "Jerusalem artichoke, raw",
+      "values": {
+        "water": 78.0,
+        "protein": 2.0,
+        "fat": 0.01,
+        "iodine": 0.1,
+        "na": 4.0
+      },
+      "form": "yer_elmasi/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "13007",
+      "name": "Black currant, raw",
+      "values": {
+        "water": 80.9,
+        "protein": 1.4,
+        "fat": 0.41,
+        "iodine": 1.35,
+        "na": 2.0
+      },
+      "form": "frenk_uzumu/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "13020",
+      "name": "Gooseberry, raw",
+      "values": {
+        "water": 87.9,
+        "protein": 0.88,
+        "fat": 0.58,
+        "iodine": 0.3,
+        "na": 1.0
+      },
+      "form": "bektasi/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "13054",
+      "name": "Carambola, flesh and skin, raw",
+      "values": {
+        "water": 91.4,
+        "protein": 1.04,
+        "fat": 0.33,
+        "iodine": 0.4,
+        "na": 2.0
+      },
+      "form": "karambola/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "13056",
+      "name": "Cherimoya, flesh without skin, raw",
+      "values": {
+        "water": 79.4,
+        "protein": 1.57,
+        "fat": 0.68,
+        "iodine": 0.4,
+        "na": 7.0
+      },
+      "form": "cerimoya/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "13126",
+      "name": "Elderberry, berries, raw",
+      "values": {
+        "water": 79.8,
+        "protein": 0.66,
+        "fat": 0.5,
+        "iodine": 2.5,
+        "na": 6.0
+      },
+      "form": "murver/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "15026",
+      "name": "Pecan nut, no added salt",
+      "values": {
+        "water": 3.52,
+        "protein": 9.17,
+        "fat": 72.0,
+        "iodine": 2.0
+      },
+      "form": "pekan/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "15027",
+      "name": "Macadamia nut, no added salt",
+      "values": {
+        "water": 1.36,
+        "protein": 7.91,
+        "fat": 75.8,
+        "iodine": 2.0,
+        "na": 5.0
+      },
+      "form": "makadamya/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "9322",
+      "name": "Pearled barley, boiled/cooked in water, no added salt",
+      "values": {
+        "water": 68.8,
+        "protein": 2.26,
+        "fat": 0.44,
+        "iodine": 0.5,
+        "na": 3.0
+      },
+      "form": "arpa_inci/pismis",
+      "nutrients": [
+        "iodine"
+      ]
     },
     {
       "id": "9875",
@@ -99,6 +426,224 @@
       }
     },
     {
+      "id": "9320",
+      "name": "Barley, wholegrain, raw",
+      "values": {
+        "water": 9.44,
+        "protein": 12.5,
+        "fat": 2.3,
+        "chloride": 110.0,
+        "na": 12.0
+      },
+      "form": "arpa/kuru"
+    },
+    {
+      "id": "9360",
+      "name": "Sorghum, wholegrain, raw",
+      "values": {
+        "water": 12.4,
+        "protein": 10.6,
+        "fat": 3.46,
+        "chloride": 60.0,
+        "na": 2.0
+      },
+      "form": "sorgum/kuru"
+    },
+    {
+      "id": "9380",
+      "name": "Buckwheat, wholegrain, raw",
+      "values": {
+        "water": 9.75,
+        "protein": 13.3,
+        "fat": 3.4,
+        "iodine": 2.5,
+        "na": 1.0
+      },
+      "form": "karabugday/kuru",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "9390",
+      "name": "Rye, wholegrain, raw",
+      "values": {
+        "water": 10.6,
+        "protein": 10.3,
+        "fat": 1.63,
+        "chloride": 60.0,
+        "iodine": 2.7,
+        "na": 2.0
+      },
+      "form": "cavdar/kuru",
+      "nutrients": [
+        "chloride",
+        "iodine"
+      ]
+    },
+    {
+      "id": "9610",
+      "name": "Durum wheat semolina, raw",
+      "values": {
+        "water": 12.7,
+        "protein": 11.8,
+        "fat": 1.28,
+        "iodine": 3.5,
+        "na": 1.0
+      },
+      "form": "irmik/toz",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "9690",
+      "name": "Wheat, bulgur, raw",
+      "values": {
+        "water": 9.0,
+        "protein": 11.7,
+        "fat": 1.42,
+        "iodine": 2.7,
+        "na": 17.0
+      },
+      "form": "bulgur/kuru",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "40052",
+      "name": "Heart, beef, raw",
+      "values": {
+        "water": 79.0,
+        "protein": 18.5,
+        "fat": 2.95,
+        "iodine": 1.9,
+        "na": 81.7
+      },
+      "form": "dana_yurek/cig",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "40111",
+      "name": "Liver, chicken, raw",
+      "values": {
+        "water": 76.5,
+        "protein": 16.9,
+        "fat": 4.83,
+        "chloride": 130.0,
+        "iodine": 2.7,
+        "na": 71.0
+      },
+      "form": "tavuk_ciger/cig",
+      "nutrients": [
+        "chloride",
+        "iodine"
+      ]
+    },
+    {
+      "id": "27009",
+      "name": "Rainbow trout, raw, farmed",
+      "values": {
+        "water": 74.0,
+        "protein": 19.0,
+        "fat": 6.24,
+        "chloride": 57.0,
+        "iodine": 8.1,
+        "na": 45.5,
+        "k2": 3.39
+      },
+      "form": "alabalik/cig",
+      "nutrients": [
+        "chloride",
+        "iodine",
+        "k2"
+      ]
+    },
+    {
+      "id": "22000",
+      "name": "Egg, raw",
+      "values": {
+        "water": 76.3,
+        "protein": 12.8,
+        "fat": 9.83,
+        "na": 124.0,
+        "k2": 5.6
+      },
+      "form": "yumurta/cig",
+      "nutrients": [
+        "k2"
+      ]
+    },
+    {
+      "id": "22001",
+      "name": "Egg white, raw",
+      "values": {
+        "water": 87.6,
+        "protein": 10.9,
+        "fat": 0.17,
+        "iodine": 2.2,
+        "na": 166.0,
+        "k2": 0.65
+      },
+      "form": "yumurta_aki/cig",
+      "nutrients": [
+        "iodine",
+        "k2"
+      ]
+    },
+    {
+      "id": "22002",
+      "name": "Egg yolk, raw",
+      "values": {
+        "water": 55.0,
+        "protein": 15.5,
+        "fat": 26.7,
+        "iodine": 175.0,
+        "na": 19.1,
+        "k2": 23.8
+      },
+      "form": "yumurta_sarisi/cig",
+      "nutrients": [
+        "iodine",
+        "k2"
+      ]
+    },
+    {
+      "id": "19250",
+      "name": "Sheep milk, whole",
+      "values": {
+        "water": 82.2,
+        "protein": 5.68,
+        "fat": 6.97,
+        "chloride": 101.0,
+        "iodine": 23.3,
+        "na": 44.0
+      },
+      "form": "koyun_sutu/icecek",
+      "nutrients": [
+        "chloride",
+        "iodine"
+      ]
+    },
+    {
+      "id": "19021",
+      "name": "Milk powder, whole",
+      "values": {
+        "water": 2.35,
+        "protein": 26.6,
+        "fat": 26.2,
+        "iodine": 41.0,
+        "na": 364.0
+      },
+      "form": "sut_tozu/toz",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
       "id": "18316",
       "name": "Water kefir or Tibicos, prepacked",
       "values": {
@@ -108,6 +653,63 @@
         "carb_avail": 0.9,
         "sugars": 0.4
       }
+    },
+    {
+      "id": "18073",
+      "name": "Instant coffee, no added sugars, ready-to-drink",
+      "values": {
+        "water": 99.1,
+        "protein": 0.1,
+        "fat": 0.004,
+        "iodine": 1.0,
+        "na": 4.0
+      },
+      "form": "hazir_kahve/icecek",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "16414",
+      "name": "Butter, unknown fat content, unsalted (average)",
+      "values": {
+        "water": 17.7,
+        "protein": 0.63,
+        "fat": 80.5,
+        "na": 22.3,
+        "k2": 15.0
+      },
+      "form": "tereyagi/yag",
+      "nutrients": [
+        "k2"
+      ]
+    },
+    {
+      "id": "9621",
+      "name": "Wheat bran",
+      "values": {
+        "water": 9.89,
+        "protein": 14.8,
+        "fat": 3.88,
+        "iodine": 2.4,
+        "na": 6.0
+      },
+      "form": "bugday_kepegi/kuru",
+      "nutrients": [
+        "iodine"
+      ]
+    },
+    {
+      "id": "11014",
+      "name": "Parsley, fresh",
+      "values": {
+        "water": 85.5,
+        "protein": 2.97,
+        "fat": 0.63,
+        "chloride": 364.0,
+        "na": 51.5
+      },
+      "form": "maydanoz/taze"
     },
     {
       "id": "11069",

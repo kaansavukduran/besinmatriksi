@@ -75,6 +75,7 @@ export function resolve(ref) {
       matvaretabellen: form.matvaretabellen || null,
       ciqual: form.ciqual || null,
       study: form.study || null,
+      frida: form.frida || null,
     };
   }
   if (ref.t === 'x') {

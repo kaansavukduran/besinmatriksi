@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { decodeDB } from '../src/foods-codec.js';
+import { aggregate, scaleItem } from '../src/calc.js';
+import { matrixCSV } from '../src/export.js';
+import { sourceRecordId } from '../src/matrix.js';
+import { recipeContributions } from '../src/recipe-sources.js';
+
+const read = path => JSON.parse(fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
+const { foods } = decodeDB(read('src/data/foods.json'));
+function find(id, key = 'cig') {
+  const food = foods.find(food => food.id === id);
+  return { ...food.forms.find(form => form.key === key), name: food.tr };
+}
+
+test('B272 imports approved Frida cells with correct units and separate provenance', () => {
+  const raw = read('data/raw/FRIDA_55_SUBSET.json');
+  for (const row of raw.records) {
+    const [id, formKey] = row.form.split('/');
+    const item = find(id, formKey);
+    for (const [key, { amount }] of Object.entries(row.values)) {
+      assert.equal(item.v[key], amount, row.form + '/' + key);
+      assert.equal(item.s[key], 'D');
+    }
+    assert.equal(sourceRecordId('D', item), 'Frida ' + row.id);
+  }
+  const chickpea = find('nohut', 'kuru');
+  assert.equal(chickpea.v.mo, 190);
+  assert.equal(chickpea.s.protein, 'u');
+  assert.equal(find('nohut', 'haslanmis').s.mo === 'D', false);
+  const amount = scaleItem(chickpea, 50);
+  assert.equal(amount.v.mo, 95);
+  assert.match(matrixCSV(amount, 'Nohut'), /95;µg;[^;]*;Frida 5\.5/u);
+  const rows = recipeContributions({ items: [{ ref: {}, g: 50 }] }, () => chickpea, 'mo');
+  assert.deepEqual(rows.map(row => [row.source, row.frida.id, row.value]), [['D', 1803, 95]]);
+});
+
+test('B272 keeps Ciqual total K2 and MK-4 distinct', () => {
+  const rawEgg = find('yumurta');
+  assert.equal(rawEgg.v.k2, 5.6);
+  assert.equal(rawEgg.s.k2, 'A');
+  assert.notEqual(rawEgg.s.mk4, 'A');
+  assert.equal(sourceRecordId('A', rawEgg), 'Ciqual 22000');
+  assert.equal(find('marul').v.chloride, 48);
+  assert.equal(find('marul').v.iodine, 1.25);
+});
+
+test('B272 records the study and aggregates only measured fields', () => {
+  const pekmez = find('uzum_pekmezi', 'kuru');
+  const sumac = find('sumak', 'kuru');
+  const mushroom = find('kanlica');
+  assert.equal(pekmez.v.sugars, 43.84);
+  assert.equal(pekmez.v.vitc, 2.368);
+  assert.equal(pekmez.study.id, 'PT8');
+  assert.equal(sumac.v.fiber, undefined);
+  assert.equal(sumac.v.energy, undefined);
+  assert.equal(mushroom.v.energy, 38);
+  assert.equal(mushroom.v.protein, 2.35);
+  const total = aggregate([scaleItem(pekmez, 25), scaleItem(mushroom, 50)]);
+  assert.equal(total.v.sugars, 10.96);
+  assert.equal(total.v.energy, 19);
+  assert.equal(total.cov.energy, 1);
+});

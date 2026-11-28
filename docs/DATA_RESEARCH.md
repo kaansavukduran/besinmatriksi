@@ -208,3 +208,39 @@ Smanalieva ve arkadaşlarının CC BY 4.0 makalesinde `KUus-tr` numunesi Türkiy
 - **Tablo 4 ve Şekil 1.** Sekiz mineral ve C vitamini eklendi. 100 g için potasyum 693,79 mg, kalsiyum 54,77 mg ve C vitamini 1,6 mg. Enerji, toplam karbonhidrat, toplam şeker ve toplam diyet lifi alanları boş kalır. Tarifler ölçümü bulunan bileşenleri toplar ve eksik enerji kapsamını gösterir.
 
 33 tamamen boş biçimden biri kısmi profille dolduruldu. Kayısı araştırması genel kuru dut, kuru çilek veya kuru kivi ölçümü sağlamaz. [Makale tabloları](https://pmc.ncbi.nlm.nih.gov/articles/PMC13483295/)
+
+## B272 katalogda eksik bileşenlerin taranması
+
+28 Kasım 2026. Başlangıç `main/6a07e02`. 888 küratörlü besinin 1.046 tüketim biçimi ve Tam Katalog’daki 8.032 SR28 kaydı, matriksin 248 bileşen satırına göre tarandı. `node scripts/report-data-gaps.mjs` biçim başına eksik alanları CSV olarak verir. `--extended` Tam Katalog’u seçer, `--summary` bileşen başına toplamlar ile hesaplanan değerleri, tarif tahminlerini ve varsayılan sıfırları ayrı sayar.
+
+Küratörlü katalogda 70 biçime 135 kaynaklı hücre eklendi. Başlangıç kayıtları besin kimliği ve biçim indeksi üzerinden karşılaştırıldı. Var olan sayısal değerler ve kaynak etiketleri birebir eşleşti. Tamamen boş biçimler 32’den 25’e indi. Tam Katalog’un SR28 kayıtları aynı arşivden üretilir.
+
+| Bileşen | Eksik biçim önce | Eksik biçim sonra |
+| --- | ---: | ---: |
+| Enerji | 34 | 31 |
+| Protein | 33 | 29 |
+| Yağ | 35 | 31 |
+| Kullanılabilir karbonhidrat | 66 | 64 |
+| Toplam diyet lifi | 67 | 65 |
+| Toplam şeker | 183 | 182 |
+| Biyotin | 879 | 872 |
+| İyot | 870 | 827 |
+| Klorür | 979 | 967 |
+| Molibden | 1.021 | 1.007 |
+| K2 | 1.046 | 1.041 |
+| Kafein | 250 | 248 |
+
+- **DTU Frida 5.5.** 24 eşlemede 32 hücre. Gıda, yenebilir kısım ve hazırlama biçimi karşılaştırıldı. Su, protein ve yağ toleransları uygulandı. Klorür için sodyum da karşılaştırıldı. Normalleştirilmiş tabloda birim, analiz adedi ve dayanak kayıtları tutulur. Örneğin kuru nohutta 190 µg molibden ve 21,35 µg biyotin bulunur. Çiğ brokoliye 7,35 µg biyotin, bütün kuru susama 140,5 µg molibden eklendi. Miktarlar 100 g içindir. [Frida 5.5 çalışma kitabı ve CC BY 4.0](https://doi.org/10.11583/DTU.29500682) · [İçe aktarılan satırlar](../data/raw/FRIDA_55_SUBSET.json)
+- **Anses–Ciqual 2025.** 40 eşlemede 49 yeni hücre. Çiğ marulda 48 mg klorür ve 1,25 µg iyot, kuru bulgurda 2,7 µg iyot, çiğ yumurtada 5,6 µg K2 eklendi. Ciqual’ın K2 sütunu MK-4 alanına aktarılmadı. Uyum kontrolü su, protein ve yağda sırasıyla 3 g, 1 g ve 1 g sınırları kullanır. Klorür için sodyum uyumu da aranır. [Çalışma kitabı](https://doi.org/10.5281/zenodo.17550133) · [Kayıtlar](../data/raw/CIQUAL_2025_SUBSET.json)
+- **Üzüm pekmezi.** PT8, Karaman üzümleriyle üç üretim gününün ürünü. Tablo 2–4’ten aktarım, örneğin 100 g’da 43,84 g bildirilen toplam şeker ve 2,368 mg C vitamini. Yağ, protein ve enerji tabloya eklenmedi. Ayrı amino asit analizi serbest amino asitleri inceliyor. [Dilek ve ark., 2025, CC BY 4.0](https://doi.org/10.1002/fsn3.70662)
+- **Kanlıca ve sumak.** Çiğ kanlıca şapkasında 38 kcal, 2,35 g protein ve 1,04 g yağ. Sumak, Sicilya’da toplanan kurutulmuş ve öğütülmüş meyveden 3,47 g protein ve 9,56 g yağ. Ham lif toplam diyet lifi satırına taşınmadı. [Pogoń ve ark., 2013, CC BY 3.0](https://doi.org/10.3390/foods2020238) · [Lo Vecchio ve ark., 2022, CC BY 4.0](https://doi.org/10.3390/foods11040538)
+- **Ristretto ve lungo.** Çalışmanın 15 deneyindeki ortalama kafein kütlesi, 20 g ristretto için 130 mg, 60 g lungo için 204 mg. 100 g içecek cinsinden 650 ve 340 mg olarak kaydedildi. Hacimden kütleye geçiş varsayımı kullanılmadı. Çekirdek ve çekim şartları bu örnekleri sınırlar. [Schmieder ve ark., 2023, Tablo 2, CC BY 4.0](https://doi.org/10.3390/foods12152871)
+- **Seylan tarçını ve çörek otu.** Öğütülmüş kuru kabuk ve tohum için Tablo 2–3’teki makro ve beş mineral seçildi. Lif AOAC 991.43 ile ölçülmüş, enerji yazarların Atwater hesabı. Lif hariç karbonhidrat kendi alanına aktarıldı. [Al Dhaheri ve ark., 2023, CC BY 4.0](https://doi.org/10.1017/jns.2023.52)
+
+### Açık kalan 25 biçim
+
+- **Belirli besin ve işleme biçimi.** Gemlik zeytini, taflan, kuru dut, kuru çilek, kuru kivi, siyez bulguru, yumurta mantarı, reishi, isot, adaçayı demlemesi, ıhlamur, nane çayı, rooibos ve nar ekşisi. Gemlik çalışması salamura örneğini kapsıyor ve tablo bazı değerleri yağ yüzdesi veya kuru madde olarak veriyor. Taflan çalışmasında yayıncının lisansı CC BY-NC. Kuru dut ve çilek araştırmalarında ticari yeniden kullanımı kısıtlayan lisanslar ya da son ürünün 100 g’ına doğrudan çevrilemeyen kütle, kuru madde veya analiz çözeltisi birimleri görüldü. Genel bitki demlemesi tek tek türlerin miktarı sayılmadı. Nar ekşisi ile nar pekmezi ayrı ürün tanımları olarak kaldı. [Gemlik](https://doi.org/10.5650/jos.ess23057) · [Taflan lisansı](https://dergipark.org.tr/en/pub/kvj/page/19905) · [Kuru dut](https://doi.org/10.1038/s41598-025-08455-8) · [Kuru çilek](https://doi.org/10.1007/s11694-025-03430-3) · [Nar ekşisi](https://doi.org/10.3153/FH20019)
+- **Ürün etiketi.** Misel kazein, sığır proteini, kolajen peptidi, bezelye/pirinç/kenevir/kabak çekirdeği proteinleri, bitkisel karışım ve zenginleştirme düzeyine göre değişen besin mayası. Formülasyona bağlı değerler ürünün kendi etiketiyle eklenebilir.
+- **Ağırlık temeli ve lisans.** Sade Türk kahvesinde doğrulanan çalışma hacim üzerinden raporlanıyor. Jaggery için IFCT’nin ürün içinde dağıtım izni doğrulanmadı.
+
+Bu sayım tablodaki veri bulunurluğunu ölçer. Bir hücrenin boş olması bileşenin o besinde bulunduğunu ya da ölçümün her besin için yapılması gerektiğini göstermez. Parti bazlı bulaşanlar ve tespit sınırının altındaki değerler genel profilin sıfırı sayılmaz.

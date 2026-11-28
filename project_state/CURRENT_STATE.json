@@ -1,10 +1,10 @@
 {
   "schema_version": "1",
   "project": "Besin Matriksi",
-  "product_version": "1.1.2-beta.76",
+  "product_version": "1.1.2-beta.77",
   "development_state": "WEB_PUBLICATION_REQUESTED",
-  "last_forge_at": "2026-11-23",
-  "last_completed_forge": "B271",
+  "last_forge_at": "2026-11-28",
+  "last_completed_forge": "B272",
   "active_forge": null,
   "next_recommended_forge": "B186 ve b252-ux:78 iPhone/iPad kararsızlıklarının CI izinden kök neden analizi",
   "branch": "main",
@@ -46,6 +46,11 @@
       "id": "native-runtime",
       "result": "NOT_RUN physical Android/iOS/Windows/macOS/Linux acceptance and screen reader. Published beta.70 Firefox/WebKit CI passed.",
       "level": "NOT_RUN"
+    },
+    {
+      "id": "b272-data-coverage",
+      "result": "PASS 135 missing cells added across 70 forms, 32 to 25 entirely empty forms; baseline values, source tags and form indices preserved. Unit suite, PWA/single builds, source notices and TR/EN Chromium offline acceptance verified locally.",
+      "level": "RUNTIME_TESTED"
     }
   ],
   "blockers": [
@@ -368,17 +373,17 @@
     "reason": "Native cloud skill write tool unavailable; complete replacement packages delivered separately, not published in project repository."
   },
   "catalog_coverage": {
-    "dataset": "USDA SR28 + USDA Foundation/FNDDS/SR Legacy/Special + UK CoFID 2021 + Matvaretabellen + Anses–Ciqual 2025 + Smanalieva et al. 2026 (KUus-tr)",
+    "dataset": "USDA SR28 + USDA Foundation/FNDDS/SR Legacy/Special + UK CoFID 2021 + Matvaretabellen + Anses–Ciqual 2025 + DTU Frida 5.5 + open composition studies",
     "source_year": 2026,
     "curated_foods": 888,
     "curated_forms": 1046,
-    "unavailable_forms": 32,
+    "unavailable_forms": 25,
     "recipe_estimated_forms": 124,
     "recipe_estimated_cells": 7384,
     "assumed_zero_cells": 5455,
     "cofid_filled_cells": 283,
-    "forms_with_iodine": 176,
-    "forms_with_chloride": 67,
+    "forms_with_iodine": 219,
+    "forms_with_chloride": 79,
     "foundation_forms": 13,
     "fndds_forms": 108,
     "extended_records": 8032,

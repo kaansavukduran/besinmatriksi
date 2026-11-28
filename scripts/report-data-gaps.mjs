@@ -1,0 +1,50 @@
+// node scripts/report-data-gaps.mjs [--summary] [--extended]
+import fs from 'node:fs';
+import { decodeDB, decodeExt } from '../src/foods-codec.js';
+import { scaleItem } from '../src/calc.js';
+import { NUTRIENTS } from '../src/nutrients.js';
+
+const args = new Set(process.argv.slice(2));
+const read = file => JSON.parse(fs.readFileSync(new URL('../src/data/' + file, import.meta.url), 'utf8'));
+const curated = decodeDB(read('foods.json')).foods.flatMap(food => food.forms.map((form, index) => ({
+  id: food.id, name: food.tr, form: form.label, index, v: form.v, s: form.s,
+})));
+const forms = args.has('--extended')
+  ? (decodeExt(read('foods-ext.json')).foods ?? []).map(food => ({
+      id: food.n, name: food.en, form: 'USDA SR28', index: 0, v: food.v, s: food.fs || {},
+    }))
+  : curated;
+
+const rows = forms.map(form => ({ form, app: scaleItem(form, 100) }));
+if (args.has('--summary')) {
+  const nutrients = NUTRIENTS.map(nutrient => {
+    const counts = { available: 0, missing: 0, assumedZero: 0, estimated: 0, calculated: 0 };
+    for (const { app } of rows) {
+      if (app.v[nutrient.key] == null) {
+        counts.missing++;
+      } else {
+        counts.available++;
+        const source = app.s[nutrient.key];
+        if (source === 'z') counts.assumedZero++;
+        if (source === 'r' || source === 'e' || source === 'N') counts.estimated++;
+        if (source === 'd') counts.calculated++;
+      }
+    }
+    return { key: nutrient.key, label: nutrient.label, unit: nutrient.unit, ...counts };
+  });
+  const unavailable = forms.filter(form => Object.keys(form.v).length === 0).map(({ id, index, name, form }) => ({ id, index, name, form }));
+  console.log(JSON.stringify({ forms: forms.length, nutrientRows: NUTRIENTS.length, unavailable, nutrients }, null, 2));
+} else {
+  const csvCell = value => {
+    let text = String(value ?? '');
+    if (/^[=+\-@\t\r]/u.test(text)) text = "'" + text;
+    return /[;"\r\n]/u.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
+  };
+  const header = ['Besin kimliği', 'Besin', 'Tüketim biçimi', 'Biçim indeksi', 'Kayıtlı sayısal alan', 'Görünen sayısal alan', 'Verisi olmayan alan', 'Eksik bileşenler (anahtar: ad)'];
+  const lines = rows.map(({ form, app }) => {
+    const missing = NUTRIENTS.filter(nutrient => app.v[nutrient.key] == null);
+    return [form.id, form.name, form.form, form.index, Object.keys(form.v).length, NUTRIENTS.length - missing.length,
+      missing.length, missing.map(nutrient => `${nutrient.key}: ${nutrient.label}`).join(' | ')];
+  });
+  process.stdout.write('\ufeff' + [header, ...lines].map(row => row.map(csvCell).join(';')).join('\r\n') + '\r\n');
+}
