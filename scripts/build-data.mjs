@@ -181,6 +181,7 @@ const ciqualMatches = new Map(ciqualData.records.filter(row => row.form).map(row
 const fridaMatches = new Map(JSON.parse(raw('FRIDA_55_SUBSET.json')).records.map(row => [row.form, row]));
 const research = new Map([JSON.parse(raw('APRICOT_KUUS_TR_2026.json')), ...JSON.parse(raw('FOOD_STUDIES_2026.json'))]
   .map(record => [record.id, record]));
+const labels = new Map(JSON.parse(raw('LABEL_PROFILES_2026.json')).map(record => [record.id, record]));
 function fillFromCiqual(foodId, key, v, s) {
   const row = ciqualMatches.get(`${foodId}/${key}`);
   if (!row) return null;
@@ -437,19 +438,42 @@ for (const food of FOODS) {
     if (!FORM_LABELS[key]) throw new Error('Bilinmeyen form: ' + key);
     const v = {}, s = {}, alt = {}, sd = {};
     let usda = null, ic = null, cofidCode = null, iodineSource = null, ciqualSource = null, fridaSource = null;
+    if (ndb?.startsWith('T')) {
+      const record = labels.get(ndb.slice(1));
+      if (!record) throw new Error('Ürün etiketi yok: ' + ndb);
+      const { id, brand, url, servingGrams, amounts } = record;
+      if (new URL(url).protocol !== 'https:' || !brand || !(servingGrams > 0) || !Number.isFinite(servingGrams)) {
+        throw new Error('Ürün etiketi geçersiz: ' + ndb);
+      }
+      for (const [nutrient, amount] of Object.entries(amounts)) {
+        if (!NUTRIENT_BY_KEY[nutrient] || !Number.isFinite(amount) || amount <= 0) {
+          throw new Error(`Ürün etiketi değeri geçersiz: ${id}/${nutrient}`);
+        }
+        v[nutrient] = amount / servingGrams * 100;
+        s[nutrient] = 'T';
+      }
+      return { key, label: custom || FORM_LABELS[key], usda: null, labelRecord: { id, brand, url }, ifct: null, estFrom: null, portions: [], v, s };
+    }
     if (ndb?.startsWith('S')) {
       const record = research.get(ndb.slice(1));
       if (!record) throw new Error('Araştırma kaydı yok: ' + ndb);
       const reference = new URL(record.url);
       const isBlsRecord = reference.origin === 'https://www.blsdb.de' && reference.pathname === '/food' && /^\d+$/.test(reference.searchParams.get('foodId') ?? '');
-      if (reference.origin !== 'https://doi.org' && !isBlsRecord) throw new Error('Araştırma kaynağı geçersiz: ' + ndb);
-      const { id, author, year, url, values } = record;
+      const isCreaRecord = reference.origin === 'https://www.alimentinutrizione.it' && /^\/tabelle-nutrizionali\/\d+$/.test(reference.pathname);
+      const isBahceArticle = reference.origin === 'https://dergipark.org.tr' && /^\/en\/pub\/bahce\/article\/\d+$/.test(reference.pathname);
+      if (reference.origin !== 'https://doi.org' && !isBlsRecord && !isCreaRecord && !isBahceArticle) throw new Error('Araştırma kaynağı geçersiz: ' + ndb);
+      const { id, author, year, url, values, basisMl } = record;
       for (const [nutrient, amount] of Object.entries(values)) {
         if (!NUTRIENT_BY_KEY[nutrient] || !Number.isFinite(amount) || amount <= 0) {
           throw new Error(`Araştırma değeri geçersiz: ${id}/${nutrient}`);
         }
         v[nutrient] = amount;
         s[nutrient] = 'S';
+      }
+      if (basisMl != null) {
+        if (!Number.isFinite(basisMl) || basisMl <= 0 || !['demleme', 'icecek'].includes(key)) throw new Error('Hacim temeli geçersiz: ' + ndb);
+        const volumeMeasurement = { id, author, year, url, ml: basisMl, values };
+        return { key, label: custom || FORM_LABELS[key], usda: null, ifct: null, estFrom: null, portions: [], v: {}, s: {}, volumeMeasurement };
       }
       return { key, label: custom || FORM_LABELS[key], usda: null, study: { id, author, year, url }, ifct: null, estFrom: null, portions: [], v, s };
     }
@@ -691,6 +715,7 @@ const meta = {
   sourcesEn: 'USDA SR28 (2015) full ASCII; USDA FoodData Central Foundation Foods (2026); USDA Flavonoid 3.3 (2018); USDA Isoflavone 2.1 (2015); USDA SR Legacy (2018); USDA Iodine 4.0 (2024); USDA Choline 2 (2008); USDA Proanthocyanidin 2.1 (2018); USDA Purine 3 (2026); UK CoFID 2021 (gap filling); Matvaretabellen, Anses–Ciqual 2025, DTU Frida 5.5 and BLS 4.0 (CC BY 4.0)',
   dataPolicy: 'USDA public domain / CC0; IFCT ve IFCT tabanlı tahminler dağıtıma dahil değil',
   unavailableForms: allForms.filter((f) => f.unavailable).length,
+  volumeOnlyForms: allForms.filter((f) => f.volumeMeasurement).length,
   curated: foods.length,
   forms: allForms.length,
   ifctLinked, estimated,

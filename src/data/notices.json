@@ -2,7 +2,7 @@
   {
     "id": "app",
     "name": "Besin Matriksi",
-    "version": "1.1.2-beta.79",
+    "version": "1.1.2-beta.80",
     "license": "MIT",
     "text": "MIT License\n\nCopyright (c) 2026 Kaan Savukduran\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
   },
@@ -264,6 +264,55 @@
     "version": "2025, BLS-N721000",
     "license": "CC BY 4.0",
     "text": "Max Rubner-Institut (2025). https://www.blsdb.de/food?foodId=39031\nLicence: https://creativecommons.org/licenses/by/4.0/\nN721000, peppermint tea as prepared, per 100 g edible portion. Positive concentrations marked Analyse. Manganese converted from µg to mg. Iodide excluded from the total iodine field. Dataset DOI: https://doi.org/10.25826/Data20251217-134202-0"
+  },
+  {
+    "id": "study-crea-006020",
+    "name": "CREA Food Composition Tables: raw Caesar’s mushroom",
+    "version": "2019, CREA-006020",
+    "license": "Reuse with original source attribution",
+    "text": "CREA, Marletta and Camilli (2019). https://www.alimentinutrizione.it/tabelle-nutrizionali/006020\nLicence: https://www.alimentinutrizione.it/tabelle-di-composizione-degli-alimenti\nCREA Centro di ricerca Alimenti e Nutrizione. Tabelle di composizione degli alimenti, 2019 update. Code 006020, Amanita caesarea, raw edible portion, per 100 g. Selected analytical rows (A); imputed rows excluded."
+  },
+  {
+    "id": "study-sak-54ky-06",
+    "name": "Biochemical characteristics of cherry laurel from Sakarya",
+    "version": "2018, SAK-54KY-06",
+    "license": "CC BY",
+    "text": "Beyhan, Demir and Yurt (2018). https://dergipark.org.tr/en/pub/bahce/article/500071\nLicence: https://dergipark.org.tr/en/pub/bahce/page/17229\nVolume 47, issue 1, pages 17–22, Table 2, fresh fruit genotype 54KY-06. Kjeldahl crude protein. Water is the remainder from reported 25.49 g dry matter per 100 g fresh sample. Soluble solids and non-comparable phenolic units excluded."
+  },
+  {
+    "id": "study-sage-yaman-s3",
+    "name": "Lemon balm and sage herbal teas: Quantity and infusion time on the benefit of the content",
+    "version": "2020, SAGE-YAMAN-S3",
+    "license": "CC BY 4.0",
+    "text": "Yaman (2020). https://doi.org/10.1590/1413-7054202044023220\nLicence: https://creativecommons.org/licenses/by/4.0/\nTable 1 and Vitamin C content section, S3 sample (3 g Salvia officinalis leaves in 150 mL water, 5 min). The Results give 6.65 µg L-ascorbic acid per mL, equivalent to 0.665 mg/100 mL."
+  },
+  {
+    "id": "study-tilia-plovdiv",
+    "name": "Micro- and trace elements in linden blossom infusions",
+    "version": "2024, TILIA-PLOVDIV",
+    "license": "CC BY 4.0",
+    "text": "Varbanova, Georgieva and Stefanova (2024). https://doi.org/10.3390/environments11120274\nLicence: https://creativecommons.org/licenses/by/4.0/\nSection 4, median of measured linden blossom infusions. Published zinc 55, manganese 36, iron 23 and copper 17 µg/L converted to mg per 100 mL. Particulate contaminants and below-quantification values excluded."
+  },
+  {
+    "id": "study-bawazeer-turkish",
+    "name": "Comparative study of Saudi and Turkish coffee consumption in Saudi Arabia: insights into sociodemographic factors and caffeine intake",
+    "version": "2024, BAWAZEER-TURKISH",
+    "license": "CC BY 4.0",
+    "text": "Bawazeer et al. (2024). https://doi.org/10.3389/fnut.2024.1407590\nLicence: https://creativecommons.org/licenses/by/4.0/\nThe reported mean for Turkish coffee across three roast levels is 129.6 mg caffeine per 100 mL. No density from this sample is specified."
+  },
+  {
+    "id": "nih-dsld",
+    "name": "NIH Dietary Supplement Label Database",
+    "version": "API v9",
+    "license": "CC0 1.0",
+    "text": "NIH Office of Dietary Supplements. Dietary Supplement Label Database. https://dsld.od.nih.gov/api-guide\nLicence: https://creativecommons.org/publicdomain/zero/1.0/\nSelected numeric label declarations with original gram serving weights are recorded in data/raw/LABEL_PROFILES_2026.json. No label artwork is redistributed."
+  },
+  {
+    "id": "selected-food-labels",
+    "name": "USDA FoodData Central Branded Foods and supplier labels",
+    "version": "Records inspected 2026-11-28",
+    "license": "USDA data: CC0 1.0. Supplier records: selected numeric facts with attribution.",
+    "text": "USDA FoodData Central Branded Foods. https://fdc.nal.usda.gov/api-guide/\nThe specific branded records and original supplier pages, gram serving weights and selected numeric amounts are listed in data/raw/LABEL_PROFILES_2026.json. No packaging artwork or promotional copy is included."
   },
   {
     "id": "apricot-kuus-tr",

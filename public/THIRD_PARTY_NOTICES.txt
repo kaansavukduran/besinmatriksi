@@ -1,5 +1,5 @@
 Besin Matriksi
-Version: 1.1.2-beta.79
+Version: 1.1.2-beta.80
 License: MIT
 
 MIT License
@@ -1257,6 +1257,75 @@ License: CC BY 4.0
 Max Rubner-Institut (2025). https://www.blsdb.de/food?foodId=39031
 Licence: https://creativecommons.org/licenses/by/4.0/
 N721000, peppermint tea as prepared, per 100 g edible portion. Positive concentrations marked Analyse. Manganese converted from µg to mg. Iodide excluded from the total iodine field. Dataset DOI: https://doi.org/10.25826/Data20251217-134202-0
+
+========================================
+
+CREA Food Composition Tables: raw Caesar’s mushroom
+Version: 2019, CREA-006020
+License: Reuse with original source attribution
+
+CREA, Marletta and Camilli (2019). https://www.alimentinutrizione.it/tabelle-nutrizionali/006020
+Licence: https://www.alimentinutrizione.it/tabelle-di-composizione-degli-alimenti
+CREA Centro di ricerca Alimenti e Nutrizione. Tabelle di composizione degli alimenti, 2019 update. Code 006020, Amanita caesarea, raw edible portion, per 100 g. Selected analytical rows (A); imputed rows excluded.
+
+========================================
+
+Biochemical characteristics of cherry laurel from Sakarya
+Version: 2018, SAK-54KY-06
+License: CC BY
+
+Beyhan, Demir and Yurt (2018). https://dergipark.org.tr/en/pub/bahce/article/500071
+Licence: https://dergipark.org.tr/en/pub/bahce/page/17229
+Volume 47, issue 1, pages 17–22, Table 2, fresh fruit genotype 54KY-06. Kjeldahl crude protein. Water is the remainder from reported 25.49 g dry matter per 100 g fresh sample. Soluble solids and non-comparable phenolic units excluded.
+
+========================================
+
+Lemon balm and sage herbal teas: Quantity and infusion time on the benefit of the content
+Version: 2020, SAGE-YAMAN-S3
+License: CC BY 4.0
+
+Yaman (2020). https://doi.org/10.1590/1413-7054202044023220
+Licence: https://creativecommons.org/licenses/by/4.0/
+Table 1 and Vitamin C content section, S3 sample (3 g Salvia officinalis leaves in 150 mL water, 5 min). The Results give 6.65 µg L-ascorbic acid per mL, equivalent to 0.665 mg/100 mL.
+
+========================================
+
+Micro- and trace elements in linden blossom infusions
+Version: 2024, TILIA-PLOVDIV
+License: CC BY 4.0
+
+Varbanova, Georgieva and Stefanova (2024). https://doi.org/10.3390/environments11120274
+Licence: https://creativecommons.org/licenses/by/4.0/
+Section 4, median of measured linden blossom infusions. Published zinc 55, manganese 36, iron 23 and copper 17 µg/L converted to mg per 100 mL. Particulate contaminants and below-quantification values excluded.
+
+========================================
+
+Comparative study of Saudi and Turkish coffee consumption in Saudi Arabia: insights into sociodemographic factors and caffeine intake
+Version: 2024, BAWAZEER-TURKISH
+License: CC BY 4.0
+
+Bawazeer et al. (2024). https://doi.org/10.3389/fnut.2024.1407590
+Licence: https://creativecommons.org/licenses/by/4.0/
+The reported mean for Turkish coffee across three roast levels is 129.6 mg caffeine per 100 mL. No density from this sample is specified.
+
+========================================
+
+NIH Dietary Supplement Label Database
+Version: API v9
+License: CC0 1.0
+
+NIH Office of Dietary Supplements. Dietary Supplement Label Database. https://dsld.od.nih.gov/api-guide
+Licence: https://creativecommons.org/publicdomain/zero/1.0/
+Selected numeric label declarations with original gram serving weights are recorded in data/raw/LABEL_PROFILES_2026.json. No label artwork is redistributed.
+
+========================================
+
+USDA FoodData Central Branded Foods and supplier labels
+Version: Records inspected 2026-11-28
+License: USDA data: CC0 1.0. Supplier records: selected numeric facts with attribution.
+
+USDA FoodData Central Branded Foods. https://fdc.nal.usda.gov/api-guide/
+The specific branded records and original supplier pages, gram serving weights and selected numeric amounts are listed in data/raw/LABEL_PROFILES_2026.json. No packaging artwork or promotional copy is included.
 
 ========================================
 

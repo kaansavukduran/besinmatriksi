@@ -17,7 +17,7 @@ test('B266 Matvaretabellen profilleri ve tarif katkısı aynı kaynak kaydını 
   await expect(page.locator('#recipe-source-rows')).toContainText('Matvaretabellen · 06.256');
 });
 
-test('B267 eksik iyot kaynaklıdır ve kahve çalışması hacim notu olarak kalır', async ({ page }) => {
+test('B275 iyot katkısı ve hacim başına kahve ölçümü ayrı hesaplanır', async ({ page }) => {
   await page.goto('/');
   await pick(page, 'dereotu', 'dereotu');
   await expect(micro(page, 'iodine').locator('.micro-value')).toHaveText('4 µg');
@@ -31,8 +31,9 @@ test('B267 eksik iyot kaynaklıdır ve kahve çalışması hacim notu olarak kal
   await expect(page.locator('#recipe-source-rows')).toContainText('Matvaretabellen · 06.120');
   await tab(page, 'kesfet');
   await pick(page, 'türk kahvesi', 'turk_kahvesi_sade');
-  await expect(page.locator('.unavail')).toContainText('129,6 mg kafein / 100 mL');
-  await expect(page.locator('.unavail')).toContainText('10.3389/fnut.2024.1407590');
+  await expect(page.locator('#matrix .idcard a')).toHaveAttribute('href', 'https://doi.org/10.3389/fnut.2024.1407590');
+  await expect(page.locator('#measure-volume-title')).toHaveText('100 mL için ölçülen değerler');
+  await expect(page.locator('[data-volume-nutrient="caffeine"] strong')).toHaveText('129,6 mg');
   await page.locator('[data-action="ex-add-recipe"]').click();
   await tab(page, 'tarif');
   await expect(micro(page, 'iodine')).toHaveAttribute('data-micro-status', 'partial');

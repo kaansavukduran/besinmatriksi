@@ -28,7 +28,7 @@ test('veri tarafı sabit metinlerinin İngilizcesi tam', () => {
   const data = decodeDB(JSON.parse(fs.readFileSync(new URL('data/foods.json', SRC))));
   for (const f of data.foods) assert.ok(EN_FOODS[f.id], 'besin adı: ' + f.id);
   for (const [id] of data.categories) assert.ok(EN_CATEGORIES[id], 'kategori: ' + id);
-  for (const f of data.foods) for (const fm of f.forms) assert.ok(EN_FORMS[fm.label], 'biçim: ' + fm.label);
+  for (const f of data.foods) for (const fm of f.forms) assert.ok(fm.labelRecord?.brand === fm.label || EN_FORMS[fm.label], 'biçim: ' + fm.label);
   for (const n of NUTRIENTS) assert.ok(EN_NUTRIENTS[n.key], 'bileşen: ' + n.key);
   for (const s of SECTIONS) assert.ok(UI_EN[s.title], 'bölüm: ' + s.title);
   for (const n of NUTRIENTS) if (n.sub) assert.ok(UI_EN[n.sub], 'alt grup: ' + n.sub);

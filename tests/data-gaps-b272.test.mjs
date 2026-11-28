@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { decodeDB } from '../src/foods-codec.js';
 import { aggregate, scaleItem } from '../src/calc.js';
-import { matrixCSV } from '../src/export.js';
+import { matrixCSV, volumeMeasurementCSV } from '../src/export.js';
 import { sourceRecordId } from '../src/matrix.js';
 import { recipeContributions } from '../src/recipe-sources.js';
 
@@ -91,4 +91,42 @@ test('B274 matches brewed peppermint and rooibos to their own measured BLS miner
     assert.equal(tea.v.energy, undefined);
     assert.equal(Object.keys(tea.v).length, 8);
   }
+});
+
+test('B275 keeps label identity, declared gram basis and unknown values across food and recipe', () => {
+  const labels = read('data/raw/LABEL_PROFILES_2026.json');
+  for (const label of labels) {
+    const matches = foods.flatMap(food => food.forms).filter(form => form.labelRecord?.id === label.id);
+    assert.equal(matches.length, 1, label.id);
+    assert.equal(matches[0].label, label.brand);
+    assert.equal(matches[0].usda, null);
+    assert.deepEqual(Object.keys(matches[0].v).sort(), Object.keys(label.amounts).sort());
+    const amount = scaleItem(matches[0], label.servingGrams);
+    for (const [key, declared] of Object.entries(label.amounts)) {
+      assert.ok(Math.abs(amount.v[key] - declared) < 1e-9, `${label.id}/${key}`);
+      assert.equal(amount.s[key], 'T');
+    }
+  }
+  const pea = find('bezelye_proteini', 'toz');
+  const amounts = scaleItem(pea, 33);
+  assert.ok(Math.abs(amounts.v.protein - 24) < 1e-9);
+  assert.equal(amounts.v.vitd, undefined);
+  assert.equal(sourceRecordId('T', pea), 'NOW Sports · DSLD-314493');
+  assert.match(matrixCSV(amounts, 'Bezelye proteini'), /24;g;[^;]*;Ürün etiketi/u);
+  const [row] = recipeContributions({ items: [{ ref: {}, g: 33 }] }, () => pea, 'protein');
+  assert.equal(row.labelRecord.id, 'DSLD-314493');
+  assert.ok(Math.abs(row.value - 24) < 1e-9);
+});
+
+test('B275 preserves beverage volume and omits it from gram-based totals', () => {
+  const coffee = find('turk_kahvesi_sade', 'demleme');
+  const sage = find('adacayi_demleme', 'demleme');
+  const linden = find('ihlamur_cayi', 'demleme');
+  assert.equal(coffee.volumeMeasurement.values.caffeine, 129.6);
+  assert.equal(sage.volumeMeasurement.values.vitc, 0.665);
+  assert.equal(linden.volumeMeasurement.values.fe, 0.0023);
+  for (const item of [coffee, sage, linden]) assert.equal(item.volumeMeasurement.ml, 100);
+  const sum = aggregate([scaleItem(coffee, 200), scaleItem(sage, 140), scaleItem(linden, 180)]);
+  assert.deepEqual(sum.v, {});
+  assert.match(volumeMeasurementCSV(coffee.volumeMeasurement, coffee.name), /129,6;mg;100 mL;BAWAZEER-TURKISH/u);
 });

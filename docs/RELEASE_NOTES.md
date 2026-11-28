@@ -1,4 +1,11 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 79
+# 🫐 Besin Matriksi 1.1.2 Beta 80
+
+- Kalan 22 boş biçime ürün etiketi veya araştırma ölçümü eklendi. Etiket kaynaklarında marka, ürüne ait değerler ve bağlantı gösteriliyor.
+- Üç içeceğin 100 mL başına doğrulanmış ölçümleri besin ayrıntısında ve CSV'de gösteriliyor. Gram temelli tarif hesapları miktarı bilinmeyen katkıları boş bırakıyor.
+
+[Kaynaklar ve ölçüm temeli](DATA_RESEARCH.md#b275-kalan-22-biçimin-kaynakları)
+
+## Beta 79
 
 - Demlenmiş rooibos ve nane çayı için BLS 4.0'dan sekizer ölçülmüş mineral eklendi. Kaynak kartından ilgili tablo satırına ulaşılabilir.
 - Bu veri çalışmasında 73 tüketim biçimine 159 sayısal alan eklendi. Tamamen boş biçim sayısı 22'ye düştü.

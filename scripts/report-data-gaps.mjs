@@ -7,7 +7,7 @@ import { NUTRIENTS } from '../src/nutrients.js';
 const args = new Set(process.argv.slice(2));
 const read = file => JSON.parse(fs.readFileSync(new URL('../src/data/' + file, import.meta.url), 'utf8'));
 const curated = decodeDB(read('foods.json')).foods.flatMap(food => food.forms.map((form, index) => ({
-  id: food.id, name: food.tr, form: form.label, index, v: form.v, s: form.s,
+  id: food.id, name: food.tr, form: form.label, index, v: form.v, s: form.s, volumeMeasurement: form.volumeMeasurement,
 })));
 const forms = args.has('--extended')
   ? (decodeExt(read('foods-ext.json')).foods ?? []).map(food => ({
@@ -32,19 +32,21 @@ if (args.has('--summary')) {
     }
     return { key: nutrient.key, label: nutrient.label, unit: nutrient.unit, ...counts };
   });
-  const unavailable = forms.filter(form => Object.keys(form.v).length === 0).map(({ id, index, name, form }) => ({ id, index, name, form }));
-  console.log(JSON.stringify({ forms: forms.length, nutrientRows: NUTRIENTS.length, unavailable, nutrients }, null, 2));
+  const unavailable = forms.filter(form => !form.volumeMeasurement && Object.keys(form.v).length === 0).map(({ id, index, name, form }) => ({ id, index, name, form }));
+  const volumeOnly = forms.filter(form => form.volumeMeasurement).map(({ id, index, name, volumeMeasurement }) => ({ id, index, name, volumeMeasurement }));
+  console.log(JSON.stringify({ forms: forms.length, nutrientRows: NUTRIENTS.length, unavailable, volumeOnly, nutrients }, null, 2));
 } else {
   const csvCell = value => {
     let text = String(value ?? '');
     if (/^[=+\-@\t\r]/u.test(text)) text = "'" + text;
     return /[;"\r\n]/u.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
   };
-  const header = ['Besin kimliği', 'Besin', 'Tüketim biçimi', 'Biçim indeksi', 'Kayıtlı sayısal alan', 'Görünen sayısal alan', 'Verisi olmayan alan', 'Eksik bileşenler (anahtar: ad)'];
+  const header = ['Besin kimliği', 'Besin', 'Tüketim biçimi', 'Biçim indeksi', 'Kayıtlı sayısal alan', 'Görünen sayısal alan', 'Verisi olmayan alan', 'Eksik bileşenler (anahtar: ad)', 'Hacim ölçümü (gram dışında)'];
   const lines = rows.map(({ form, app }) => {
     const missing = NUTRIENTS.filter(nutrient => app.v[nutrient.key] == null);
     return [form.id, form.name, form.form, form.index, Object.keys(form.v).length, NUTRIENTS.length - missing.length,
-      missing.length, missing.map(nutrient => `${nutrient.key}: ${nutrient.label}`).join(' | ')];
+      missing.length, missing.map(nutrient => `${nutrient.key}: ${nutrient.label}`).join(' | '),
+      form.volumeMeasurement ? `${form.volumeMeasurement.ml} mL · ${Object.keys(form.volumeMeasurement.values).join(', ')} · ${form.volumeMeasurement.id}` : ''];
   });
   process.stdout.write('\ufeff' + [header, ...lines].map(row => row.map(csvCell).join(';')).join('\r\n') + '\r\n');
 }

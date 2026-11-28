@@ -17,11 +17,13 @@ test('her formun doğrulanmış değerleri veya açık kaynak boşluğu var', ()
     assert.ok(f.forms.length > 0, f.id);
     for (const fm of f.forms) {
       if (fm.unavailable) assert.deepEqual(fm.v, {});
+      else if (fm.volumeMeasurement) assert.ok(fm.volumeMeasurement.ml > 0 && Object.keys(fm.volumeMeasurement.values).length && Object.keys(fm.v).length === 0, `${f.id}/${fm.key}`);
+      else if (fm.labelRecord) assert.ok(Object.keys(fm.v).length > 0 && Object.values(fm.s).every(source => source === 'T'), `${f.id}/${fm.key}`);
       else if (fm.computed) assert.ok(Object.values(fm.s).every((x) => x === 'd'), `${f.id}/${fm.key}`);
       else if (fm.study) assert.ok(Object.keys(fm.v).length > 0 && Object.values(fm.s).every(source => source === 'S'), `${f.id}/${fm.key}`);
       else assert.ok(fm.v.energy != null && fm.v.protein != null, `${f.id}/${fm.key}`);
       for (const k of Object.keys(fm.v)) assert.ok(keys.has(k), `bilinmeyen anahtar ${k}`);
-      for (const [k, s] of Object.entries(fm.s)) assert.ok(['u', 'f', 'y', 'F', 'N', 'd', 'r', 'L', 'I', 'C', 'P', 'U', 'z', 'B', 'M', 'A', 'D', 'S'].includes(s), `${f.id} ${k} ${s}`);
+      for (const [k, s] of Object.entries(fm.s)) assert.ok(['u', 'f', 'y', 'F', 'N', 'd', 'r', 'L', 'I', 'C', 'P', 'U', 'z', 'B', 'M', 'A', 'D', 'S', 'T'].includes(s), `${f.id} ${k} ${s}`);
     }
   }
 });
@@ -225,9 +227,8 @@ test('USDA FNDDS hazır içecekler: Türk kahvesi ve bitkisel sütlü latte N et
 test("yalnız FDC Foundation'da olan mantarlar (aslan yelesi vb.) F etiketli; Türkiye'ye özgü ölçümsüz besinler açık notla (B119)", () => {
   const lm = DB.foods.find((f) => f.id === 'aslan_yelesi').forms[0];
   assert.ok(lm.v.energy > 0 && lm.v.protein > 0); assert.equal(lm.s.protein, 'F'); assert.ok(lm.usda.fdc);
-  for (const id of ['gemlik_zeytini', 'taflan']) {
-    const f = DB.foods.find((x) => x.id === id); assert.ok(f, id); assert.deepEqual(f.forms[0].v, {}); assert.ok(f.forms[0].unavailable);
-  }
+  assert.equal(DB.foods.find((f) => f.id === 'gemlik_zeytini').forms[0].s.fat, 'T');
+  assert.equal(DB.foods.find((f) => f.id === 'taflan').forms[0].s.protein, 'S');
   const pk = DB.foods.find((f) => f.id === 'patates_kizartmasi');
   assert.deepEqual(pk.forms.map((x) => x.key), ['pismis', 'firin', 'tava']);
   assert.ok(DB.foods.filter((f) => f.cat === 'balik').length >= 31);
@@ -237,7 +238,11 @@ test('protein tozları: whey izolat, soya tozu USDA; bitkisel/kazein/beef etiket
   const get = (id) => DB.foods.find((f) => f.id === id);
   assert.ok(get('whey_izolat').forms[0].v.protein > 50); // USDA SR28 14058: 58,1 g assert.equal(get('whey_izolat').animal, true);
   assert.equal(get('soya_protein_tozu').cat, 'takviye'); assert.equal(get('soya_protein_tozu').animal, false);
-  for (const id of ['bezelye_proteini', 'pirinc_proteini', 'kenevir_proteini', 'kazein', 'sigir_proteini']) assert.ok(get(id).forms[0].unavailable, id);
+  for (const id of ['bezelye_proteini', 'pirinc_proteini', 'kenevir_proteini', 'kazein', 'sigir_proteini']) {
+    const form = get(id).forms[0];
+    assert.equal(form.s.protein, 'T', id);
+    assert.ok(form.labelRecord?.brand, id);
+  }
   assert.equal(get('sigir_proteini').animal, true); assert.equal(get('kazein').animal, true);
   const k = get('kreatin').forms[0]; assert.equal(k.v.creatine, 87.92); assert.equal(k.s.creatine, 'd'); assert.equal(k.v.energy, undefined);
 });
@@ -403,8 +408,9 @@ test('Sütlü kahve tarif tahmini ve ayrı ristretto/lungo kafein kaynağı koru
   const turkishCoffee = get('turk_kahvesi_sade');
   assert.deepEqual(turkishCoffee.forms[0].v, {});
   assert.deepEqual(turkishCoffee.forms[0].s, {});
-  assert.match(turkishCoffee.forms[0].unavailable, /Gram başına besin değerleri/);
-  assert.match(turkishCoffee.note, /129,6 mg kafein \/ 100 mL.*10\.3389\/fnut\.2024\.1407590/);
+  assert.equal(turkishCoffee.forms[0].volumeMeasurement.values.caffeine, 129.6);
+  assert.equal(turkishCoffee.forms[0].volumeMeasurement.ml, 100);
+  assert.equal(turkishCoffee.forms[0].volumeMeasurement.url, 'https://doi.org/10.3389/fnut.2024.1407590');
   assert.equal(get('kahve_kafeinsiz').forms[0].usda.ndb, '14201');
   assert.equal(get('espresso_kafeinsiz').forms[0].usda.ndb, '14202');
   assert.ok(get('kahve_kafeinsiz').forms[0].v.caffeine < get('kahve').forms[0].v.caffeine);

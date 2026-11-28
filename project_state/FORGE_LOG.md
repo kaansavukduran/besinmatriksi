@@ -1573,3 +1573,9 @@
 - BLS 4.0 kaynak sayfalarıyla karşılaştırılan 16 mineral değeri demlenmiş nane ve rooibosa eklendi. B271'e göre 73 biçimde 159 yeni alan ve 22 tamamen boş biçim. [Kaynaklar ve boşluklar](../docs/DATA_RESEARCH.md#b274-rooibos-ve-nane-demlemesindeki-mineraller)
 - B272 CI, Bilgi ekranında İngilizce kaynak özetinin Türkçeye döndüğünü yakaladı. İki dilin özetleri katalogda tutuluyor. B051 ve B171 dört Chromium denemesinde geçti. Yerel Chromium, Firefox ve WebKit'te Türkçe ve İngilizce yeni kaynaklar ile çevrimdışı yeniden açılış geçti.
 - Yeniden üretimde katalog özetleri eşleşti. 39 lisans bildirimi doğrulandı. Birim testleri, web ve tek HTML derlemeleri ile paket bütçesi geçti.
+
+## B275 · Son 22 katalog biçimi · 28 Kasım 2026
+
+- `8cfc4f4` tabanında tamamen boş 22 biçim bulundu. 17 etiket kaydı, iki taze besin ölçümü ve üç hacim ölçümüyle tamamı kaynaklandırıldı. Önceki miktarlar, kaynak etiketleri ve biçim indeksleri eşleşti. [Kaynak dökümü](../docs/DATA_RESEARCH.md#b275-kalan-22-biçimin-kaynakları)
+- 123 gram temelli ve 6 hacim temelli alan. Hacim satırları besin kartında ve CSV'de ölçüm birimiyle görünür. Tarif toplamı gram ve hacmi karıştırmaz.
+- 43 birim test dosyası, veri üretimi, 46 kaynak bildirimi, paket bütçesi, web ve tek HTML derlemeleri geçti. Türkçe mobil ve İngilizce masaüstü Chromium'da ürün bağlantısı, tarif katkısı, üç içecek kartı, CSV ve çevrimdışı açılış sınandı.

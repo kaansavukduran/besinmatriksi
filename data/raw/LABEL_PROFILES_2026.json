@@ -1,0 +1,285 @@
+[
+  {
+    "id": "FDC-2406486",
+    "database": "USDA FoodData Central Branded",
+    "brand": "Essential Living Foods",
+    "product": "White mulberries",
+    "url": "https://fdc.nal.usda.gov/food-details/2406486/nutrients",
+    "servingGrams": 28.0,
+    "amounts": {
+      "na": 24.9,
+      "carb": 21.0,
+      "fiber": 3.0,
+      "sugars": 12.0,
+      "protein": 3.0,
+      "ca": 70.0,
+      "fe": 4.0,
+      "energy": 89.9
+    }
+  },
+  {
+    "id": "FDC-2400347",
+    "database": "USDA FoodData Central Branded",
+    "brand": "Simple Truth",
+    "product": "Freeze-dried strawberries",
+    "url": "https://fdc.nal.usda.gov/food-details/2400347/nutrients",
+    "servingGrams": 28.0,
+    "amounts": {
+      "fat": 0.501,
+      "carb": 23.0,
+      "fiber": 5.99,
+      "sugars": 15.0,
+      "protein": 2.0,
+      "ca": 50.1,
+      "fe": 1.2,
+      "k": 460,
+      "energy": 100
+    }
+  },
+  {
+    "id": "FDC-2605642",
+    "database": "USDA FoodData Central Branded",
+    "brand": "Good & Gather",
+    "product": "Unsweetened dried kiwi",
+    "url": "https://fdc.nal.usda.gov/food-details/2605642/nutrients",
+    "servingGrams": 57.0,
+    "amounts": {
+      "fat": 0.998,
+      "carb": 44.0,
+      "fiber": 3.99,
+      "sugars": 25.0,
+      "protein": 3.0,
+      "ca": 140,
+      "fe": 0.598,
+      "k": 790,
+      "energy": 200
+    }
+  },
+  {
+    "id": "FDC-2164542",
+    "database": "USDA FoodData Central Branded",
+    "brand": "Swad",
+    "product": "Solid cane jaggery",
+    "url": "https://fdc.nal.usda.gov/food-details/2164542/nutrients",
+    "servingGrams": 30.0,
+    "amounts": {
+      "energy": 110,
+      "carb": 26.6,
+      "sugars": 26.4
+    }
+  },
+  {
+    "id": "FDC-2412808",
+    "database": "USDA FoodData Central Branded",
+    "brand": "Nutricost",
+    "product": "Unflavored micellar casein",
+    "url": "https://fdc.nal.usda.gov/food-details/2412808/nutrients",
+    "servingGrams": 30.0,
+    "amounts": {
+      "cholesterol": 20.1,
+      "na": 24.9,
+      "protein": 24.0,
+      "ca": 578,
+      "k": 135,
+      "energy": 110
+    }
+  },
+  {
+    "id": "FDC-2671792",
+    "database": "USDA FoodData Central Branded",
+    "brand": "Bob's Red Mill",
+    "product": "Hemp protein powder",
+    "url": "https://fdc.nal.usda.gov/food-details/2671792/nutrients",
+    "servingGrams": 31,
+    "amounts": {
+      "fat": 2.0,
+      "carb": 13.0,
+      "fiber": 11.0,
+      "sugars": 1.0,
+      "protein": 12.0,
+      "ca": 44.0,
+      "fe": 6.01,
+      "k": 391,
+      "energy": 120
+    }
+  },
+  {
+    "id": "FDC-2273557",
+    "database": "USDA FoodData Central Branded",
+    "brand": "Frontier Co-op",
+    "product": "Inactive nutritional yeast flakes",
+    "url": "https://fdc.nal.usda.gov/food-details/2273557/nutrients",
+    "servingGrams": 11.0,
+    "amounts": {
+      "carb": 4.0,
+      "fiber": 2.0,
+      "sugars": 2.0,
+      "protein": 5.0,
+      "k": 275,
+      "energy": 40.0
+    }
+  },
+  {
+    "id": "DSLD-314493",
+    "database": "NIH Dietary Supplement Label Database",
+    "brand": "NOW Sports",
+    "product": "Pea Protein Pure Unflavored",
+    "url": "https://dsld.od.nih.gov/label/314493",
+    "servingGrams": 33,
+    "amounts": {
+      "energy": 120,
+      "fat": 2,
+      "na": 320,
+      "carb": 1,
+      "protein": 24,
+      "fe": 8,
+      "ca": 43,
+      "k": 83
+    }
+  },
+  {
+    "id": "DSLD-200183",
+    "database": "NIH Dietary Supplement Label Database",
+    "brand": "Sunwarrior",
+    "product": "Classic Protein Natural",
+    "url": "https://dsld.od.nih.gov/label/200183",
+    "servingGrams": 25,
+    "amounts": {
+      "energy": 100,
+      "fat": 2,
+      "sfa": 1,
+      "carb": 1,
+      "fiber": 1,
+      "protein": 20,
+      "ca": 20,
+      "fe": 1.5,
+      "na": 60
+    }
+  },
+  {
+    "id": "DSLD-335361",
+    "database": "NIH Dietary Supplement Label Database",
+    "brand": "NOW Sports",
+    "product": "Organic Pumpkin Seed Protein Unflavored",
+    "url": "https://dsld.od.nih.gov/label/335361",
+    "servingGrams": 15,
+    "amounts": {
+      "energy": 50,
+      "na": 85,
+      "carb": 3,
+      "fiber": 1,
+      "protein": 10,
+      "ca": 17,
+      "fe": 3.4,
+      "k": 356,
+      "mg": 177
+    }
+  },
+  {
+    "id": "DSLD-330334",
+    "database": "NIH Dietary Supplement Label Database",
+    "brand": "BulkSupplements.com",
+    "product": "Beef Protein Isolate Powder 30 g",
+    "url": "https://dsld.od.nih.gov/label/330334",
+    "servingGrams": 30,
+    "amounts": {
+      "energy": 130,
+      "na": 40,
+      "protein": 25
+    }
+  },
+  {
+    "id": "DSLD-318681",
+    "database": "NIH Dietary Supplement Label Database",
+    "brand": "BUBS Naturals",
+    "product": "Collagen Peptides Unflavored",
+    "url": "https://dsld.od.nih.gov/label/318681",
+    "servingGrams": 20,
+    "amounts": {
+      "energy": 70,
+      "protein": 18,
+      "na": 80
+    }
+  },
+  {
+    "id": "DSLD-51729",
+    "database": "NIH Dietary Supplement Label Database",
+    "brand": "Natural Factors",
+    "product": "Vegan Protein Unflavored",
+    "url": "https://dsld.od.nih.gov/label/51729",
+    "servingGrams": 24.7,
+    "amounts": {
+      "energy": 100,
+      "fat": 1,
+      "carb": 2,
+      "fiber": 2,
+      "protein": 20,
+      "na": 140
+    },
+    "archived": true
+  },
+  {
+    "id": "TR-TAT-SIYEZ",
+    "database": "Manufacturer label",
+    "brand": "TAT",
+    "product": "Siyez bulguru",
+    "url": "https://tatbakliyat.com/urunler/superfoodssiyezbulguru.html",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 326,
+      "energy_kj": 1391,
+      "fat": 2,
+      "sfa": 0.3,
+      "carb_avail": 65,
+      "sugars": 4,
+      "fiber": 15,
+      "protein": 12
+    }
+  },
+  {
+    "id": "TR-SELEKOY-GEMLIK",
+    "database": "Supplier label",
+    "brand": "Seleköy",
+    "product": "Gemlik black olives, brined with added oil",
+    "url": "https://www.migros.com.tr/selekoy-dogal-siyh-zeytn-yagli-salamura-260-290m-p-2bead64",
+    "servingGrams": 100,
+    "basis": "The label declares 5.5 g salt per 100 g. Sodium equivalent is 2200 mg using salt = sodium × 2.5.",
+    "amounts": {
+      "energy": 377.5,
+      "energy_kj": 1578,
+      "fat": 39.8,
+      "sfa": 7.9,
+      "carb_avail": 0.6,
+      "protein": 2,
+      "na": 2200
+    }
+  },
+  {
+    "id": "TR-KUKRER-NAR",
+    "database": "Supplier label",
+    "brand": "Kemal Kükrer",
+    "product": "Pomegranate molasses, concentrated pomegranate only",
+    "url": "https://www.a101.com.tr/kapida/temel-gida/kemal-kukrer-nar-eksisi-250-ml_p-18001087",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 293,
+      "energy_kj": 1244,
+      "carb_avail": 73,
+      "sugars": 51,
+      "protein": 0.2
+    }
+  },
+  {
+    "id": "TR-SPICELITH-ISOT",
+    "database": "Manufacturer label",
+    "brand": "Spicelith",
+    "product": "Dried Urfa isot pepper",
+    "url": "https://www.spicelith.com/products/isot",
+    "servingGrams": 100,
+    "amounts": {
+      "fat": 8,
+      "protein": 12,
+      "fiber": 25
+    }
+  }
+]

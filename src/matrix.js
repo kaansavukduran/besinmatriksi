@@ -14,11 +14,11 @@ const MEASURED_ZERO_SRC = new Set(['u', 'i', 'k', 'f', 'F', 'N', 'y', 'L', 'I', 
 
 const nl = nutrientLabel;
 
-const SRC_LABEL = { r: 'Tahmin (tarif)', u: 'USDA', N: 'USDA FNDDS', F: 'USDA FDC', f: 'USDA Flavonoid', y: 'USDA İzoflavon', L: 'USDA SR Legacy', I: 'USDA İyot', C: 'USDA Kolin', P: 'USDA Proantosiyanidin', U: 'USDA Pürin', B: 'UK CoFID 2021', M: SOURCES.M.short, A: SOURCES.A.short, D: SOURCES.D.short, S: SOURCES.S.short, z: 'Varsayılan 0', i: 'IFCT', e: 'Tahmin', d: 'Hesap', m: 'Karma', k: 'Etiket' };
+const SRC_LABEL = { r: 'Tahmin (tarif)', u: 'USDA', N: 'USDA FNDDS', F: 'USDA FDC', f: 'USDA Flavonoid', y: 'USDA İzoflavon', L: 'USDA SR Legacy', I: 'USDA İyot', C: 'USDA Kolin', P: 'USDA Proantosiyanidin', U: 'USDA Pürin', B: 'UK CoFID 2021', M: SOURCES.M.short, A: SOURCES.A.short, D: SOURCES.D.short, S: SOURCES.S.short, T: SOURCES.T.short, z: 'Varsayılan 0', i: 'IFCT', e: 'Tahmin', d: 'Hesap', m: 'Karma', k: 'Etiket' };
 const SRC_TITLE = {
   r: SOURCES.r.long, u: SOURCES.u.long, N: SOURCES.N.long, F: SOURCES.F.long, f: SOURCES.f.long, y: SOURCES.y.long, L: SOURCES.L.long, I: SOURCES.I.long, C: SOURCES.C.long, P: SOURCES.P.long, B: SOURCES.B.long, U: SOURCES.U.long, z: SOURCES.z.long, i: SOURCES.i.long, e: SOURCES.e.long,
   d: 'Diğer ölçülmüş değerlerden hesaplandı (ör. tuz = sodyum × 2,5)', m: 'Tarifteki malzemeler farklı kaynaklardan', k: 'Kullanıcının ürün etiketinden girdiği değer',
-  M: SOURCES.M.long, A: SOURCES.A.long, D: SOURCES.D.long, S: SOURCES.S.long,
+  M: SOURCES.M.long, A: SOURCES.A.long, D: SOURCES.D.long, S: SOURCES.S.long, T: SOURCES.T.long,
 };
 
 export function dominantSource(sources) {
@@ -38,6 +38,7 @@ export function sourceRecordId(s, item) {
   if (s === 'A' && item.ciqual) return `Ciqual ${item.ciqual.id}`;
   if (s === 'D' && item.frida) return `Frida ${item.frida.id}`;
   if (s === 'S' && item.study) return `${L(item.study.author)} (${item.study.year}) · ${item.study.id}`;
+  if (s === 'T' && item.labelRecord) return `${item.labelRecord.brand} · ${item.labelRecord.id}`;
   if (s === 'i' && item.ifct?.code) return `IFCT ${item.ifct.code}`;
   return '';
 }
@@ -293,6 +294,10 @@ function identityCard(item, r, cfg, ctx) {
       const { id, author, year, url } = item.study;
       rows.push([SOURCES.S.short, `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(L(author))} (${year})</a> · ${esc(id)}`]);
     }
+    if (item.labelRecord) {
+      const { id, brand, url } = item.labelRecord;
+      rows.push([SOURCES.T.short, `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(brand)}</a> · ${esc(id)}`]);
+    }
     if (item.recipeOf) rows.push(['Tahmin (tarif)', L("Ölçüm değil; USDA malzemelerinden şu oranla hesaplandı:") + ' ' + item.recipeOf.map((x) => `${pctText(fmtNum(x.pct))} ${esc(x.desc)}`).join(' + ')]);
     if (item.recipeYield) rows.push([L('Pişme verimi'), L("Pişmiş ağırlık / çiğ malzeme ağırlığı: %{n}; kayıp su sayıldı. Vitaminler, şeker türleri, amino asitler ve yağ asidi ayrıntısı ısıyla değiştiği için hesaplanmadı (veri yok).", { n: fmtNum(item.recipeYield) })]);
     if (item.ifct) rows.push(['IFCT kaydı', `${esc(item.ifct.name)} <span class="muted">· ${esc(item.ifct.code)}${item.ifct.regions ? ' · ' + L("{n} bölge örneği", { n: item.ifct.regions }) : ''}</span>`]);
@@ -300,6 +305,21 @@ function identityCard(item, r, cfg, ctx) {
     rows.push(['Değişkenler', L("Çeşit, olgunluk, mevsim, toprak, saklama ve laboratuvar yöntemi değerleri değiştirir; iki kaynak arasındaki fark doğal aralığı gösterir.")]);
   }
   return `<div class="idcard">${rows.map(([k, v]) => `<div class="kv"><span>${L(k)}</span><span>${v}</span></div>`).join('')}</div>`;
+}
+
+function volumeMeasurementCard(measurement) {
+  const { ml, values, author, year, url } = measurement;
+  const nutrients = Object.entries(values).map(([key, value]) => {
+    const nutrient = NUTRIENT_BY_KEY[key];
+    const amount = fmtAmount(value, nutrient.unit, 'high');
+    return `<div class="kv" data-volume-nutrient="${key}"><span>${esc(nl(nutrient))}</span><strong>${amount.n} ${esc(amount.u)}</strong></div>`;
+  }).join('');
+  return `<section class="idcard" aria-labelledby="measure-volume-title">
+    <h2 id="measure-volume-title">${L("{n} mL için ölçülen değerler", { n: fmtNum(ml) })}</h2>
+    ${nutrients}
+    <p class="hint">${L("Çalışma hacim başına ölçüm bildiriyor. Bu değerler gram üzerinden hesaplanan tarif ve günlük toplamlarına girmez.")}</p>
+    <p><a href="${esc(url)}" target="_blank" rel="noopener">${esc(author)} (${year})</a></p>
+  </section>`;
 }
 
 function coverage(r, cfg) {
@@ -367,6 +387,7 @@ export function basicCard(r, cfg, title = null, opts = {}) {
 export function renderMatrix(r, cfg, ctx = {}) {
   cfg = normalizeSettings(cfg);
   const item = ctx.item || null;
+  if (item?.volumeMeasurement) return volumeMeasurementCard(item.volumeMeasurement);
   cfg.sourceItem = item;
   cfg.aminoProfile = ctx.aminoProfile;
   // Değerlerin çoğu tek kaynaktan geliyorsa o kaynağın etiketi her satırda tekrarlanmaz; bir kez üstte yazılır,

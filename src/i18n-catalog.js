@@ -3,6 +3,21 @@ export const CATALOG_EN = {
   "Değerler hazır su kefiri içindir. Marka ve fermantasyon süresi bileşimi değiştirir.": "Values are for a ready-to-drink water kefir. Brands and fermentation times affect its composition.",
   "Ölçümler Türkiye kökenli, kükürtsüz ve güneşte kurutulmuş bir paketli kayısı örneğine ait. Ürüne paketlemeden önce kontrollü ek kurutma uygulanmış. Enerji ve toplam diyet lifi ölçümü bulunmuyor.": "Measurements come from a retail sample of unsulphured sun-dried apricots of Turkish origin. The product underwent controlled additional drying before packaging. Energy and total dietary fibre were not reported.",
   "Araştırma ölçümü": "Research measurement",
+  "Ürün etiketi": "Product label",
+  "Belirtilen ürünün etiketindeki sayısal değerler": "Values declared on the identified product's label",
+  "Değerler aşağıda belirtilen ürünün etiketine aittir. Etiketler markaya ve formülasyona göre değişir.": "Values come from the product label identified below. Labels vary by brand and formulation.",
+  "Dondurularak kurutulmuş çilek için ürün etiketi. Kurutma yöntemi değerleri değiştirebilir.": "Product label for freeze-dried strawberries. Nutrient values can vary with the drying method.",
+  "Yağ eklenmiş salamura Gemlik zeytini için Seleköy ürün etiketi.": "Seleköy product label for brined Gemlik olives packed with added oil.",
+  "Natural Factors arşiv etiketi. Bezelye ve pirince ek olarak kabak çekirdeği, kinoa, chia, spirulina ve klorella içerir.": "Archived Natural Factors label. The blend includes pumpkin seed, quinoa, chia, spirulina and chlorella alongside pea and rice.",
+  "Vitamin eklenmemiş Frontier Co-op ürünü. Etikette B12 miktarı bildirilmemiştir.": "Unfortified Frontier Co-op product. The label does not declare a vitamin B12 amount.",
+  "CREA, çiğ mantarın yenebilir kısmını ölçtü. Yalnız uzmanca tanınmış mantarları tüketin; zehirli benzerleri vardır.": "CREA analysed the edible portion of the raw mushroom. Only eat mushrooms identified by an expert, as toxic lookalikes exist.",
+  "Sakarya’da incelenen 54KY-06 taze karayemiş örneği. Değerler çeşide göre değişir.": "Fresh cherry laurel sample 54KY-06 from Sakarya. Values vary by variety.",
+  "Çalışmada 3 g tıbbi adaçayı yaprağı 150 mL suyla 5 dakika demlendi.": "The study brewed 3 g of common sage leaves in 150 mL water for 5 minutes.",
+  "Filibe’de incelenen ıhlamur çiçeği demlemelerinde ölçülen ortanca değerler.": "Median values measured in linden blossom infusions studied in Plovdiv.",
+  "Üç kavrumdaki Türk kahvesi örneklerinin ortalaması. Kahve dozu ve pişirme yöntemi fincandaki kafein miktarını değiştirir.": "Mean of the Turkish coffee samples at three roast levels. The coffee dose and brewing method affect caffeine per cup.",
+  "{n} mL için ölçülen değerler": "Measurements per {n} mL",
+  "{n} biçimde ölçüm yalnız hacim başına yayımlandı.": "For {n} forms, published measurements are available by volume only.",
+  "Çalışma hacim başına ölçüm bildiriyor. Bu değerler gram üzerinden hesaplanan tarif ve günlük toplamlarına girmez.": "The study reports measurements by volume. Recipes and diary totals calculated by weight exclude these values.",
   "Yayımlanmış araştırmadaki örneğin bileşim ölçümü": "Composition measured in a sample from a published study",
   "Smanalieva ve ark.": "Smanalieva et al.",
   "Bu kuru meyve için bu katalogdaki kaynaklarda doğrulanmış ayrı besin ölçümü yok. Taze meyve veya başka kurutulmuş ürünlerin değerleri kullanılmadı; ambalaj değerlerini Kendi besinim ile ekleyebilirsin.": "There is no verified separate nutrient measurement for this dried fruit in this catalogue’s sources. Values from fresh fruit or other dried products were not used; add package values using My foods.",
@@ -44,5 +59,5 @@ export const CATALOG_EN = {
   "Araştırmadaki 60 g uzun çekim örneğinde ortalama 204 mg kafein ölçüldü. Çekirdek ve hazırlama yöntemi sonucu değiştirir.": "The 60 g lungo in this study averaged 204 mg caffeine. Bean choice and preparation affect the amount.",
   "Dondurulmuş pizzanın fırında pişirilmiş ağırlığı içindir; donmuş/pişmemiş gramla aynı değildir. Marka, hamur ve üst malzemeler değerleri değiştirir. Pepperoni içeren USDA pizza kaydıdır; Türkiye’deki sucuklu pizzayla aynı tarif değildir.": "Values refer to the baked weight of frozen pizza, not its frozen/unbaked weight. Brands, crusts and toppings affect the values. This USDA pizza record contains pepperoni; it is not the same recipe as Turkish sucuk pizza.",
   "İlk biçim paneli kızarmış tavuk parçalarıdır. İkinci biçim, önceden pişirilmiş dondurulmuş nuggetın tekrar ısıtılmamış ağırlığı içindir. Kızartma ve sos eklemek değerleri değiştirir.": "The first form is breaded, fried chicken pieces. The second is precooked frozen nuggets weighed before reheating. Frying and adding sauces change the values.",
-  "USDA FNDDS, “Türk kahvesi” adı altında demleme kahve + şeker tarifini kullanır. Geleneksel telveli pişirme ve fincan boyutu değişebilir; sade Türk kahvesi ayrı kayıtta veri boşluğu olarak gösterilir.": "USDA FNDDS uses a brewed coffee and sugar recipe under the name Turkish coffee. Traditional preparation with grounds and cup sizes vary; unsweetened Turkish coffee is shown as a separate record with a data gap."
+  "USDA FNDDS, “Türk kahvesi” adı altında demleme kahve + şeker tarifini kullanır. Geleneksel telveli pişirme ve fincan boyutu değişebilir; sade Türk kahvesinin hacim başına ölçümü ayrı kayıtta gösterilir.": "USDA FNDDS uses a recipe with brewed coffee and sugar under the name Turkish coffee. Traditional preparation with grounds and cup sizes vary. The separate unsweetened Turkish coffee entry shows a measurement by volume."
 };

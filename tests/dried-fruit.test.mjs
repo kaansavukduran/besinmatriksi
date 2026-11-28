@@ -9,8 +9,8 @@ test('B155 nine dried-fruit selections use their own USDA dry/prepared records a
  for(const id of ['kuru_mango','kuru_turna_yemisi','kuru_yaban_mersini']){assert.match(food(id).tr,/şekerli/);assert.match(food(id).forms[0].usda.desc,/sweetened/);}
  assert.deepEqual(food('kuru_armut').allergens,['sulfit']);assert.match(food('muz_cipsi').tr,/kızartılmış/);
 });
-test('B155 three unmeasured dried fruits keep their data gaps',()=>{
- for(const id of ['kuru_dut','kuru_cilek','kuru_kivi']){const f=food(id),fm=f.forms[0];assert.equal(categoryContains(f,'meyve'),true);assert.deepEqual(fm.v,{});assert.deepEqual(fm.s,{});assert.equal(fm.usda,null);assert.ok(fm.unavailable);}
+test('B275 dried fruits use identified product labels while sun-dried apricot keeps its own profile',()=>{
+ for(const id of ['kuru_dut','kuru_cilek','kuru_kivi']){const f=food(id),fm=f.forms[0];assert.equal(categoryContains(f,'meyve'),true);assert.equal(fm.s.energy,'T');assert.equal(fm.usda,null);assert.ok(fm.labelRecord.id.startsWith('FDC-'));assert.equal(fm.v.b12,undefined);}
  const sun=food('gun_kurusu_kayisi');for(const q of ['gün kurusu','günkurusu','gunkursu','kükürtsüz kuru kayısı','unsulfured apricot'])for(const t of norm(q).split(' '))assert.ok(searchKey(sun).includes(t),q);
  assert.equal(food('kuru_kayisi').forms[0].usda.ndb,'09032');assert.equal(food('kuru_kayisi').forms[0].v.energy,241);assert.ok(!food('kuru_kayisi').tr.includes('Gün kurusu'));
 });

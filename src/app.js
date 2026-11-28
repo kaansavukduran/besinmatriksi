@@ -11,7 +11,7 @@ import { createPrintController } from './print.js';
 import { FONTS, fontStack, ensureFont, headingFont, ensureHeadingFont } from './fonts.js';
 import { loadSettings, saveSettings, DEFAULT_SETTINGS, THEMES, ACCENTS, loadRecipes, saveRecipes, newRecipe, exportPayload, parseImport, mergeImport, saveImportState, loadCustom, saveCustom, loadSearches, saveSearches, loadProfiles, loadCollections, loadRecent, saveRecent, pushRecent } from './store.js';
 import { esc, fmtNum, fmtAmount, fmtExactAmount, clamp, download, uid, configureFormatting, norm, pctText, fmtPct } from './util.js';
-import { matrixCSV } from './export.js';
+import { matrixCSV, volumeMeasurementCSV } from './export.js';
 import { contrastRatio, accentText, parseTheme, COLOR_LABELS, validColor, themeTextContrast } from './theme.js';
 import { renderThemeEditor, themePreview } from './theme-editor.js';
 import { focusSelector, syncModalFocus, trapModalTab } from './accessibility.js';
@@ -703,12 +703,19 @@ async function importText(t) {
 }
 
 function exportCSV() {
-  let r, title;
+  let r, title, measurement;
   if (S.tab === 'tarif') { const x = selectedRecipeResult(); const rc = x.rc; r = x.r; title = `${rc.name} – ${x.basisLabel}`; }
-  else if (S.sel) { const item = resolve(S.sel); r = scaleItem(item, S.amount); title = `${item.name} – ${item.formLabel} – ${fmtNum(S.amount)} ${item.customLiquid ? 'mL' : 'g'}`; }
+  else if (S.sel) {
+    const item = resolve(S.sel);
+    measurement = item.volumeMeasurement;
+    if (!measurement) r = scaleItem(item, S.amount);
+    const basis = measurement ? `${fmtNum(measurement.ml)} mL` : `${fmtNum(S.amount)} ${item.customLiquid ? 'mL' : 'g'}`;
+    title = `${item.name} – ${item.formLabel} – ${basis}`;
+  }
   else return;
   const safe = title.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60);
-  download(`besin-matriksi-${safe}.csv`, matrixCSV(r, title, S.settings), 'text/csv;charset=utf-8');
+  const csv = measurement ? volumeMeasurementCSV(measurement, title) : matrixCSV(r, title, S.settings);
+  download(`besin-matriksi-${safe}.csv`, csv, 'text/csv;charset=utf-8');
   toast(L("CSV hazırlandı"));
 }
 

@@ -133,5 +133,83 @@
     "title": "German Food Composition Database (BLS 4.0): Brewed peppermint tea",
     "basis": "N721000, peppermint tea as prepared, per 100 g edible portion. Positive concentrations marked Analyse. Manganese converted from µg to mg. Iodide excluded from the total iodine field. Dataset DOI: https://doi.org/10.25826/Data20251217-134202-0",
     "values": {"na":2.9,"k":14.4,"ca":7.4,"mg":2.9,"p":0.8,"fe":0.006,"zn":0.0171,"mn":0.0182}
+  },
+  {
+    "id": "CREA-006020",
+    "author": "CREA, Marletta and Camilli",
+    "year": 2019,
+    "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/006020",
+    "licence": "Reuse with original source attribution",
+    "licenceUrl": "https://www.alimentinutrizione.it/tabelle-di-composizione-degli-alimenti",
+    "title": "CREA Food Composition Tables: raw Caesar’s mushroom",
+    "basis": "CREA Centro di ricerca Alimenti e Nutrizione. Tabelle di composizione degli alimenti, 2019 update. Code 006020, Amanita caesarea, raw edible portion, per 100 g. Selected analytical rows (A); imputed rows excluded.",
+    "values": {
+      "water": 92.9,
+      "protein": 2,
+      "fat": 0.3,
+      "ca": 17,
+      "p": 89,
+      "fe": 1.1,
+      "thiamin": 0.1,
+      "riboflavin": 0.31,
+      "niacin": 4,
+      "vitc": 3
+    }
+  },
+  {
+    "id": "SAK-54KY-06",
+    "author": "Beyhan, Demir and Yurt",
+    "year": 2018,
+    "url": "https://dergipark.org.tr/en/pub/bahce/article/500071",
+    "licence": "CC BY",
+    "licenceUrl": "https://dergipark.org.tr/en/pub/bahce/page/17229",
+    "title": "Biochemical characteristics of cherry laurel from Sakarya",
+    "basis": "Volume 47, issue 1, pages 17–22, Table 2, fresh fruit genotype 54KY-06. Kjeldahl crude protein. Water is the remainder from reported 25.49 g dry matter per 100 g fresh sample. Soluble solids and non-comparable phenolic units excluded.",
+    "values": {
+      "protein": 2.31,
+      "water": 74.51
+    }
+  },
+  {
+    "id": "SAGE-YAMAN-S3",
+    "author": "Yaman",
+    "year": 2020,
+    "url": "https://doi.org/10.1590/1413-7054202044023220",
+    "licence": "CC BY 4.0",
+    "title": "Lemon balm and sage herbal teas: Quantity and infusion time on the benefit of the content",
+    "basis": "Table 1 and Vitamin C content section, S3 sample (3 g Salvia officinalis leaves in 150 mL water, 5 min). The Results give 6.65 µg L-ascorbic acid per mL, equivalent to 0.665 mg/100 mL.",
+    "basisMl": 100,
+    "values": {
+      "vitc": 0.665
+    }
+  },
+  {
+    "id": "TILIA-PLOVDIV",
+    "author": "Varbanova, Georgieva and Stefanova",
+    "year": 2024,
+    "url": "https://doi.org/10.3390/environments11120274",
+    "licence": "CC BY 4.0",
+    "title": "Micro- and trace elements in linden blossom infusions",
+    "basis": "Section 4, median of measured linden blossom infusions. Published zinc 55, manganese 36, iron 23 and copper 17 µg/L converted to mg per 100 mL. Particulate contaminants and below-quantification values excluded.",
+    "basisMl": 100,
+    "values": {
+      "zn": 0.0055,
+      "mn": 0.0036,
+      "fe": 0.0023,
+      "cu": 0.0017
+    }
+  },
+  {
+    "id": "BAWAZEER-TURKISH",
+    "author": "Bawazeer et al.",
+    "year": 2024,
+    "url": "https://doi.org/10.3389/fnut.2024.1407590",
+    "licence": "CC BY 4.0",
+    "title": "Comparative study of Saudi and Turkish coffee consumption in Saudi Arabia: insights into sociodemographic factors and caffeine intake",
+    "basis": "The reported mean for Turkish coffee across three roast levels is 129.6 mg caffeine per 100 mL. No density from this sample is specified.",
+    "basisMl": 100,
+    "values": {
+      "caffeine": 129.6
+    }
   }
 ]
