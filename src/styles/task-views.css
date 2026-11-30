@@ -28,6 +28,7 @@
   background: var(--card);
 }
 :root[data-ui-narrow="true"] .top { position: relative; justify-content: space-between; }
+:root[data-ui-narrow="true"] .top:has(.nav-overflow[data-open="true"]) { z-index: 50; }
 :root[data-ui-scaled="true"][data-ui-narrow="true"] .top .tabs { position: relative; inset: auto; flex: 1 1 100%; }
 
 @media (max-width: 700px) {

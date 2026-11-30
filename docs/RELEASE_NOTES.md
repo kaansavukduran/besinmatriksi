@@ -1,4 +1,12 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 83
+# 🫐 Besin Matriksi 1.1.2 Beta 84
+
+- Altın çileğin Portekiz örneği, Müsan isot, Japonya besin tablosundaki tempeh ve suda pişmiş karışık tür karides eklendi. Yumurta mantarı için CREA’nın enerji ve lif tahminleri gösteriliyor.
+- Kaynağın tahmin ve hesap olarak verdiği sayılar besin ayrıntısı, tarif kaynak dökümü ve CSV’de «Kaynak tahmini» etiketiyle görünür.
+- Gün kurusu kayısının kükürtsüz araştırma örneği yeniden açıkça adlandırılıyor. Dar ekranlarda Aion, açık gezinme menüsünün altına alındı.
+
+[Kaynaklar ve veri kapsamı](DATA_RESEARCH.md#b279-kaynak-tahminleri-ve-yeni-ölçümler)
+
+## Beta 83
 
 - Tarhana, yayla çorbası, karnıyarık, şalgam suyu, boza ve iki yağ oranında süzme yoğurt eklendi.
 - Gün kurusu kayısı ve üzüm pekmezi için markalı etiket biçimleri, mercimek filizi için toplam diyet lifi eklendi. NOW Sports whey izolat tek porsiyonda dokuz esansiyel amino asit değeri gösteriyor.

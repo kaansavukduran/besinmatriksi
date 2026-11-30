@@ -1,5 +1,7 @@
 // B141 katalog açıklamaları; ana sözlük tarafından kullanılır.
 export const CATALOG_EN = {
+  'Kaynak tahmini': 'Source estimate',
+  'Kaynak, bu değeri tahmin veya hesap olarak bildiriyor': 'The source reports this value as estimated or calculated',
   "{n} mL için etiket değerleri": "Label values per {n} mL",
   "Etiket hacim başına değer bildiriyor. Bu değerler gram üzerinden hesaplanan tarif ve günlük toplamlarına girmez.": "The label reports values by volume. These values are excluded from gram-based recipe and diary totals.",
   "Paket talimatına göre hazırlanmış çorbanın etiket değerleri.": "Label values for soup prepared according to the package instructions.",
@@ -7,7 +9,7 @@ export const CATALOG_EN = {
   "Amino asitler, üreticinin bu ürün için yayımladığı tipik profil örneğidir. Miktarlar üretim partisine göre değişebilir.": "The amino acids are from the manufacturer's typical profile for this product. Amounts may vary by batch.",
   "NOW Sports biçimindeki amino asitler üreticinin tipik profil örneğidir. Miktarlar üretim partisine göre değişebilir.": "Amino acids for the NOW Sports entry come from the manufacturer's typical profile. Amounts may vary by batch.",
   "Değerler hazır su kefiri içindir. Marka ve fermantasyon süresi bileşimi değiştirir.": "Values are for a ready-to-drink water kefir. Brands and fermentation times affect its composition.",
-  "Araştırma örneğinde ek kurutma uygulanmış, enerji ve lif bildirilmemiştir. Dovido ürün etiketinde enerji ve lif değeri bulunur.": "The research sample underwent further drying, and energy and fibre were unreported. Dovido's label provides energy and fibre values.",
+  "Kükürtsüz gün kurusu kayısının araştırma örneğinde ek kurutma uygulanmış, enerji ve lif bildirilmemiştir. Dovido ürün etiketinde enerji ve lif değeri bulunur.": "The unsulphured sun-dried apricot research sample underwent further drying. Its energy and fibre were unreported. Dovido's label provides both values.",
   "PT8 araştırma örneği ve Koska ürün etiketi ayrı biçimlerdir. Kıvam ve şeker bileşimi ürüne göre değişir.": "The PT8 research sample and the Koska product label have separate entries. Consistency and sugar composition vary by product.",
   "Araştırma ölçümü": "Research measurement",
   "Ürün etiketi": "Product label",
@@ -17,7 +19,10 @@ export const CATALOG_EN = {
   "Yağ eklenmiş salamura Gemlik zeytini için Seleköy ürün etiketi.": "Seleköy product label for brined Gemlik olives packed with added oil.",
   "Natural Factors arşiv etiketi. Bezelye ve pirince ek olarak kabak çekirdeği, kinoa, chia, spirulina ve klorella içerir.": "Archived Natural Factors label. The blend includes pumpkin seed, quinoa, chia, spirulina and chlorella alongside pea and rice.",
   "Vitamin eklenmemiş Frontier Co-op ürünü. Etikette B12 miktarı bildirilmemiştir.": "Unfortified Frontier Co-op product. The label does not declare a vitamin B12 amount.",
-  "CREA, çiğ mantarın yenebilir kısmını ölçtü. Yalnız uzmanca tanınmış mantarları tüketin; zehirli benzerleri vardır.": "CREA analysed the edible portion of the raw mushroom. Only eat mushrooms identified by an expert, as toxic lookalikes exist.",
+  'Çiğ mantarın enerji, lif ve karbonhidrat değerleri CREA tahminidir. Yalnız uzmanca tanınmış mantarları tüketin; zehirli benzerleri vardır.': 'CREA estimated the raw mushroom’s energy, fibre and carbohydrate values. Only eat mushrooms identified by an expert, as toxic lookalikes exist.',
+  'Japonya besin tablosundaki amino asitler kaynak tahminidir. USDA pişmiş tempeh kaydı kendi ölçümleriyle gösterilir.': 'The amino acids in the Japanese table are source estimates. The USDA cooked tempeh entry retains its own measurements.',
+  'İlk iki biçim önceden dondurulmamış karides içindir. Karışık türler kaydı daha önce dondurulmuş karides içerebilir.': 'The first two forms are for shrimp that had never been frozen. The mixed-species entry may include previously frozen shrimp.',
+  'Müsan etiketi tuz ve bitkisel yağ içerir. Etiket değerleri her ürün için ayrı gösterilir.': 'The Müsan product contains salt and vegetable oil. Each product shows its own label values.',
   "Sakarya’da incelenen 54KY-06 taze karayemiş örneği. Değerler çeşide göre değişir.": "Fresh cherry laurel sample 54KY-06 from Sakarya. Values vary by variety.",
   "Çalışmada 3 g tıbbi adaçayı yaprağı 150 mL suyla 5 dakika demlendi.": "The study brewed 3 g of common sage leaves in 150 mL water for 5 minutes.",
   "Filibe’de incelenen ıhlamur çiçeği demlemelerinde ölçülen ortanca değerler.": "Median values measured in linden blossom infusions studied in Plovdiv.",

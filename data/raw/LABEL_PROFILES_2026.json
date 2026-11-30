@@ -484,5 +484,23 @@
       "ser": 952,
       "tyr": 695
     }
+  },
+  {
+    "id": "TR-MUSAN-ISOT",
+    "database": "Supplier label on Migros",
+    "brand": "Müsan",
+    "product": "Acı İsot Biber 175 g",
+    "url": "https://www.migros.com.tr/musan-aci-isot-biber-175-g-pet-p-5bc11c",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 363.1,
+      "energy_kj": 1517.7,
+      "fat": 11,
+      "sfa": 2.5,
+      "carb_avail": 50.9,
+      "sugars": 6.9,
+      "protein": 15.2,
+      "salt": 5.9
+    }
   }
 ]

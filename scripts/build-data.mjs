@@ -468,14 +468,18 @@ for (const food of FOODS) {
       const isBlsRecord = reference.origin === 'https://www.blsdb.de' && reference.pathname === '/food' && /^\d+$/.test(reference.searchParams.get('foodId') ?? '');
       const isCreaRecord = reference.origin === 'https://www.alimentinutrizione.it' && /^\/tabelle-nutrizionali\/\d+$/.test(reference.pathname);
       const isBahceArticle = reference.origin === 'https://dergipark.org.tr' && /^\/en\/pub\/bahce\/article\/\d+$/.test(reference.pathname);
-      if (reference.origin !== 'https://doi.org' && !isBlsRecord && !isCreaRecord && !isBahceArticle) throw new Error('Araştırma kaynağı geçersiz: ' + ndb);
-      const { id, author, year, url, values, basisMl } = record;
+      const isMextRecord = reference.origin === 'https://fooddb.mext.go.jp' && reference.pathname === '/details/details.pl' && /^\d+_\d{5}_\d+$/.test(reference.searchParams.get('ITEM_NO') ?? '');
+      if (reference.origin !== 'https://doi.org' && !isBlsRecord && !isCreaRecord && !isBahceArticle && !isMextRecord) throw new Error('Araştırma kaynağı geçersiz: ' + ndb);
+      const { id, author, year, url, values, basisMl, estimated = [] } = record;
+      if (estimated.some(key => !Object.hasOwn(values, key)) || (basisMl != null && estimated.length)) {
+        throw new Error('Tahmini araştırma alanı geçersiz: ' + id);
+      }
       for (const [nutrient, amount] of Object.entries(values)) {
         if (!NUTRIENT_BY_KEY[nutrient] || !Number.isFinite(amount) || amount <= 0) {
           throw new Error(`Araştırma değeri geçersiz: ${id}/${nutrient}`);
         }
         v[nutrient] = amount;
-        s[nutrient] = 'S';
+        s[nutrient] = estimated.includes(nutrient) ? 'E' : 'S';
       }
       if (basisMl != null) {
         if (!Number.isFinite(basisMl) || basisMl <= 0 || !['demleme', 'icecek'].includes(key)) throw new Error('Hacim temeli geçersiz: ' + ndb);

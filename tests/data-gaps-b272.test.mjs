@@ -168,3 +168,30 @@ test('B278 keeps different retail forms traceable and soft drinks on the declare
   assert.equal(sum.v.energy, 90);
   assert.equal(sum.cov.energy, 1);
 });
+
+test('B279 distinguishes estimates from measured research data and preserves cooked-form gaps', () => {
+  const mushroom = find('yumurta_mantari');
+  assert.equal(mushroom.v.energy, 23);
+  assert.equal(mushroom.s.energy, 'E');
+  assert.equal(mushroom.v.fiber, 3);
+  assert.equal(mushroom.s.fiber, 'E');
+  assert.equal(mushroom.s.protein, 'S');
+  const [row] = recipeContributions({ items: [{ ref: {}, g: 50 }] }, () => mushroom, 'energy');
+  assert.equal(row.value, 11.5);
+  assert.equal(row.study.id, 'CREA-006020');
+  assert.equal(row.source, 'E');
+  assert.match(matrixCSV(scaleItem(mushroom, 50), mushroom.name), /11,5;kcal;[^;]*;Kaynak tahmini/u);
+  const tempeh = foods.find(food => food.id === 'tempeh').forms;
+  assert.equal(tempeh[1].v.trp, undefined);
+  assert.equal(tempeh[3].v.fiber, 10.2);
+  assert.equal(tempeh[3].v.trp, 150);
+  assert.equal(tempeh[3].s.trp, 'E');
+  assert.equal(tempeh[3].s.fiber, 'S');
+  const physalis = foods.find(food => food.id === 'altin_cilek').forms;
+  assert.equal(physalis[0].v.fiber, undefined);
+  assert.equal(physalis[1].v.fiber, 5.16);
+  assert.equal(physalis[1].v.vite, 0.579);
+  assert.equal(physalis[1].v.f18d1, 43.3);
+  assert.equal(physalis[1].s.f18d1, 'E');
+  assert.equal(physalis[1].v.f18d1_c, undefined);
+});

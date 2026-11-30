@@ -1,5 +1,5 @@
 Besin Matriksi
-Version: 1.1.2-beta.83
+Version: 1.1.2-beta.84
 License: MIT
 
 MIT License
@@ -1266,7 +1266,7 @@ License: Reuse with original source attribution
 
 CREA, Marletta and Camilli (2019). https://www.alimentinutrizione.it/tabelle-nutrizionali/006020
 Licence: https://www.alimentinutrizione.it/tabelle-di-composizione-degli-alimenti
-CREA Centro di ricerca Alimenti e Nutrizione. Tabelle di composizione degli alimenti, 2019 update. Code 006020, Amanita caesarea, raw edible portion, per 100 g. Selected analytical rows (A); imputed rows excluded.
+CREA Centro di ricerca Alimenti e Nutrizione. Tabelle di composizione degli alimenti, 2019 update. Code 006020, Amanita caesarea, raw edible portion, per 100 g. Includes selected analytical rows (A) and positive values explicitly imputed by CREA.
 
 ========================================
 
@@ -1307,6 +1307,26 @@ License: CC BY 4.0
 Bawazeer et al. (2024). https://doi.org/10.3389/fnut.2024.1407590
 Licence: https://creativecommons.org/licenses/by/4.0/
 The reported mean for Turkish coffee across three roast levels is 129.6 mg caffeine per 100 mL. No density from this sample is specified.
+
+========================================
+
+Nutrients, Phytochemicals, and In Vitro Biological Activities of Goldenberry (Physalis peruviana L.) Fruit and Calyx
+Version: 2025, GOLDENBERRY-PT
+License: CC BY 4.0
+
+Añibarro-Ortega et al. (2025). https://doi.org/10.3390/plants14030327
+Licence: https://creativecommons.org/licenses/by/4.0/
+Sections 2.1, 2.2 and 3.1 and Tables 1–4: ripe whole fruit from Carrazeda de Ansiães, Portugal, calyx removed, per 100 g fresh weight. Total dietary fibre by AOAC 985.29, body text unrounded. Author calculations (energy, available carbohydrate and absolute fatty-acid amounts) marked as estimates. Citric acid converted to mg and fatty-acid groups to g; alpha-tocopherol taken separately.
+
+========================================
+
+Standard Tables of Food Composition in Japan (Eighth Revised Edition, Supplement 2023): tempeh
+Version: 2023, MEXT-04063
+License: CC BY 4.0-compatible MEXT Website Usage Policy
+
+MEXT (2023). https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04063_7&MODE=0
+Licence: https://www.mext.go.jp/en/other/title01/detail01/1375290.htm
+Adapted from MEXT food no. 04063, fermented soybean tempeh without a final cooking method specified. 100 g edible portion. Energy is calculated; values in parentheses on the amino-acid table are publisher estimates. Amino acids: https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04063_7&MODE=1
 
 ========================================
 

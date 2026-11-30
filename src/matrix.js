@@ -14,11 +14,11 @@ const MEASURED_ZERO_SRC = new Set(['u', 'i', 'k', 'f', 'F', 'N', 'y', 'L', 'I', 
 
 const nl = nutrientLabel;
 
-const SRC_LABEL = { r: 'Tahmin (tarif)', u: 'USDA', N: 'USDA FNDDS', F: 'USDA FDC', f: 'USDA Flavonoid', y: 'USDA İzoflavon', L: 'USDA SR Legacy', I: 'USDA İyot', C: 'USDA Kolin', P: 'USDA Proantosiyanidin', U: 'USDA Pürin', B: 'UK CoFID 2021', M: SOURCES.M.short, A: SOURCES.A.short, D: SOURCES.D.short, S: SOURCES.S.short, T: SOURCES.T.short, z: 'Varsayılan 0', i: 'IFCT', e: 'Tahmin', d: 'Hesap', m: 'Karma', k: 'Etiket' };
+const SRC_LABEL = { r: 'Tahmin (tarif)', u: 'USDA', N: 'USDA FNDDS', F: 'USDA FDC', f: 'USDA Flavonoid', y: 'USDA İzoflavon', L: 'USDA SR Legacy', I: 'USDA İyot', C: 'USDA Kolin', P: 'USDA Proantosiyanidin', U: 'USDA Pürin', B: 'UK CoFID 2021', M: SOURCES.M.short, A: SOURCES.A.short, D: SOURCES.D.short, S: SOURCES.S.short, E: SOURCES.E.short, T: SOURCES.T.short, z: 'Varsayılan 0', i: 'IFCT', e: 'Tahmin', d: 'Hesap', m: 'Karma', k: 'Etiket' };
 const SRC_TITLE = {
   r: SOURCES.r.long, u: SOURCES.u.long, N: SOURCES.N.long, F: SOURCES.F.long, f: SOURCES.f.long, y: SOURCES.y.long, L: SOURCES.L.long, I: SOURCES.I.long, C: SOURCES.C.long, P: SOURCES.P.long, B: SOURCES.B.long, U: SOURCES.U.long, z: SOURCES.z.long, i: SOURCES.i.long, e: SOURCES.e.long,
   d: 'Diğer ölçülmüş değerlerden hesaplandı (ör. tuz = sodyum × 2,5)', m: 'Tarifteki malzemeler farklı kaynaklardan', k: 'Kullanıcının ürün etiketinden girdiği değer',
-  M: SOURCES.M.long, A: SOURCES.A.long, D: SOURCES.D.long, S: SOURCES.S.long, T: SOURCES.T.long,
+  M: SOURCES.M.long, A: SOURCES.A.long, D: SOURCES.D.long, S: SOURCES.S.long, E: SOURCES.E.long, T: SOURCES.T.long,
 };
 
 export function dominantSource(sources) {
@@ -37,7 +37,7 @@ export function sourceRecordId(s, item) {
   if (s === 'M' && item.matvaretabellen) return `Matvaretabellen ${item.matvaretabellen.id}`;
   if (s === 'A' && item.ciqual) return `Ciqual ${item.ciqual.id}`;
   if (s === 'D' && item.frida) return `Frida ${item.frida.id}`;
-  if (s === 'S' && item.study) return `${L(item.study.author)} (${item.study.year}) · ${item.study.id}`;
+  if ((s === 'S' || s === 'E') && item.study) return `${L(item.study.author)} (${item.study.year}) · ${item.study.id}`;
   if (s === 'T' && item.labelRecord) return `${item.labelRecord.brand} · ${item.labelRecord.id}`;
   if (s === 'i' && item.ifct?.code) return `IFCT ${item.ifct.code}`;
   return '';

@@ -2,7 +2,7 @@
   {
     "id": "app",
     "name": "Besin Matriksi",
-    "version": "1.1.2-beta.83",
+    "version": "1.1.2-beta.84",
     "license": "MIT",
     "text": "MIT License\n\nCopyright (c) 2026 Kaan Savukduran\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
   },
@@ -270,7 +270,7 @@
     "name": "CREA Food Composition Tables: raw Caesar’s mushroom",
     "version": "2019, CREA-006020",
     "license": "Reuse with original source attribution",
-    "text": "CREA, Marletta and Camilli (2019). https://www.alimentinutrizione.it/tabelle-nutrizionali/006020\nLicence: https://www.alimentinutrizione.it/tabelle-di-composizione-degli-alimenti\nCREA Centro di ricerca Alimenti e Nutrizione. Tabelle di composizione degli alimenti, 2019 update. Code 006020, Amanita caesarea, raw edible portion, per 100 g. Selected analytical rows (A); imputed rows excluded."
+    "text": "CREA, Marletta and Camilli (2019). https://www.alimentinutrizione.it/tabelle-nutrizionali/006020\nLicence: https://www.alimentinutrizione.it/tabelle-di-composizione-degli-alimenti\nCREA Centro di ricerca Alimenti e Nutrizione. Tabelle di composizione degli alimenti, 2019 update. Code 006020, Amanita caesarea, raw edible portion, per 100 g. Includes selected analytical rows (A) and positive values explicitly imputed by CREA."
   },
   {
     "id": "study-sak-54ky-06",
@@ -299,6 +299,20 @@
     "version": "2024, BAWAZEER-TURKISH",
     "license": "CC BY 4.0",
     "text": "Bawazeer et al. (2024). https://doi.org/10.3389/fnut.2024.1407590\nLicence: https://creativecommons.org/licenses/by/4.0/\nThe reported mean for Turkish coffee across three roast levels is 129.6 mg caffeine per 100 mL. No density from this sample is specified."
+  },
+  {
+    "id": "study-goldenberry-pt",
+    "name": "Nutrients, Phytochemicals, and In Vitro Biological Activities of Goldenberry (Physalis peruviana L.) Fruit and Calyx",
+    "version": "2025, GOLDENBERRY-PT",
+    "license": "CC BY 4.0",
+    "text": "Añibarro-Ortega et al. (2025). https://doi.org/10.3390/plants14030327\nLicence: https://creativecommons.org/licenses/by/4.0/\nSections 2.1, 2.2 and 3.1 and Tables 1–4: ripe whole fruit from Carrazeda de Ansiães, Portugal, calyx removed, per 100 g fresh weight. Total dietary fibre by AOAC 985.29, body text unrounded. Author calculations (energy, available carbohydrate and absolute fatty-acid amounts) marked as estimates. Citric acid converted to mg and fatty-acid groups to g; alpha-tocopherol taken separately."
+  },
+  {
+    "id": "study-mext-04063",
+    "name": "Standard Tables of Food Composition in Japan (Eighth Revised Edition, Supplement 2023): tempeh",
+    "version": "2023, MEXT-04063",
+    "license": "CC BY 4.0-compatible MEXT Website Usage Policy",
+    "text": "MEXT (2023). https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04063_7&MODE=0\nLicence: https://www.mext.go.jp/en/other/title01/detail01/1375290.htm\nAdapted from MEXT food no. 04063, fermented soybean tempeh without a final cooking method specified. 100 g edible portion. Energy is calculated; values in parentheses on the amino-acid table are publisher estimates. Amino acids: https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04063_7&MODE=1"
   },
   {
     "id": "nih-dsld",

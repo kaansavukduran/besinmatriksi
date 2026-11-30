@@ -335,6 +335,7 @@ export const SOURCES = {
   A: { short: 'Anses–Ciqual 2025', long: 'Anses, Ciqual French food composition table 2025 (CC BY 4.0)' },
   D: { short: 'Frida 5.5', long: 'DTU National Food Institute, Danish Food Composition Database Frida 5.5 (CC BY 4.0)' },
   S: { short: 'Araştırma ölçümü', long: 'Yayımlanmış araştırmadaki örneğin bileşim ölçümü' },
+  E: { short: 'Kaynak tahmini', long: 'Kaynak, bu değeri tahmin veya hesap olarak bildiriyor' },
   T: { short: 'Ürün etiketi', long: 'Belirtilen ürünün etiketindeki sayısal değerler' },
   r: { short: 'Tahmin (tarif)', long: 'USDA malzemelerinden tarif oranıyla hesaplanan tahmin; ölçüm değildir' },
   e: { short: 'Tahmin', long: 'IFCT 2017 profil oranı × USDA formunun toplam protein/yağ değeri (aynı besinin çiğ/kuru ölçümünden ölçeklenmiş tahmin)' },

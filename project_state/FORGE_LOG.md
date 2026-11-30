@@ -1585,3 +1585,10 @@
 - Beta 81 tarayıcı taramasındaki marka eşleşmesini düzeltti ve Ciqual siyah Frenk üzümü lifi ekledi. Beta 82 kaynak eşlemeleri, toplam K2 profilleri ve bezelye izolatı amino asitlerini ekledi. GitHub Pages ve Cloudflare Pages üzerinde beta 82 açıldı, yeni kaynak kimlikleri doğrulandı.
 - Beta 83 yerel ürün ve yemek etiketlerini, mercimek filizi lifini, whey amino asitlerini, hacim başına şalgam etiketini ekledi. Başlangıca göre 27 mevcut gram alanı, 311 yeni gram alanı ve altı hacim alanı. Biçim sırası ve önceki değer etiketleri karşılaştırıldı. [Kaynaklar ve açıklar](../docs/DATA_RESEARCH.md#b278-türkiye-kataloğu-ve-kalan-boşluklar).
 - Birim testleri, tekrarlı veri üretimi, web ve tek HTML derlemeleri, paket bütçesi ve TR/EN Chromium Keşfet, tarif, günlük ve CSV akışları doğrulandı.
+
+## B279 · Kaynak tahminleri ve yeni ölçümler · 30 Kasım 2026
+
+- Taban `fd859e5` (beta 83). Dört tüketim biçimi ve 204 sayısal alan eklendi. 43 alan yayıncı tahmini olarak `E` etiketli. Eski değerler ve kayıt sırası karşılaştırıldı. [Kaynaklar](../docs/DATA_RESEARCH.md#b279-kaynak-tahminleri-ve-yeni-ölçümler).
+- Beta 83 tam testinde B269’da kaybolan kükürtsüz örnek tanımı geri geldi. B186 iPhone CI izinde Aion gövdesi açık Ayarlar bağlantısına dokunmayı engelliyordu. Dar ekranda açık menü, maskotun üstünde gösteriliyor.
+- 379 birim testi, tekrarlı veri üretimi, web ve tek HTML derlemeleri ve paket bütçesi geçti.
+- 42 hedefli Chromium, Firefox ve WebKit senaryosu geçti. iPhone ve iPad emülasyonunda B186 ve B269, besin ayrıntısı, tarif kaynak dökümü ve CSV’de B279 doğrulandı.

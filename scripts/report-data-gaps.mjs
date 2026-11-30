@@ -26,7 +26,7 @@ if (args.has('--summary')) {
         counts.available++;
         const source = app.s[nutrient.key];
         if (source === 'z') counts.assumedZero++;
-        if (source === 'r' || source === 'e' || source === 'N') counts.estimated++;
+        if (['r', 'e', 'N', 'E'].includes(source)) counts.estimated++;
         if (source === 'd') counts.calculated++;
       }
     }

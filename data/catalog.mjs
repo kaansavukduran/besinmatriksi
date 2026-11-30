@@ -228,7 +228,7 @@ export const FOODS = [
   F('tofu_normal', 'Tofu (normal, kalsiyum sülfatlı)', 'regular tofu', 'soya', [['cig', '16427', null]], { allergens: ['soya'] }),
   F('okara', 'Okara (soya posası)', 'okara soy pulp', 'soya', [['cig', '16130', null]]),
   F('tofu_nigari', 'Tofu (sert, nigari)', 'nigari tofu', 'soya', [['cig', '16126', null]], { allergens: ['soya'] }),
-  F('tempeh', 'Tempeh', 'tempeh', 'soya', [['cig', '16114', null], ['pismis', '16174', null], ['taze', 'A20917', null, 'Ciqual örneği']], { allergens: ['soya'] }),
+  F('tempeh', 'Tempeh', 'tempeh', 'soya', [['cig', '16114', null], ['pismis', '16174', null], ['taze', 'A20917', null, 'Ciqual örneği'], ['taze', 'SMEXT-04063', null, 'Japonya besin tablosu']], { allergens: ['soya'], note: 'Japonya besin tablosundaki amino asitler kaynak tahminidir. USDA pişmiş tempeh kaydı kendi ölçümleriyle gösterilir.' }),
   F('natto', 'Natto', 'natto', 'soya', [['cig', '16113', null]], { allergens: ['soya'] }),
   F('miso', 'Miso', 'miso', 'soya', [['macun', '16112', null]], { allergens: ['soya'] }),
   F('soya_sosu', 'Soya sosu (tamari)', 'tamari soy sauce', 'soya', [['icecek', '16124', null, 'Sos']], { allergens: ['soya'] }),
@@ -441,7 +441,7 @@ export const FOODS = [
   F('sardalya', 'Sardalya (yağda konserve)', 'sardine, canned in oil', 'balik', [['konserve', '15088', null, 'Kılçığıyla, süzülmüş']], { allergens: ['balik'] }),
   F('sardalya_domates', 'Sardalya (domates sosunda konserve)', 'Pacific sardines canned in tomato sauce', 'balik', [['konserve', '15089', null, 'Kılçığıyla, süzülmüş']], { animal: true, allergens: ['balik'] }),
   F('ton_baligi', 'Ton balığı (suda konserve, tuzsuz)', 'light tuna, canned in water', 'balik', [['konserve', '15184', null, 'Suda, tuzsuz, süzülmüş']], { allergens: ['balik'], note: 'Ton balığında cıva bulunabilir; gebelikte ve çocuklarda tüketim önerilerine bak.' }),
-  F('karides', 'Karides', 'shrimp', 'balik', [['cig', '15270', null, 'Çiğ'], ['haslanmis', '15271', null, 'Pişmiş']], { allergens: ['kabuklu'] }),
+  F('karides', 'Karides', 'shrimp', 'balik', [['cig', '15270', null, 'Çiğ'], ['haslanmis', '15271', null, 'Pişmiş'], ['haslanmis', '15151', null, 'Suda pişmiş, karışık türler (USDA)']], { allergens: ['kabuklu'], note: 'İlk iki biçim önceden dondurulmamış karides içindir. Karışık türler kaydı daha önce dondurulmuş karides içerebilir.' }),
   F('midye', 'Midye', 'blue mussel', 'balik', [['cig', '15164', null, 'Çiğ'], ['haslanmis', '15165', null, 'Buharda / haşlanmış']], { allergens: ['yumusakca'] }),
   F('bal', 'Bal', 'honey', 'tatli', [['macun', '19296', null, 'Bal']], { animal: true, note: 'Bal arı ürünüdür (vegan değildir). 1 yaşından küçük bebeklere verilmez.' }),
 
@@ -462,7 +462,7 @@ export const FOODS = [
   F('sirken', 'Sirken (yabani ıspanak)', 'lambsquarters', 'yaprak', [['cig', '11244', null]]),
   F('salgam_yapragi', 'Şalgam yaprağı', 'turnip greens', 'yaprak', [['cig', '11568', null]]),
   F('karpuz_cekirdegi', 'Karpuz çekirdeği (iç)', 'watermelon seed kernels', 'tohum', [['kurutulmus', '12174', null]]),
-  F('altin_cilek', 'Altın çilek (Physalis)', 'groundcherry', 'meyve', [['cig', '09138', null]]),
+  F('altin_cilek', 'Altın çilek (Physalis)', 'groundcherry cape gooseberry goldenberry', 'meyve', [['cig', '09138', null], ['cig', 'SGOLDENBERRY-PT', null, 'Portekiz örneği']]),
   F('arpacik_sogan', 'Arpacık soğan (şalot)', 'shallot', 'sebze', [['cig', '11677', null]]),
   F('kestane_mantari', 'Kestane mantarı (crimini)', 'cremini mushroom', 'mantar', [['cig', '11266', null]]),
   F('horoz_mantari', 'Horoz mantarı (chanterelle)', 'chanterelle', 'mantar', [['cig', '11239', null]]),
@@ -515,14 +515,14 @@ export const FOODS = [
   F('nar_eksisi', 'Nar ekşisi', 'pomegranate molasses', 'diger', [['kuru', 'TTR-KUKRER-NAR', null, "Kemal Kükrer"]], { note: "Değerler aşağıda belirtilen ürünün etiketine aittir. Etiketler markaya ve formülasyona göre değişir." }),
   F('sumak', 'Sumak', 'sumac', 'baharat', [['kuru', 'SRC-SICILY', null]], { note: "Sicilya örneği: kurutulup öğütülmüş sumak meyvesi. Ham lif ölçümü toplam diyet lifi alanına aktarılmadı." }),
   F('corek_otu', 'Çörek otu', 'nigella seed', 'baharat', [['kuru', 'SUAE-N-SATIVA', null]], { note: "Birleşik Arap Emirlikleri piyasasından alınmış, öğütülmüş çörek otu tohumu ölçümü." }),
-  F('isot', 'İsot (Urfa biberi)', 'isot pepper', 'baharat', [['kuru', 'TTR-SPICELITH-ISOT', null, "Spicelith"]], { note: "Değerler aşağıda belirtilen ürünün etiketine aittir. Etiketler markaya ve formülasyona göre değişir." }),
+  F('isot', 'İsot (Urfa biberi)', 'isot pepper', 'baharat', [['kuru', 'TTR-SPICELITH-ISOT', null, "Spicelith"], ['kuru', 'TTR-MUSAN-ISOT', null, 'Müsan']], { note: 'Müsan etiketi tuz ve bitkisel yağ içerir. Etiket değerleri her ürün için ayrı gösterilir.' }),
   // B119 (2026-11-13): mantar çeşitliliği (FDC Foundation + yabani mantarlar notla)
   F('aslan_yelesi', 'Aslan yelesi mantarı (lion’s mane)', 'lion’s mane mushroom', 'mantar', [['cig', 'F100259', null]]),
   F('kral_istiridye', 'Kral istiridye mantarı (king oyster)', 'king oyster mushroom', 'mantar', [['cig', 'F100263', null]]),
   F('kayin_mantari', 'Kayın mantarı (beech / shimeji)', 'beech mushroom', 'mantar', [['cig', 'F100264', null]]),
   F('kavak_mantari', 'Kavak mantarı (pioppino)', 'pioppino mushroom', 'mantar', [['cig', 'F100265', null]]),
   F('kanlica', 'Kanlıca / çıntar mantarı (Lactarius deliciosus)', 'saffron milk cap', 'mantar', [['cig', 'SLD-FRESH-CAPS', null]], { note: "Araştırmada çiğ kanlıca mantarının yalnız şapkası analiz edildi. Yalnız uzmanca tanınmış mantarları tüketin; zehirli benzerleri vardır." }),
-  F('yumurta_mantari', 'Yumurta mantarı (Amanita caesarea)', 'caesar’s mushroom', 'mantar', [['cig', 'SCREA-006020', null]], { note: "CREA, çiğ mantarın yenebilir kısmını ölçtü. Yalnız uzmanca tanınmış mantarları tüketin; zehirli benzerleri vardır." }),
+  F('yumurta_mantari', 'Yumurta mantarı (Amanita caesarea)', 'caesar’s mushroom', 'mantar', [['cig', 'SCREA-006020', null]], { note: 'Çiğ mantarın enerji, lif ve karbonhidrat değerleri CREA tahminidir. Yalnız uzmanca tanınmış mantarları tüketin; zehirli benzerleri vardır.' }),
   F('reishi', 'Reishi (Ganoderma)', 'reishi', 'mantar', [['kurutulmus', 'SGL-YU-2020', null]], { note: "Kurutulmuş Ganoderma lucidum örneğinin ölçümü. Reishi çayı ve ekstrelerinin bileşimi farklıdır. Kan sulandırıcı vb. ilaç kullananlar hekimine danışmalı." }),
   // B119 (2026-11-13): hayvansal kategoriler — Kaan'ın isteğiyle zenginleştirildi (USDA SR28)
   F('keci_sutu', 'Keçi sütü', 'goat milk', 'sut', [['icecek', '01106', null, 'Süt']], { allergens: ['sut'] }),
@@ -961,7 +961,7 @@ FOODS.push(...BEVERAGE_ADDITIONS);
 // B155: dried fruit identities; missing measurements stay empty, never copied from fresh/sulfured fruit.
 export const DRIED_FRUIT_ADDITIONS = [
  F('gun_kurusu_kayisi', 'Gün kurusu kayısı', 'sun dried apricot unsulphured', 'kurumeyve', [['kurutulmus', 'SKUus-tr', null, 'Araştırma örneği'], ['kurutulmus', 'TTR-DOVIDO-GUNKURUSU', null, 'Dovido']], {
-   note: 'Araştırma örneğinde ek kurutma uygulanmış, enerji ve lif bildirilmemiştir. Dovido ürün etiketinde enerji ve lif değeri bulunur.',
+   note: 'Kükürtsüz gün kurusu kayısının araştırma örneğinde ek kurutma uygulanmış, enerji ve lif bildirilmemiştir. Dovido ürün etiketinde enerji ve lif değeri bulunur.',
  }),
  F("kuru_dut","Kuru dut","dried mulberry mulberries","kurumeyve",[["kurutulmus", "TFDC-2406486", null, "Essential Living Foods"]], { note: "Değerler aşağıda belirtilen ürünün etiketine aittir. Etiketler markaya ve formülasyona göre değişir." }),
  F("kuru_cilek","Kuru çilek","dried strawberry strawberries","kurumeyve",[["kurutulmus", "TFDC-2400347", null, "Simple Truth"]], { note: "Dondurularak kurutulmuş çilek için ürün etiketi. Kurutma yöntemi değerleri değiştirebilir." }),

@@ -1,17 +1,22 @@
 {
   "schema_version": "1",
   "project": "Besin Matriksi",
-  "product_version": "1.1.2-beta.83",
+  "product_version": "1.1.2-beta.84",
   "development_state": "WEB_PUBLICATION_REQUESTED",
   "last_forge_at": "2026-11-30",
-  "last_completed_forge": "B278",
+  "last_completed_forge": "B279",
   "active_forge": null,
-  "next_recommended_forge": "B186 ve b252-ux:78 iPhone/iPad kararsızlıklarının CI izinden kök neden analizi",
+  "next_recommended_forge": "Yenebilir gram temelinde eksik enerji/lif ve pişmiş tempeh için kaynak araştırması; geçmiş b252-ux iPhone/iPad kontrolü",
   "branch": "main",
   "pull_request": null,
   "validated_code_commit": "187a96f5ad7621f3054e2912337482377d9bf90c",
   "package_source_commit": "c7164871f2e94c939459f82359a7190b3c71c808",
   "verified_gates": [
+    {
+      "id": "b279-source-estimates",
+      "result": "PASS deterministic data, 379 unit tests and web/single builds; four distinct forms and 204 additional numeric fields, including 43 publisher estimates. Existing nutrient values and form indices preserved.",
+      "level": "BUILT"
+    },
     {
       "id": "b278-data-coverage",
       "result": "PASS 899 curated foods, 1063 forms, 344 new source-backed fields. Existing form indices, values and nutrient source tags preserved. Deterministic data, unit suite, web and single-page builds, gzip budget and TR/EN Chromium paths for volume, recipe, diary and CSV passed.",

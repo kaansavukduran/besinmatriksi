@@ -4,6 +4,27 @@ import { readFile } from 'node:fs/promises';
 
 const micro = (page, key) => page.locator(`.micro-overview [data-micro="${key}"]`);
 
+test('B279 kaynak tahmini tarif katkısı ve CSV içinde ölçümden ayırt edilir', async ({ page }) => {
+  await seedSettings(page, { language: 'en', showSource: true });
+  await page.goto('/');
+  await pick(page, 'tempeh', 'tempeh');
+  await page.getByRole('button', { name: 'Japanese food composition table', exact: true }).click();
+  await expect(page.locator('#matrix [data-basic="fiber"] b')).toContainText('10.2');
+  await expect(page.locator('#matrix .idcard')).toContainText('MEXT-04063');
+  await page.locator('[data-action="ex-add-recipe"]').click();
+  await tab(page, 'tarif');
+  await reveal(page, '#recipe-sources .recipe-sources');
+  await page.locator('#recipe-source-nutrient').selectOption('trp');
+  await expect(page.locator('#recipe-source-rows')).toContainText('Source estimate · MEXT-04063');
+  await tab(page, 'kesfet');
+  await pick(page, 'caesar', 'yumurta_mantari');
+  await expect(page.locator('[data-overview="energy"]')).toContainText('23');
+  await reveal(page, '.food-tools');
+  const download = page.waitForEvent('download');
+  await page.locator('[data-action="csv"]').click();
+  expect(await readFile(await (await download).path(), 'utf8')).toMatch(/23;kcal;[^;]*;Source estimate/u);
+});
+
 for (const language of ['tr', 'en']) {
   test(`B278 ${language} şalgam ve boza bildirim birimleri tarifte, günlükte ve CSV'de korunur`, async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-06-15T12:00:00'));
