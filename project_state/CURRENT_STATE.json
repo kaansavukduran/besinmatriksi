@@ -1,10 +1,10 @@
 {
   "schema_version": "1",
   "project": "Besin Matriksi",
-  "product_version": "1.1.2-beta.80",
+  "product_version": "1.1.2-beta.83",
   "development_state": "WEB_PUBLICATION_REQUESTED",
-  "last_forge_at": "2026-11-28",
-  "last_completed_forge": "B275",
+  "last_forge_at": "2026-11-30",
+  "last_completed_forge": "B278",
   "active_forge": null,
   "next_recommended_forge": "B186 ve b252-ux:78 iPhone/iPad kararsızlıklarının CI izinden kök neden analizi",
   "branch": "main",
@@ -12,6 +12,11 @@
   "validated_code_commit": "187a96f5ad7621f3054e2912337482377d9bf90c",
   "package_source_commit": "c7164871f2e94c939459f82359a7190b3c71c808",
   "verified_gates": [
+    {
+      "id": "b278-data-coverage",
+      "result": "PASS 899 curated foods, 1063 forms, 344 new source-backed fields. Existing form indices, values and nutrient source tags preserved. Deterministic data, unit suite, web and single-page builds, gzip budget and TR/EN Chromium paths for volume, recipe, diary and CSV passed.",
+      "level": "RUNTIME_TESTED"
+    },
     {
       "id": "data",
       "result": "PASS deterministic regeneration; 875 curated foods, 1027 forms, 36 unavailable forms (down from 37), 8038 extended SR28 records, 203 CoFID-filled plant cells (+43 since beta.68), 11 Foundation forms (+1), 0 IFCT",

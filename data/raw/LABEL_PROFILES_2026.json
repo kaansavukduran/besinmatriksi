@@ -299,5 +299,190 @@
       "protein": 12,
       "fiber": 25
     }
+  },
+  {
+    "id": "TR-DOVIDO-GUNKURUSU",
+    "database": "Manufacturer product label",
+    "brand": "Dovido",
+    "product": "Gün Kurusu Kayısı",
+    "url": "https://dovido.com.tr/urunler/kuru-meyve-serisi/gun-kurusu-kayisi",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 280,
+      "energy_kj": 1171,
+      "fat": 0.3,
+      "sfa": 0.2,
+      "carb_avail": 62.5,
+      "sugars": 40,
+      "fiber": 8.4,
+      "protein": 2.6,
+      "k": 1519
+    }
+  },
+  {
+    "id": "TR-KOSKA-UZUM",
+    "database": "Supplier label on Migros",
+    "brand": "Koska",
+    "product": "Üzüm Pekmezi Cam Kavanoz 800 g",
+    "url": "https://www.migros.com.tr/koska-uzum-pekmezi-cam-kavanoz-800-g-p-6c1be5",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 280,
+      "energy_kj": 1191,
+      "carb_avail": 70,
+      "sugars": 69.9
+    }
+  },
+  {
+    "id": "TR-KNORR-TARHANA",
+    "database": "Manufacturer product label",
+    "brand": "Knorr",
+    "product": "Tarhana Çorbası, prepared",
+    "url": "https://www.knorr.com/tr/p/ehriyeli-tavuk-corbas.html/08690637812316",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 16,
+      "energy_kj": 67,
+      "fat": 0.2,
+      "sugars": 0.1,
+      "protein": 0.5,
+      "salt": 0.65
+    }
+  },
+  {
+    "id": "TR-KNORR-YAYLA",
+    "database": "Manufacturer product label",
+    "brand": "Knorr",
+    "product": "Yayla Çorbası, prepared",
+    "url": "https://www.knorr.com/tr/p/yayla-corbasi-tarifi.html/08690637864728",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 25,
+      "energy_kj": 103,
+      "fat": 0.3,
+      "sfa": 0.1,
+      "sugars": 1.1,
+      "protein": 0.6,
+      "salt": 0.65
+    }
+  },
+  {
+    "id": "TR-MIGROS-KARNIYARIK",
+    "database": "Supplier label on Migros",
+    "brand": "Migros Ev Lezzetleri",
+    "product": "Karnıyarık 250 g",
+    "url": "https://www.migros.com.tr/migros-ev-lezzetleri-karniyarik-250-g-p-122112b",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 91,
+      "energy_kj": 382,
+      "fat": 5.8,
+      "sfa": 1.2,
+      "carb_avail": 3.1,
+      "sugars": 2.1,
+      "fiber": 3.8,
+      "protein": 4.7,
+      "salt": 0.4
+    }
+  },
+  {
+    "id": "TR-DOGANAY-SALGAM",
+    "database": "Manufacturer product label",
+    "brand": "Doğanay",
+    "product": "Acısız Şalgam 1 L Cam",
+    "url": "https://www.doganaygida.com.tr/urunler/detay/acisiz-salgam-1l-cam",
+    "servingMl": 100,
+    "amounts": {
+      "energy": 4,
+      "energy_kj": 17,
+      "carb_avail": 1,
+      "sugars": 0.5,
+      "protein": 0.5,
+      "salt": 1.5
+    }
+  },
+  {
+    "id": "TR-VEFA-BOZA",
+    "database": "Supplier label on Migros; gram basis confirmed by KMU thesis",
+    "brand": "Vefa",
+    "product": "Bozası Pratik Şişe 1 L",
+    "url": "https://www.migros.com.tr/vefa-bozasi-pratik-sise-1-l-p-7b2c6b",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 90,
+      "energy_kj": 378,
+      "fat": 0.2,
+      "carb_avail": 21.7,
+      "sugars": 16.2,
+      "protein": 1.2
+    }
+  },
+  {
+    "id": "TR-PINAR-SUZME",
+    "database": "Manufacturer product label",
+    "brand": "Pınar",
+    "product": "Süzme Yoğurt 2%",
+    "url": "https://www.pinar.com.tr/urunler/detay/Suzme-Yogurt/2765/3116/0",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 74,
+      "energy_kj": 312,
+      "fat": 2,
+      "carb_avail": 3.5,
+      "protein": 10.5
+    }
+  },
+  {
+    "id": "TR-SUTAS-SUZME",
+    "database": "Manufacturer product label",
+    "brand": "Sütaş",
+    "product": "Süzme Yoğurt 750 g",
+    "url": "https://www.sutas.com.tr/sutas-suzme-yogurt-750-g",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 97,
+      "energy_kj": 406,
+      "fat": 5.5,
+      "sfa": 3.5,
+      "carb_avail": 3.9,
+      "sugars": 3.9,
+      "protein": 8,
+      "ca": 280
+    }
+  },
+  {
+    "id": "NOW-WHEY-ISOLATE",
+    "database": "NOW Foods product label and typical amino acid profile",
+    "brand": "NOW Sports",
+    "product": "Whey Protein Isolate, Unflavored Powder",
+    "url": "https://www.nowfoods.com/products/sports-nutrition/whey-protein-isolate-unflavored-powder",
+    "servingGrams": 28,
+    "amounts": {
+      "energy": 110,
+      "cholesterol": 10,
+      "na": 45,
+      "carb": 1,
+      "protein": 24,
+      "ca": 120,
+      "k": 160,
+      "his": 386,
+      "ile": 1441,
+      "leu": 2495,
+      "lys": 2495,
+      "met": 514,
+      "phe": 746,
+      "thr": 1569,
+      "trp": 412,
+      "val": 1183,
+      "ala": 1183,
+      "arg": 540,
+      "asp": 2495,
+      "cys": 669,
+      "glu": 4399,
+      "gly": 412,
+      "pro": 1415,
+      "ser": 952,
+      "tyr": 695
+    }
   }
 ]

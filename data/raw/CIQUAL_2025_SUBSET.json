@@ -211,6 +211,21 @@
       ]
     },
     {
+      "id": "20521",
+      "name": "Lentils seeds, sprouted, fresh, raw",
+      "values": {
+        "water": 67.3,
+        "protein": 8.96,
+        "fat": 0.55,
+        "fiber": 3.1,
+        "na": 11.0
+      },
+      "form": "mercimek_filizi/filiz",
+      "nutrients": [
+        "fiber"
+      ]
+    },
+    {
       "id": "53100",
       "name": "Plantain banana, raw",
       "values": {

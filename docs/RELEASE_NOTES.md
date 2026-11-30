@@ -1,4 +1,12 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 82
+# 🫐 Besin Matriksi 1.1.2 Beta 83
+
+- Tarhana, yayla çorbası, karnıyarık, şalgam suyu, boza ve iki yağ oranında süzme yoğurt eklendi.
+- Gün kurusu kayısı ve üzüm pekmezi için markalı etiket biçimleri, mercimek filizi için toplam diyet lifi eklendi. NOW Sports whey izolat tek porsiyonda dokuz esansiyel amino asit değeri gösteriyor.
+- Şalgamın 100 mL etiket değerleri ayrıntıda ve CSV'de görünür. Ölçüm temeli gram ağırlıklı tarif ve günlük hesaplarında korunur.
+
+[Kaynaklar ve kapsam](DATA_RESEARCH.md#b278-türkiye-kataloğu-ve-kalan-boşluklar)
+
+## Beta 82
 
 - Altı süt ürünü biçimine Ciqual toplam K2 verisi eklendi. İnek sütünden mozzarella ve feta tipi peynir, önceki kayıtların yanında kendi bileşimleriyle yer alıyor.
 - Haşlanmış beyaz fasulye, çiğ Atlantik uskumru ve morina, yağda sardalya için Frida ölçümleri eklendi.

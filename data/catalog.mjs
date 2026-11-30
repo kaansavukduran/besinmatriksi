@@ -410,6 +410,7 @@ export const FOODS = [
   ], { animal: true, allergens: ['sut'], note: 'USDA FNDDS kaydı, ABD’de vitamin eklenmiş sütü temel alır. Türkiye’deki ürünün değerleri ambalaja göre değişebilir. Ayrı laktoz miktarı verilmemiştir.' }),
   F('yogurt', 'Yoğurt (tam yağlı, sade)', 'plain whole milk yogurt', 'sut', [['cig', '01116', null, 'Sade']], { allergens: ['sut'] }),
   F('suzme_yogurt', 'Süzme yoğurt (Yunan tipi, tam yağlı)', 'Greek yogurt', 'sut', [['cig', '01293', null, 'Sade']], { allergens: ['sut'] }),
+  F('suzme_yogurt_tr', 'Süzme yoğurt (Türkiye)', 'Turkish strained yogurt', 'sut', [['cig', 'TTR-PINAR-SUZME', null, 'Pınar'], ['cig', 'TTR-SUTAS-SUZME', null, 'Sütaş']], { allergens: ['sut'], note: 'Pınar %2 ve Sütaş %5,5 yağlı ürünlerin 100 g başına etiket değerleri.' }),
   F('beyaz_peynir', 'Beyaz peynir (feta)', 'feta cheese', 'sut', [['cig', '01019', null, 'Peynir']], { allergens: ['sut'] }),
   F('kasar', 'Kaşar tipi peynir (cheddar)', 'cheddar cheese', 'sut', [['cig', '01009', null, 'Peynir']], { allergens: ['sut'] }),
   F('mozzarella', 'Mozzarella (tam yağlı)', 'mozzarella', 'sut', [['cig', '01026', null, 'Peynir']], { allergens: ['sut'] }),
@@ -510,7 +511,7 @@ export const FOODS = [
   F('gemlik_zeytini', 'Gemlik zeytini (siyah, sele/salamura)', 'gemlik olive', 'meyve', [['cig', 'TTR-SELEKOY-GEMLIK', null, "Seleköy"]], { note: "Yağ eklenmiş salamura Gemlik zeytini için Seleköy ürün etiketi." }),
   F('taflan', 'Taflan / karayemiş', 'cherry laurel', 'meyve', [['cig', 'SSAK-54KY-06', null]], { note: "Sakarya’da incelenen 54KY-06 taze karayemiş örneği. Değerler çeşide göre değişir." }),
   F('seylan_tarcini', 'Seylan tarçını (Cinnamomum verum)', 'ceylon cinnamon', 'baharat', [['kuru', 'SUAE-C-VERUM', null]], { note: "Birleşik Arap Emirlikleri piyasasından alınmış, öğütülmüş Seylan tarçını kabuğu ölçümü." }),
-  F('uzum_pekmezi', 'Üzüm pekmezi', 'grape molasses', 'tatli', [['kuru', 'SPT8', null]], { note: "Karaman üzümünden üç üretim gününde hazırlanan PT8 pekmez örneği ölçüldü. Kıvam ve şeker bileşimi ürüne göre değişir." }),
+  F('uzum_pekmezi', 'Üzüm pekmezi', 'grape molasses', 'tatli', [['kuru', 'SPT8', null], ['kuru', 'TTR-KOSKA-UZUM', null, 'Koska']], { note: "PT8 araştırma örneği ve Koska ürün etiketi ayrı biçimlerdir. Kıvam ve şeker bileşimi ürüne göre değişir." }),
   F('nar_eksisi', 'Nar ekşisi', 'pomegranate molasses', 'diger', [['kuru', 'TTR-KUKRER-NAR', null, "Kemal Kükrer"]], { note: "Değerler aşağıda belirtilen ürünün etiketine aittir. Etiketler markaya ve formülasyona göre değişir." }),
   F('sumak', 'Sumak', 'sumac', 'baharat', [['kuru', 'SRC-SICILY', null]], { note: "Sicilya örneği: kurutulup öğütülmüş sumak meyvesi. Ham lif ölçümü toplam diyet lifi alanına aktarılmadı." }),
   F('corek_otu', 'Çörek otu', 'nigella seed', 'baharat', [['kuru', 'SUAE-N-SATIVA', null]], { note: "Birleşik Arap Emirlikleri piyasasından alınmış, öğütülmüş çörek otu tohumu ölçümü." }),
@@ -553,7 +554,7 @@ export const FOODS = [
   F('kaz', 'Kaz eti (derisiz)', 'goose meat', 'kumes', [['cig', '05148', null, 'Çiğ']]),
   F('bildircin', 'Bıldırcın eti', 'quail meat', 'kumes', [['cig', '05158', null, 'Çiğ']]),
   // B119 (2026-11-13): protein tozları ve kreatin
-  F('whey_izolat', 'Whey protein izolat', 'whey protein isolate', 'sut', [['toz', '14058', null, 'Toz']], { allergens: ['sut'] }),
+  F('whey_izolat', 'Whey protein izolat', 'whey protein isolate', 'sut', [['toz', '14058', null, 'Toz'], ['toz', 'TNOW-WHEY-ISOLATE', null, 'NOW Sports']], { allergens: ['sut'], note: 'NOW Sports biçimindeki amino asitler üreticinin tipik profil örneğidir. Miktarlar üretim partisine göre değişebilir.' }),
   F('whey_tozu', 'Whey protein tozu (konsantre bazlı)', 'whey protein powder', 'sut', [['toz', '14066', null, 'Toz']], { allergens: ['sut'] }),
   F('yumurta_aki_tozu', 'Yumurta akı tozu', 'dried egg white', 'yumurta', [['toz', '01173', null, 'Toz']], { allergens: ['yumurta'] }),
   F('jelatin', 'Jelatin tozu (sade; kolajen kaynağı)', 'gelatin powder', 'et', [['toz', '19177', null, 'Toz']], { note: 'Hayvansal kolajenden elde edilir; protein içeriği yüksek ama triptofan içermez (eksik protein).' }),
@@ -673,6 +674,9 @@ export const FOODS = [
   F('imam_bayildi', 'İmam bayıldı', 'imam bayildi', 'yemek', [['pismis', null, null, 'Ev tarifi']], { recipe: [['11210', 55], ['11283', 15], ['11530', 15], ['04053', 10], ['11215', 2], ['11297', 2.4], ['02047', 0.6, 'inert']], note: "Ölçüm değil, tarif hesabı (tahmin), pişmiş ağırlıkla: %55 pişmiş patlıcan + %15 haşlanmış soğan + %15 pişmiş domates + %10 zeytinyağı + %2 sarımsak + maydanoz + tuz (USDA kayıtlarından). Patlıcan USDA'da haşlanmış; geleneksel kızartma/fırınlamanın yağ emişi hesaba katılmadı, gerçek yağ oranı daha yüksek olabilir." }),
   F('zeytinyagli_enginar', 'Zeytinyağlı enginar', 'artichokes in olive oil', 'yemek', [['pismis', null, null, 'Ev tarifi']], { recipe: [['11008', 55], ['11125', 10], ['11313', 8], ['11365', 8], ['11283', 6], ['04053', 8], ['09152', 3], ['02045', 1.4], ['02047', 0.6, 'inert']], note: "Ölçüm değil, tarif hesabı (tahmin), pişmiş ağırlıkla: %55 haşlanmış enginar + %10 havuç + %8 bezelye + %8 patates + %6 soğan (hepsi haşlanmış) + %8 zeytinyağı + %3 limon suyu + dereotu + tuz (USDA kayıtlarından)." }),
   F('bulgur_pilavi', 'Bulgur pilavı (domatesli)', 'bulgur pilaf', 'yemek', [['pismis', null, null, 'Ev tarifi']], { recipe: [['20013', 85], ['11546', 2], ['11283', 5], ['04053', 5], ['11530', 2.4], ['02047', 0.6, 'inert']], note: "Ölçüm değil, tarif hesabı (tahmin), pişmiş ağırlıkla: %85 pişmiş bulgur + %2 domates salçası + %5 haşlanmış soğan + %5 zeytinyağı + %2,4 pişmiş domates + tuz (USDA kayıtlarından). Tereyağlı türü hesaba katılmadı." }),
+  F('tarhana_corbasi', 'Tarhana çorbası', 'tarhana soup', 'yemek', [['pismis', 'TTR-KNORR-TARHANA', null, 'Knorr']], { animal: true, allergens: ['gluten', 'sut'], note: 'Paket talimatına göre hazırlanmış çorbanın etiket değerleri.' }),
+  F('yayla_corbasi', 'Yayla çorbası', 'yayla yogurt rice soup', 'yemek', [['pismis', 'TTR-KNORR-YAYLA', null, 'Knorr']], { animal: true, allergens: ['gluten', 'sut'], note: 'Paket talimatına göre hazırlanmış çorbanın etiket değerleri.' }),
+  F('karniyarik', 'Karnıyarık (dana etli)', 'karniyarik stuffed eggplant beef', 'yemek', [['pismis', 'TTR-MIGROS-KARNIYARIK', null, 'Migros Ev Lezzetleri']], { animal: true, note: 'Değerler aşağıda belirtilen ürünün etiketine aittir. Etiketler markaya ve formülasyona göre değişir.' }),
   // B126 (2026-11-13): ekmek türleri ve hazır yemekler/mezeler (USDA SR28 + FNDDS)
   F("eksi_mayali_ekmek", "Ekşi mayalı / Fransız ekmeği", "sourdough bread", "ekmek", [["taze", "18029", null, "Ekmek"]], { allergens: ["gluten"], note: "USDA kaydı Fransız/Viyana ekmeğini ekşi mayalılarla birlikte verir." }),
   F("cok_tahilli_ekmek", "Çok tahıllı ekmek", "multigrain bread", "ekmek", [["taze", "N51601020", null, "Ekmek"]], { allergens: ["gluten"] }),
@@ -941,6 +945,8 @@ for (const [suffix, tr, en, source, allergens] of [
 
 // B151: beverage identities are distinct from dry herbs and generic herbal-tea measurements.
 export const BEVERAGE_ADDITIONS = [
+ F('salgam_suyu', 'Şalgam suyu (acısız)', 'salgam fermented turnip black carrot drink', 'icecek', [['icecek', 'TTR-DOGANAY-SALGAM', null, 'Doğanay']], { allergens: ['gluten'] }),
+ F('boza', 'Boza (darı)', 'boza fermented millet drink', 'icecek', [['icecek', 'TTR-VEFA-BOZA', null, 'Vefa']], { note: 'Değerler aşağıda belirtilen ürünün etiketine aittir. Etiketler markaya ve formülasyona göre değişir.' }),
  F('adacayi_demleme','Adaçayı (demlenmiş)','sage tea brewed','icecek',[['demleme','SSAGE-YAMAN-S3',null]],{note:'Çalışmada 3 g tıbbi adaçayı yaprağı 150 mL suyla 5 dakika demlendi.'}),
  F('ihlamur_cayi','Ihlamur çayı','linden tea brewed','icecek',[['demleme','STILIA-PLOVDIV',null]],{note:'Filibe’de incelenen ıhlamur çiçeği demlemelerinde ölçülen ortanca değerler.'}),
  F('nane_cayi','Nane çayı','mint peppermint tea brewed','icecek',[['demleme','SBLS-N721000',null]],{note:'BLS mineral ölçümleri, demlenmiş biber nanesi (Mentha × piperita) içindir.'}),
@@ -954,8 +960,8 @@ FOODS.push(...BEVERAGE_ADDITIONS);
 
 // B155: dried fruit identities; missing measurements stay empty, never copied from fresh/sulfured fruit.
 export const DRIED_FRUIT_ADDITIONS = [
- F('gun_kurusu_kayisi', 'Gün kurusu kayısı', 'sun dried apricot unsulphured', 'kurumeyve', [['kurutulmus', 'SKUus-tr', null]], {
-   note: 'Ölçümler Türkiye kökenli, kükürtsüz ve güneşte kurutulmuş bir paketli kayısı örneğine ait. Ürüne paketlemeden önce kontrollü ek kurutma uygulanmış. Enerji ve toplam diyet lifi ölçümü bulunmuyor.',
+ F('gun_kurusu_kayisi', 'Gün kurusu kayısı', 'sun dried apricot unsulphured', 'kurumeyve', [['kurutulmus', 'SKUus-tr', null, 'Araştırma örneği'], ['kurutulmus', 'TTR-DOVIDO-GUNKURUSU', null, 'Dovido']], {
+   note: 'Araştırma örneğinde ek kurutma uygulanmış, enerji ve lif bildirilmemiştir. Dovido ürün etiketinde enerji ve lif değeri bulunur.',
  }),
  F("kuru_dut","Kuru dut","dried mulberry mulberries","kurumeyve",[["kurutulmus", "TFDC-2406486", null, "Essential Living Foods"]], { note: "Değerler aşağıda belirtilen ürünün etiketine aittir. Etiketler markaya ve formülasyona göre değişir." }),
  F("kuru_cilek","Kuru çilek","dried strawberry strawberries","kurumeyve",[["kurutulmus", "TFDC-2400347", null, "Simple Truth"]], { note: "Dondurularak kurutulmuş çilek için ürün etiketi. Kurutma yöntemi değerleri değiştirebilir." }),

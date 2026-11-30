@@ -1,7 +1,36 @@
 import { category, reveal, tab } from './navigation.mjs';
 import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 
 const micro = (page, key) => page.locator(`.micro-overview [data-micro="${key}"]`);
+
+for (const language of ['tr', 'en']) {
+  test(`B278 ${language} şalgam ve boza bildirim birimleri tarifte, günlükte ve CSV'de korunur`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-06-15T12:00:00'));
+    await seedSettings(page, { language });
+    await page.goto('/');
+    await pick(page, 'boza', 'boza');
+    await expect(page.locator('[data-overview="energy"]')).toContainText('90');
+    await page.locator('[data-action="ex-add-day"]').click();
+    await page.locator('[data-action="ex-add-recipe"]').click();
+    await pick(page, language === 'en' ? 'salgam' : 'şalgam', 'salgam_suyu');
+    await expect(page.locator('#measure-volume-title')).toHaveText(language === 'en' ? 'Label values per 100 mL' : '100 mL için etiket değerleri');
+    await expect(page.locator('[data-volume-nutrient="energy"] strong')).toHaveText('4 kcal');
+    await expect(page.locator('#matrix .idcard a')).toHaveText('Doğanay');
+    await reveal(page, '.food-tools');
+    const download = page.waitForEvent('download');
+    await page.locator('[data-action="csv"]').click();
+    expect(await readFile(await (await download).path(), 'utf8')).toContain('4;kcal;100 mL;TR-DOGANAY-SALGAM');
+    await page.locator('[data-action="ex-add-recipe"]').click();
+    await page.locator('[data-action="ex-add-day"]').click();
+    await tab(page, 'tarif');
+    await expect(page.locator('#recipe-summary [data-basic="energy"]')).toContainText('90');
+    await tab(page, 'gunluk');
+    await expect(page.locator('.diary-entries li')).toHaveCount(2);
+    await reveal(page, '[data-ux-details="diary-nutrients"]');
+    await expect(page.locator('[data-daily-nutrient="energy"]')).toContainText('90');
+  });
+}
 
 test('B266 Matvaretabellen profilleri ve tarif katkısı aynı kaynak kaydını gösterir', async ({ page }) => {
   await page.goto('/');

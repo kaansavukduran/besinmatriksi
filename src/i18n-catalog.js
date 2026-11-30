@@ -1,8 +1,14 @@
 // B141 katalog açıklamaları; ana sözlük tarafından kullanılır.
 export const CATALOG_EN = {
+  "{n} mL için etiket değerleri": "Label values per {n} mL",
+  "Etiket hacim başına değer bildiriyor. Bu değerler gram üzerinden hesaplanan tarif ve günlük toplamlarına girmez.": "The label reports values by volume. These values are excluded from gram-based recipe and diary totals.",
+  "Paket talimatına göre hazırlanmış çorbanın etiket değerleri.": "Label values for soup prepared according to the package instructions.",
+  "Pınar %2 ve Sütaş %5,5 yağlı ürünlerin 100 g başına etiket değerleri.": "Label values per 100 g for Pınar (2% fat) and Sütaş (5.5% fat) products.",
   "Amino asitler, üreticinin bu ürün için yayımladığı tipik profil örneğidir. Miktarlar üretim partisine göre değişebilir.": "The amino acids are from the manufacturer's typical profile for this product. Amounts may vary by batch.",
+  "NOW Sports biçimindeki amino asitler üreticinin tipik profil örneğidir. Miktarlar üretim partisine göre değişebilir.": "Amino acids for the NOW Sports entry come from the manufacturer's typical profile. Amounts may vary by batch.",
   "Değerler hazır su kefiri içindir. Marka ve fermantasyon süresi bileşimi değiştirir.": "Values are for a ready-to-drink water kefir. Brands and fermentation times affect its composition.",
-  "Ölçümler Türkiye kökenli, kükürtsüz ve güneşte kurutulmuş bir paketli kayısı örneğine ait. Ürüne paketlemeden önce kontrollü ek kurutma uygulanmış. Enerji ve toplam diyet lifi ölçümü bulunmuyor.": "Measurements come from a retail sample of unsulphured sun-dried apricots of Turkish origin. The product underwent controlled additional drying before packaging. Energy and total dietary fibre were not reported.",
+  "Araştırma örneğinde ek kurutma uygulanmış, enerji ve lif bildirilmemiştir. Dovido ürün etiketinde enerji ve lif değeri bulunur.": "The research sample underwent further drying, and energy and fibre were unreported. Dovido's label provides energy and fibre values.",
+  "PT8 araştırma örneği ve Koska ürün etiketi ayrı biçimlerdir. Kıvam ve şeker bileşimi ürüne göre değişir.": "The PT8 research sample and the Koska product label have separate entries. Consistency and sugar composition vary by product.",
   "Araştırma ölçümü": "Research measurement",
   "Ürün etiketi": "Product label",
   "Belirtilen ürünün etiketindeki sayısal değerler": "Values declared on the identified product's label",

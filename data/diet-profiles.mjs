@@ -20,6 +20,9 @@ export function curatedDietProfile(food, ctx = {}) {
  if(food.id==='bal')return {kind:'honey',freeFrom:EXTRAS};
  if(PLAIN_COFFEE.has(food.id))return simple('plant');
  if(food.id==='su_kefiri')return {kind:'plant',freeFrom:[]};
+ if(['boza','salgam_suyu'].includes(food.id))return {kind:'plant',freeFrom:[]};
+ if(['tarhana_corbasi','yayla_corbasi','suzme_yogurt_tr','fermente_sut_sade'].includes(food.id))return {kind:'dairy',freeFrom:[]};
+ if(food.id==='karniyarik')return {kind:'meat',freeFrom:[]};
  if(food.plantCoffee || PLANT_MILKS.has(food.id))return {kind:'plant',freeFrom:['lactose']};
  if(food.cat==='balik')return {kind:'fish',freeFrom:[]};
  if(['et','kumes'].includes(food.cat))return {kind:'meat',freeFrom:[]};

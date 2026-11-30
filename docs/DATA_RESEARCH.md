@@ -274,3 +274,31 @@ B272–B274 toplamı 73 tüketim biçiminde 159 sayısal alan. 22 biçim tamamen
 - Ciqual toplam K2 (µg/100 g) sade yoğurt veya fermente süt 0,68, yağsız 0,10, Emmental 5,23, Edam 47,5, inek sütünden feta tipi beyaz peynir 15,6 ve mozzarella 3,6. İnek sütünden mozzarella %62,7 su içerir. ABD kaydında su %50,01'dir. Her profil kendi makroları, K2'si ve kaynak kimliğiyle kalır. Ciqual toplamı MK-4 satırını doldurmaz. Tempeh `20917` için 6,2 g lif var. Pişirme yöntemi belirtilmeyen bu örnek, USDA'nın pişmiş ve çiğ biçimlerinden ayrı tutuldu. [Ciqual 2025 çalışma kitabı](https://doi.org/10.5281/zenodo.17550133)
 - Frida `1815` haşlanmış beyaz fasulye için 5,43 µg biotin ve 17 µg molibden. `34` çiğ uskumru için 5,4 µg biotin ve 20 µg iyot. `72` çiğ morina için 1,1 µg biotin ve 252,84375 µg iyot. `1121` yağda sardalya için 25 µg iyot. Tümü 100 g başına. Kırmızı kidney fasulyesinin su karşılaştırması kabul aralığını aştı. [DTU Frida 5.5, CC BY 4.0](https://doi.org/10.11583/DTU.29500682)
 - NOW Sports saf bezelye proteini izolatı, 33 g başına üreticinin verdiği 18 pozitif amino asit değeriyle genişletildi. Örnek değerler lizin 1.798 mg ve lösin 2.009 mg. USDA pişmiş tempeh kaydında dokuz amino asit de boş. Çiğ tempehin ve farklı protein tozlarının değerleri o kayda aktarılmadı. [Üreticinin amino asit tablosu](https://www.nowfoods.com/products/sports-nutrition/pea-protein-unflavored-powder) · [USDA pişmiş tempeh](https://fdc.nal.usda.gov/food-details/172467/nutrients)
+
+## B278 Türkiye kataloğu ve kalan boşluklar
+
+- Knorr paket talimatına göre hazırlanmış tarhana ve yayla çorbalarında sırasıyla 16 ve 25 kcal/100 g. Tarif ve pişirme sonu ağırlığı kaynağa uymayan ev yapımı çeşitleri bu değerleri kullanmaz. Migros Ev Lezzetleri dana etli karnıyarık 91 kcal ve 3,8 g lif/100 g. [Tarhana](https://www.knorr.com/tr/p/ehriyeli-tavuk-corbas.html/08690637812316) · [Yayla](https://www.knorr.com/tr/p/yayla-corbasi-tarifi.html/08690637864728) · [Karnıyarık](https://www.migros.com.tr/migros-ev-lezzetleri-karniyarik-250-g-p-122112b)
+- Vefa bozası 90 kcal/100 g. Perakendecinin genel g/mL başlığındaki değerlerin gram temeli, aynı marka ve bileşimi bildiren tezde doğrulandı. Doğanay acısız şalgam 4 kcal ve 1,5 g tuz/100 mL. Yoğunluk bildirilmediği için şalgamın etiketi hacimle görünür ve gram temelli toplam katkısı eksik işaretlenir. [Vefa etiketi](https://www.migros.com.tr/vefa-bozasi-pratik-sise-1-l-p-7b2c6b) · [KMÜ tezi, bölüm 3.1](https://earsiv.kmu.edu.tr/bitstreams/f845111b-de11-4c80-a091-78cefeb7aea5/download) · [Doğanay etiketi](https://www.doganaygida.com.tr/urunler/detay/acisiz-salgam-1l-cam)
+- Pınar ve Sütaş süzme yoğurtlar %2 ve %5,5 yağlı etiket biçimleridir. Önceki USDA tam yağlı ve yağsız yoğurt biçimleri kendi kayıtlarıyla kalır. NOW Sports whey izolatının 28 g porsiyonunda 24 g protein ve 2.495 mg lösin beyan edilir. Dokuz esansiyel amino asit profilin örnek değerleridir. [Pınar](https://www.pinar.com.tr/urunler/detay/Suzme-Yogurt/2765/3116/0) · [Sütaş](https://www.sutas.com.tr/sutas-suzme-yogurt-750-g) · [NOW Sports whey izolat](https://www.nowfoods.com/products/sports-nutrition/whey-protein-isolate-unflavored-powder)
+- Dovido gün kurusu kayısısı 280 kcal ve 8,4 g lif/100 g. Koska üzüm pekmezi 280 kcal/100 g. Bu değerler önceki araştırma örneklerinin üzerine yazılmadı. Çiğ mercimek filizine `20521` Ciqual satırından 3,1 g lif/100 g eklendi. [Dovido](https://dovido.com.tr/urunler/kuru-meyve-serisi/gun-kurusu-kayisi) · [Koska](https://www.migros.com.tr/koska-uzum-pekmezi-cam-kavanoz-800-g-p-6c1be5) · [Ciqual çalışma kitabı](https://doi.org/10.5281/zenodo.17550133)
+
+| Bileşen | Beta 80 · 1.046 biçimde mevcut | Beta 83 · 1.063 biçimde mevcut |
+|---|---:|---:|
+| Enerji | 1.032 | 1.048 |
+| Protein | 1.036 | 1.051 |
+| Toplam diyet lifi | 992 | 998 |
+| Toplam K2 | 5 | 11 |
+| İyot | 219 | 228 |
+| Biotin | 174 | 177 |
+| Klorür | 79 | 84 |
+| Molibden | 39 | 40 |
+
+Katalogda 899 besin ve 1.063 biçim var. Eski biçimlerde 27 alan, yeni biçimlerde 311 gram temelli ve altı hacim temelli alan eklendi. Biçim sırası ve mevcut sayısal değerler ile değerlerin kaynak etiketleri korundu. 100 g'da en az 5 g protein içeren 520 biçimin 174'ünde en az bir esansiyel amino asit açık. Eski biçimler içinde bu sayı 168'den 167'ye düştü.
+
+| Gram başına enerji eksikliği | Biçimler ve gerekçe |
+|---|---|
+| Hacim kaydı var | Adaçayı, ıhlamur, sade Türk kahvesi ve şalgam. Gram eşdeğeri için özgül yoğunluk gerekli. |
+| Kaynakta ayrı ölçüm veya tutarlı beyan gerekli | Karayemiş, yumurta mantarı, sumak, isot, demleme nane ve rooibos, lungo, ristretto, kreatin. BLS demlemelerinde hesaplanan sıfırlar ve CREA tahmini alanları ölçüm olarak kullanılmadı. İncelenen sumak etiketlerinde lif, tuz veya enerji verileri uyuşmadı. Çek veri tabanının yeniden dağıtım koşulları, ayrı veri aktarımına açık izin vermiyor. |
+| Aynı besinde enerji içeren başka biçim var | Gün kurusu kayısı araştırma örneği ve PT8 pekmez çalışması kendi ölçümleriyle korundu. Dovido ve Koska etiket biçimlerinde enerji bulunur. |
+
+Toplam diyet lifi için 65 gram temelli boşluk kalır. Başlıca gruplar taze ve kuru meyveler, filizler, mantarlar, hazır yemekler, içecekler ve takviyelerdir. Kaynakta boş, iz veya miktarı belirsiz alanlara sıfır atanmadı. Tam biçim ve bileşen listesi `node scripts/report-data-gaps.mjs`, ayrı USDA kataloğu ise `node scripts/report-data-gaps.mjs --extended` ile çıkarılabilir. [Çek veri tabanı koşulları](https://www.nutridatabaze.cz/licencni-podminky-a-zpracovani-osobnich-udaju/)

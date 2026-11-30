@@ -238,6 +238,12 @@ const SHAPES = {
 
 // Besine özgü çizim: [şekil, renk, ikinci renk, biçim seçeneği]
 export const FOOD_ART = {
+  tarhana_corbasi: ['bowl', '#c6643b', '#bca77e', 'plain'],
+  yayla_corbasi: ['bowl', '#fff4d8', '#77945b', 'dots'],
+  karniyarik: ['bowl', '#5a3b65', '#c4552d', 'dots'],
+  salgam_suyu: ['water', '#deafbd', '#982048'],
+  boza: ['water', '#dec48c', '#ceb986'],
+  suzme_yogurt_tr: ['bowl', '#fffaf1', '#6389ac', 'peak'],
   mozzarella_inek: ['block', '#fff6de', '#e9dbc8', 'ball'],
   emmental: ['block', '#e7b941', '#b77b2e', 'wedge'],
   edam_peyniri: ['block', '#f5d269', '#aa3e39', 'wedge'],

@@ -441,18 +441,25 @@ for (const food of FOODS) {
     if (ndb?.startsWith('T')) {
       const record = labels.get(ndb.slice(1));
       if (!record) throw new Error('Ürün etiketi yok: ' + ndb);
-      const { id, brand, url, servingGrams, amounts } = record;
-      if (new URL(url).protocol !== 'https:' || !brand || !(servingGrams > 0) || !Number.isFinite(servingGrams)) {
+      const { id, brand, url, servingGrams, servingMl, amounts } = record;
+      const basis = servingGrams ?? servingMl;
+      if (new URL(url).protocol !== 'https:' || !brand || !(basis > 0) || !Number.isFinite(basis) ||
+          (servingMl != null && (servingGrams != null || key !== 'icecek'))) {
         throw new Error('Ürün etiketi geçersiz: ' + ndb);
       }
       for (const [nutrient, amount] of Object.entries(amounts)) {
         if (!NUTRIENT_BY_KEY[nutrient] || !Number.isFinite(amount) || amount <= 0) {
           throw new Error(`Ürün etiketi değeri geçersiz: ${id}/${nutrient}`);
         }
-        v[nutrient] = amount / servingGrams * 100;
+        v[nutrient] = amount / basis * 100;
         s[nutrient] = 'T';
       }
-      return { key, label: custom || FORM_LABELS[key], usda: null, labelRecord: { id, brand, url }, ifct: null, estFrom: null, portions: [], v, s };
+      const labelRecord = { id, brand, url };
+      if (servingMl != null) {
+        const volumeMeasurement = { ...labelRecord, ml: servingMl, values: amounts };
+        return { key, label: custom || FORM_LABELS[key], usda: null, labelRecord, ifct: null, estFrom: null, portions: [], v: {}, s: {}, volumeMeasurement };
+      }
+      return { key, label: custom || FORM_LABELS[key], usda: null, labelRecord, ifct: null, estFrom: null, portions: [], v, s };
     }
     if (ndb?.startsWith('S')) {
       const record = research.get(ndb.slice(1));

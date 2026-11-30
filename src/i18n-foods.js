@@ -82,9 +82,13 @@ export const EN_FORMS = { "Bitkisel sütle (USDA FNDDS)": "With plant milk (USDA
   'Tam yağlı (%3,25)': 'Whole (3.25% fat)', '%2 yağlı': '2% fat', '%1 yağlı': '1% fat',
   'Pişmemiş': 'Uncooked',
   'Ciqual örneği': 'Ciqual sample', '%0 yağ': '0% fat',
+  'Araştırma örneği': 'Research sample',
 };
 
 export const EN_FOODS = {
+  tarhana_corbasi: 'Tarhana soup', yayla_corbasi: 'Yayla soup (yogurt and rice)',
+  karniyarik: 'Karniyarik (eggplant stuffed with beef)', salgam_suyu: 'Salgam (mild fermented carrot and turnip drink)',
+  boza: 'Boza (fermented millet drink)', suzme_yogurt_tr: 'Turkish strained yogurt',
   pirinc_misir_makarnasi: 'Rice and corn pasta',
   kirmizi_mercimek_makarnasi: 'Red lentil pasta',
   adacayi_taze: 'Fresh sage',

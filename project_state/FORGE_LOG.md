@@ -1579,3 +1579,9 @@
 - `8cfc4f4` tabanında tamamen boş 22 biçim bulundu. 17 etiket kaydı, iki taze besin ölçümü ve üç hacim ölçümüyle tamamı kaynaklandırıldı. Önceki miktarlar, kaynak etiketleri ve biçim indeksleri eşleşti. [Kaynak dökümü](../docs/DATA_RESEARCH.md#b275-kalan-22-biçimin-kaynakları)
 - 123 gram temelli ve 6 hacim temelli alan. Hacim satırları besin kartında ve CSV'de ölçüm birimiyle görünür. Tarif toplamı gram ve hacmi karıştırmaz.
 - 43 birim test dosyası, veri üretimi, 46 kaynak bildirimi, paket bütçesi, web ve tek HTML derlemeleri geçti. Türkçe mobil ve İngilizce masaüstü Chromium'da ürün bağlantısı, tarif katkısı, üç içecek kartı, CSV ve çevrimdışı açılış sınandı.
+
+## B276–B278 · Makrolar, mikro besinler ve Türkiye kataloğu · 30 Kasım 2026
+
+- Beta 81 tarayıcı taramasındaki marka eşleşmesini düzeltti ve Ciqual siyah Frenk üzümü lifi ekledi. Beta 82 kaynak eşlemeleri, toplam K2 profilleri ve bezelye izolatı amino asitlerini ekledi. GitHub Pages ve Cloudflare Pages üzerinde beta 82 açıldı, yeni kaynak kimlikleri doğrulandı.
+- Beta 83 yerel ürün ve yemek etiketlerini, mercimek filizi lifini, whey amino asitlerini, hacim başına şalgam etiketini ekledi. Başlangıca göre 27 mevcut gram alanı, 311 yeni gram alanı ve altı hacim alanı. Biçim sırası ve önceki değer etiketleri karşılaştırıldı. [Kaynaklar ve açıklar](../docs/DATA_RESEARCH.md#b278-türkiye-kataloğu-ve-kalan-boşluklar).
+- Birim testleri, tekrarlı veri üretimi, web ve tek HTML derlemeleri, paket bütçesi ve TR/EN Chromium Keşfet, tarif, günlük ve CSV akışları doğrulandı.

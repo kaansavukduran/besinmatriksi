@@ -308,17 +308,17 @@ function identityCard(item, r, cfg, ctx) {
 }
 
 function volumeMeasurementCard(measurement) {
-  const { ml, values, author, year, url } = measurement;
+  const { ml, values, author, year, url, brand } = measurement;
   const nutrients = Object.entries(values).map(([key, value]) => {
     const nutrient = NUTRIENT_BY_KEY[key];
     const amount = fmtAmount(value, nutrient.unit, 'high');
     return `<div class="kv" data-volume-nutrient="${key}"><span>${esc(nl(nutrient))}</span><strong>${amount.n} ${esc(amount.u)}</strong></div>`;
   }).join('');
   return `<section class="idcard" aria-labelledby="measure-volume-title">
-    <h2 id="measure-volume-title">${L("{n} mL için ölçülen değerler", { n: fmtNum(ml) })}</h2>
+    <h2 id="measure-volume-title">${L(brand ? "{n} mL için etiket değerleri" : "{n} mL için ölçülen değerler", { n: fmtNum(ml) })}</h2>
     ${nutrients}
-    <p class="hint">${L("Çalışma hacim başına ölçüm bildiriyor. Bu değerler gram üzerinden hesaplanan tarif ve günlük toplamlarına girmez.")}</p>
-    <p><a href="${esc(url)}" target="_blank" rel="noopener">${esc(author)} (${year})</a></p>
+    <p class="hint">${L(brand ? "Etiket hacim başına değer bildiriyor. Bu değerler gram üzerinden hesaplanan tarif ve günlük toplamlarına girmez." : "Çalışma hacim başına ölçüm bildiriyor. Bu değerler gram üzerinden hesaplanan tarif ve günlük toplamlarına girmez.")}</p>
+    <p><a href="${esc(url)}" target="_blank" rel="noopener">${brand ? `<span translate="no" data-product-brand>${esc(brand)}</span>` : `${esc(author)} (${year})`}</a></p>
   </section>`;
 }
 

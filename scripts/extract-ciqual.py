@@ -53,6 +53,7 @@ supplement_matches = {
     '20065': ('alabas/cig', 'Kohlrabi, raw', ('iodine',)),
     '20171': ('marul/cig', 'Cos or romaine lettuce, raw', ('chloride', 'iodine')),
     '20127': ('semizotu/cig', 'Purslane, leaf, raw', ('iodine',)),
+    '20521': ('mercimek_filizi/filiz', 'Lentils seeds, sprouted, fresh, raw', ('fiber',)),
     '20199': ('tere/cig', 'Garden cress, raw', ('iodine',)),
     '20022': ('su_teresi/cig', 'Watercress, raw', ('iodine',)),
     '20038': ('karahindiba/cig', 'Dandelion, raw', ('iodine',)),

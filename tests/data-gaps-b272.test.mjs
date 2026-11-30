@@ -100,6 +100,12 @@ test('B275 keeps label identity, declared gram basis and unknown values across f
     assert.equal(matches.length, 1, label.id);
     assert.equal(matches[0].label, label.brand);
     assert.equal(matches[0].usda, null);
+    if (label.servingMl != null) {
+      assert.equal(matches[0].volumeMeasurement.ml, label.servingMl);
+      assert.deepEqual(matches[0].volumeMeasurement.values, label.amounts);
+      assert.deepEqual(matches[0].v, {});
+      continue;
+    }
     assert.deepEqual(Object.keys(matches[0].v).sort(), Object.keys(label.amounts).sort());
     const amount = scaleItem(matches[0], label.servingGrams);
     for (const [key, declared] of Object.entries(label.amounts)) {
@@ -145,4 +151,20 @@ test('B277 keeps new K2 profiles, Frida records and label amino values traceable
   const total = aggregate([amount, scaleItem(find('tempeh', 'pismis'), 100)]);
   assert.equal(total.cov.lys, 1);
   assert.match(matrixCSV(total, 'Tarif'), /1798;mg;[^;]*;Ürün etiketi;1\/2/u);
+});
+
+test('B278 keeps different retail forms traceable and soft drinks on the declared basis', () => {
+  const byId = id => foods.find(food => food.id === id);
+  const [sample, dovido] = byId('gun_kurusu_kayisi').forms;
+  assert.equal(sample.v.energy, undefined);
+  assert.equal(dovido.v.energy, 280);
+  assert.equal(dovido.v.fiber, 8.4);
+  assert.equal(find('mercimek_filizi', 'filiz').v.fiber, 3.1);
+  assert.deepEqual(byId('suzme_yogurt_tr').forms.map(form => form.v.fat), [2, 5.5]);
+  const drink = find('salgam_suyu', 'icecek');
+  const boza = find('boza', 'icecek');
+  assert.match(volumeMeasurementCSV(drink.volumeMeasurement, drink.name), /1,5;g;100 mL;TR-DOGANAY-SALGAM/);
+  const sum = aggregate([scaleItem(drink, 100), scaleItem(boza, 100)]);
+  assert.equal(sum.v.energy, 90);
+  assert.equal(sum.cov.energy, 1);
 });
