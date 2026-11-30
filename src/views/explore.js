@@ -26,6 +26,10 @@ export function foodCategoryPath(food){
  return parent?categoryName(parent):catName(food.cat);
 }
 
+function formLabel(form) {
+  const label = esc(formName(form.label));
+  return form.labelRecord?.brand === form.label ? `<span translate="no" data-product-brand>${label}</span>` : label;
+}
 
 
 export function foodButton(f, action, extra = '') {
@@ -34,7 +38,7 @@ export function foodButton(f, action, extra = '') {
   return `<button class="food ${on ? 'picked' : S.sel?.id === f.id ? 'selected' : ''}" data-action="${action}" data-id="${esc(f.id)}" ${extra}>
     <span class="fi" aria-hidden="true">${on ? '✓' : foodIcon(f)}</span>
     <span class="fn">${esc(foodName(f))}${f.animal ? ` <span class="tag-animal">${L("Hayvansal")}</span>` : ''}</span>
-    <span class="ff">${f.forms.length > 1 ? L("{n} biçim", { n: f.forms.length }) : esc(formName(f.forms[0].label))}${quickFacts((f.forms.find((fm) => fm.v?.energy != null) || f.forms[0]).v || {})}</span>
+    <span class="ff">${f.forms.length > 1 ? L("{n} biçim", { n: f.forms.length }) : formLabel(f.forms[0])}${quickFacts((f.forms.find((fm) => fm.v?.energy != null) || f.forms[0]).v || {})}</span>
   </button>`;
 }
 // Kartta tek bakışta: 100 g ilk biçim için enerji, protein, lif (veri yoksa yazılmaz)
@@ -219,8 +223,8 @@ export function fullCatalogSearch(prefix) {
 export function formChips(prefix, ref) {
   if (ref.t !== 'c') return '';
   const food = FOODS.find((f) => f.id === ref.id);
-  if (food.forms.length < 2) return `<div class="forms"><span class="pchip on static">${esc(formName(food.forms[0].label))}</span></div>`;
-  return `<div class="forms" role="group" aria-label="${L("Tüketim biçimi")}">${food.forms.map((fm, i) => `<button aria-pressed="${i === ref.f}" class="pchip ${i === ref.f ? 'on' : ''}" data-action="${prefix}-form" data-f="${i}">${esc(formName(fm.label))}</button>`).join('')}</div>`;
+  if (food.forms.length < 2) return `<div class="forms"><span class="pchip on static">${formLabel(food.forms[0])}</span></div>`;
+  return `<div class="forms" role="group" aria-label="${L("Tüketim biçimi")}">${food.forms.map((fm, i) => `<button aria-pressed="${i === ref.f}" class="pchip ${i === ref.f ? 'on' : ''}" data-action="${prefix}-form" data-f="${i}">${formLabel(fm)}</button>`).join('')}</div>`;
 }
 
 // Aynı kategoride makro profili en yakın besinler (alternatif bulmak için; "eşdeğer" iddiası değil)

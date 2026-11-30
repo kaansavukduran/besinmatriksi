@@ -224,6 +224,15 @@ test('USDA FNDDS hazır içecekler: Türk kahvesi ve bitkisel sütlü latte N et
   assert.ok(Math.abs(scaleItem(am, am.portions[0].g).v.caffeine - 63.6) < 1e-10);
 });
 
+test('çiğ siyah Frenk üzümünde Ciqual lifi ve USDA enerji kaydı birlikte korunur (B276)', () => {
+  const form = DB.foods.find(food => food.id === 'frenk_uzumu').forms[0];
+  assert.equal(form.ciqual.id, '13007');
+  assert.equal(form.v.fiber, 7.13);
+  assert.equal(form.s.fiber, 'A');
+  assert.equal(form.v.energy, 63);
+  assert.equal(scaleItem(form, 50).v.fiber, 3.565);
+});
+
 test("yalnız FDC Foundation'da olan mantarlar (aslan yelesi vb.) F etiketli; Türkiye'ye özgü ölçümsüz besinler açık notla (B119)", () => {
   const lm = DB.foods.find((f) => f.id === 'aslan_yelesi').forms[0];
   assert.ok(lm.v.energy > 0 && lm.v.protein > 0); assert.equal(lm.s.protein, 'F'); assert.ok(lm.usda.fdc);

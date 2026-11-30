@@ -194,7 +194,7 @@ function fillFromCiqual(foodId, key, v, s) {
     throw new Error(`Ciqual bileşim karşılaştırması geçersiz: ${row.form} (${row.id})`);
   }
   for (const nutrient of missing) {
-    if (!['chloride', 'iodine', 'k2'].includes(nutrient) || !Number.isFinite(other[nutrient]) || other[nutrient] <= 0) {
+    if (!['chloride', 'iodine', 'k2', 'fiber'].includes(nutrient) || !Number.isFinite(other[nutrient]) || other[nutrient] <= 0) {
       throw new Error(`Ciqual değeri geçersiz: ${row.form}/${nutrient}`);
     }
     v[nutrient] = other[nutrient];

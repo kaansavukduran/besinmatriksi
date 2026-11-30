@@ -247,12 +247,14 @@
         "water": 80.9,
         "protein": 1.4,
         "fat": 0.41,
+        "fiber": 7.13,
         "iodine": 1.35,
         "na": 2.0
       },
       "form": "frenk_uzumu/cig",
       "nutrients": [
-        "iodine"
+        "iodine",
+        "fiber"
       ]
     },
     {

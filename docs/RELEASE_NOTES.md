@@ -1,4 +1,11 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 80
+# 🫐 Besin Matriksi 1.1.2 Beta 81
+
+- Çiğ siyah Frenk üzümüne Anses–Ciqual kaynağından 100 g başına 7,13 g toplam diyet lifi eklendi.
+- İngilizce katalog denetimi üretici adını çevrilmemiş arayüz metninden ayırıyor. Seleköy adı özgün yazımıyla gösteriliyor.
+
+[Veri boşlukları ve kaynaklar](DATA_RESEARCH.md#b276-enerji-ve-lif-taraması)
+
+## Beta 80
 
 - Kalan 22 boş biçime ürün etiketi veya araştırma ölçümü eklendi. Etiket kaynaklarında marka, ürüne ait değerler ve bağlantı gösteriliyor.
 - Üç içeceğin 100 mL başına doğrulanmış ölçümleri besin ayrıntısında ve CSV'de gösteriliyor. Gram temelli tarif hesapları miktarı bilinmeyen katkıları boş bırakıyor.

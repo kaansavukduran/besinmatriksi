@@ -35,7 +35,7 @@ profiles = {
 supplement_matches = {
     '20057': ('brokoli/cig', 'Broccoli, raw', ('chloride',)),
     '20059': ('ispanak/cig', 'Spinach, raw', ('chloride',)),
-    '13007': ('frenk_uzumu/cig', 'Black currant, raw', ('iodine',)),
+    '13007': ('frenk_uzumu/cig', 'Black currant, raw', ('iodine', 'fiber')),
     '13020': ('bektasi/cig', 'Gooseberry, raw', ('iodine',)),
     '13126': ('murver/cig', 'Elderberry, berries, raw', ('iodine',)),
     '53100': ('plantain/cig', 'Plantain banana, raw', ('iodine',)),

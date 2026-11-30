@@ -264,3 +264,7 @@ B272–B274 toplamı 73 tüketim biçiminde 159 sayısal alan. 22 biçim tamamen
 - Üç içeceğin 100 mL başına kayıtları, hacim temeliyle besin ayrıntısında ve CSV'de görünür. Adaçayında S3 örneğinin C vitamini 0,665 mg. Ihlamurda dört mineralin ortancası, örneğin çinko 0,0055 mg. Sade Türk kahvesinde önceki kaynak notundaki 129,6 mg kafein artık sayısal satırdır. Bu ölçümler gram temelli tarif ve günlük hesaplarına katılmaz. [Adaçayı](https://doi.org/10.1590/1413-7054202044023220) · [Ihlamur](https://doi.org/10.3390/environments11120274) · [Sade Türk kahvesi](https://doi.org/10.3389/fnut.2024.1407590)
 
 22 biçime 123 gram temelli alan ve 6 hacim temelli alan kaydedildi. Tamamen verisiz biçim kalmadı. Hacimle verisi olan üç biçim için gram başına miktarlar ayrı bir boşluk olarak görülebilir. Etiket ve çalışma kapsamı dışındaki bileşenlerin kayıtları da boş kalır.
+
+## B276 enerji ve lif taraması
+
+1.046 katalog biçiminin 14'ünde enerji, 54'ünde toplam diyet lifi eksikti. Çiğ siyah Frenk üzümüne `13007` satırından 100 g başına 7,13 g lif eklendi. Su, protein ve yağ eşleştirme kapılarından geçti. Lif alanının kaynağı Ciqual, diğer kaynaklı alanlar önceki değerlerini korur. Geriye gram başına enerji için 14, lif için 53 boş alan kalır. Biçim düzeyinde sonuçlar `node scripts/report-data-gaps.mjs` ile üretilebilir. [Anses–Ciqual 2025](https://doi.org/10.57745/RDMHWY)
