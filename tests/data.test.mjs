@@ -522,7 +522,8 @@ test('B191 UK CoFID 2021 dolgusu: yalnız elle eşlenen biçimlerde, yalnız say
 
 test('B196 USDA 18:2 / 18:3 toplamları (618/619) gösterilir; çoklu doymamış toplamı aşmaz; boşluk küçüldü', () => {
   const plant = DB.foods.filter((f) => !f.animal).flatMap((f) => f.forms).filter((fm) => fm.v && Object.keys(fm.v).length);
-  const miss = (k) => plant.filter((fm) => fm.v[k] == null).length / plant.length;
+  const sr28 = plant.filter(fm => fm.usda?.ndb);
+  const miss = (k) => sr28.filter(fm => fm.v[k] == null).length / sr28.length;
   assert.ok(miss('f18d2_t') < 0.15 && miss('f18d3_t') < 0.15, `${miss('f18d2_t')} ${miss('f18d3_t')}`);
   const walnut = DB.foods.find((f) => f.id === 'ceviz').forms[0];
   assert.equal(walnut.s.f18d2_t, 'u'); assert.ok(walnut.v.f18d2_t > 30000 && walnut.v.f18d3_t > 8000);

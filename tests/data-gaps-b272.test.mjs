@@ -195,3 +195,22 @@ test('B279 distinguishes estimates from measured research data and preserves coo
   assert.equal(physalis[1].s.f18d1, 'E');
   assert.equal(physalis[1].v.f18d1_c, undefined);
 });
+
+test('B280 preserves alternate form identity, preparation and amino acid provenance', () => {
+  const [usdaOkara, fresh, dry] = foods.find(food => food.id === 'okara').forms;
+  assert.equal(usdaOkara.usda.ndb, '16130');
+  assert.equal(usdaOkara.v.fiber, undefined);
+  assert.equal(fresh.v.fiber, 11.5);
+  assert.equal(dry.v.fiber, 43.6);
+  const keys = ['his', 'ile', 'leu', 'lys', 'met', 'phe', 'thr', 'trp', 'val'];
+  for (const key of keys) {
+    assert.ok(fresh.v[key] > 0 && dry.v[key] > 0);
+    assert.equal(fresh.s[key], 'S');
+    assert.equal(dry.s[key], 'E');
+  }
+  const rows = recipeContributions({ items: [{ ref: 0, g: 100 }, { ref: 1, g: 20 }] }, i => [fresh, dry][i], 'trp');
+  assert.deepEqual(rows.map(row => [row.value, row.source, row.study.id]), [[83, 'S', 'MEXT-04051'], [62, 'E', 'MEXT-04089']]);
+  const pea = foods.find(food => food.id === 'bezelye_filizi').forms;
+  assert.deepEqual(pea.slice(0, 2).map(form => form.usda.ndb), ['11316', '11317']);
+  assert.equal(pea[2].v.fiber, 2.2);
+});

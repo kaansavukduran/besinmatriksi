@@ -1,4 +1,12 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 84
+# 🫐 Besin Matriksi 1.1.2 Beta 85
+
+- Japonya besin tablosundan taze ve kurutulmuş okara, bezelye sürgünü ve kuru longan biçimleri eklendi.
+- Taze okaranın amino asitleri Japon tablosunda ölçüm olarak, kuru okaranın amino asitleri kaynak tahmini olarak görünür.
+- Bob’s Red Mill çelik kesim yulafı, 44 g etiketi ve lif beyanıyla ayrı biçim olarak eklendi.
+
+[Araştırma, yöntem ve kalan boşluklar](DATA_RESEARCH.md#b280-okara-bezelye-sürgünü-kuru-longan-ve-yulaf)
+
+## Beta 84
 
 - Altın çileğin Portekiz örneği, Müsan isot, Japonya besin tablosundaki tempeh ve suda pişmiş karışık tür karides eklendi. Yumurta mantarı için CREA’nın enerji ve lif tahminleri gösteriliyor.
 - Kaynağın tahmin ve hesap olarak verdiği sayılar besin ayrıntısı, tarif kaynak dökümü ve CSV’de «Kaynak tahmini» etiketiyle görünür.

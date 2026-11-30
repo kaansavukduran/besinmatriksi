@@ -84,6 +84,8 @@ export const EN_FORMS = { "Bitkisel sütle (USDA FNDDS)": "With plant milk (USDA
   'Ciqual örneği': 'Ciqual sample', '%0 yağ': '0% fat',
   'Araştırma örneği': 'Research sample',
   'Portekiz örneği': 'Portuguese sample', 'Japonya besin tablosu': 'Japanese food composition table',
+  'Taze (Japonya)': 'Fresh (Japan)', 'Kurutulmuş (Japonya)': 'Dried (Japan)',
+  'Bezelye sürgünü (Japonya)': 'Pea shoots (Japan)',
   'Suda pişmiş, karışık türler (USDA)': 'Cooked in water, mixed species (USDA)',
 };
 

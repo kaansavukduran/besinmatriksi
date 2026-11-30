@@ -502,5 +502,25 @@
       "protein": 15.2,
       "salt": 5.9
     }
+  },
+  {
+    "id": "US-BRM-STEEL-CUT",
+    "database": "Bob’s Red Mill manufacturer product label",
+    "brand": "Bob's Red Mill",
+    "product": "Steel Cut Oats",
+    "url": "https://www.bobsredmill.com/product/steel-cut-oats",
+    "servingGrams": 44,
+    "amounts": {
+      "energy": 170,
+      "fat": 3,
+      "sfa": 1,
+      "carb": 31,
+      "fiber": 5,
+      "sugars": 1,
+      "protein": 5,
+      "ca": 15,
+      "fe": 2,
+      "k": 162
+    }
   }
 ]

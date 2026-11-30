@@ -4,6 +4,24 @@ import { readFile } from 'node:fs/promises';
 
 const micro = (page, key) => page.locator(`.micro-overview [data-micro="${key}"]`);
 
+test('B280 fresh and dried okara retain distinct measurements and recipe sources', async ({ page }) => {
+  await seedSettings(page, { language: 'en', showSource: true });
+  await page.goto('/');
+  await pick(page, 'okara', 'okara');
+  await page.getByRole('button', { name: 'Fresh (Japan)', exact: true }).click();
+  await expect(page.locator('[data-overview="fiber"]')).toContainText('11.5');
+  await page.locator('[data-action="ex-add-recipe"]').click();
+  await page.getByRole('button', { name: 'Dried (Japan)', exact: true }).click();
+  await expect(page.locator('[data-overview="fiber"]')).toContainText('43.6');
+  await page.locator('[data-action="ex-add-recipe"]').click();
+  await tab(page, 'tarif');
+  await reveal(page, '#recipe-sources .recipe-sources');
+  await page.locator('#recipe-source-nutrient').selectOption('trp');
+  await expect(page.locator('#recipe-source-rows')).toContainText('393 mg');
+  await expect(page.locator('#recipe-source-rows')).toContainText('Research measurement · MEXT-04051');
+  await expect(page.locator('#recipe-source-rows')).toContainText('Source estimate · MEXT-04089');
+});
+
 test('B279 kaynak tahmini tarif katkısı ve CSV içinde ölçümden ayırt edilir', async ({ page }) => {
   await seedSettings(page, { language: 'en', showSource: true });
   await page.goto('/');

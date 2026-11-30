@@ -1592,3 +1592,11 @@
 - Beta 83 tam testinde B269’da kaybolan kükürtsüz örnek tanımı geri geldi. B186 iPhone CI izinde Aion gövdesi açık Ayarlar bağlantısına dokunmayı engelliyordu. Dar ekranda açık menü, maskotun üstünde gösteriliyor.
 - 379 birim testi, tekrarlı veri üretimi, web ve tek HTML derlemeleri ve paket bütçesi geçti.
 - 42 hedefli Chromium, Firefox ve WebKit senaryosu geçti. iPhone ve iPad emülasyonunda B186 ve B269, besin ayrıntısı, tarif kaynak dökümü ve CSV’de B279 doğrulandı.
+
+## B280 · Okara, bezelye sürgünü, kuru longan ve yulaf · 30 Kasım 2026
+
+- Taban `b697510` (beta 84). GitHub Actions Chromium ve tam tarayıcı uyumu işleri başarılı.
+- MEXT dört biçim, Bob’s Red Mill bir biçim. 142 yeni sayısal alanın 30’u kaynak tahmini veya hesabı. Eski değerler, biçim indeksleri ve kaynak etiketleri doğrulandı. [Veri ve kaynak kararı](../docs/DATA_RESEARCH.md#b280-okara-bezelye-sürgünü-kuru-longan-ve-yulaf).
+- B196 kapsama eşiği, USDA SR28’in ölçtüğü yağ asidi toplamlarını izlediği için SR28 biçimlerine bağlandı. Bütün bitkisel biçimlerin toplam yağ asitleri için tutarlılık kontrolü sürer. Birim, veri üretimi, web ve tek dosya derlemeleri geçti.
+
+- Chromium, Firefox, WebKit, Pixel, iPhone ve iPad profillerinde 30 hedefli tarayıcı kontrolü geçti.

@@ -2,7 +2,7 @@
   {
     "id": "app",
     "name": "Besin Matriksi",
-    "version": "1.1.2-beta.84",
+    "version": "1.1.2-beta.85",
     "license": "MIT",
     "text": "MIT License\n\nCopyright (c) 2026 Kaan Savukduran\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
   },
@@ -313,6 +313,34 @@
     "version": "2023, MEXT-04063",
     "license": "CC BY 4.0-compatible MEXT Website Usage Policy",
     "text": "MEXT (2023). https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04063_7&MODE=0\nLicence: https://www.mext.go.jp/en/other/title01/detail01/1375290.htm\nAdapted from MEXT food no. 04063, fermented soybean tempeh without a final cooking method specified. 100 g edible portion. Energy is calculated; values in parentheses on the amino-acid table are publisher estimates. Amino acids: https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04063_7&MODE=1"
+  },
+  {
+    "id": "study-mext-04051",
+    "name": "Standard Tables of Food Composition in Japan (Eighth Revised Edition, Supplement 2023): fresh okara",
+    "version": "2023, MEXT-04051",
+    "license": "CC BY 4.0-compatible MEXT Website Usage Policy",
+    "text": "MEXT (2023). https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04051_7&MODE=0\nLicence: https://www.mext.go.jp/en/other/title01/detail01/1375290.htm\nAdapted from MEXT food no. 04051, per 100 g edible portion. Energy and carbohydrate by difference marked as source calculations. Fresh soy pulp (unheated row). Unparenthesized amino acids: https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04051_7&MODE=1"
+  },
+  {
+    "id": "study-mext-04089",
+    "name": "Standard Tables of Food Composition in Japan (Eighth Revised Edition, Supplement 2023): dried okara",
+    "version": "2023, MEXT-04089",
+    "license": "CC BY 4.0-compatible MEXT Website Usage Policy",
+    "text": "MEXT (2023). https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04089_7&MODE=0\nLicence: https://www.mext.go.jp/en/other/title01/detail01/1375290.htm\nAdapted from MEXT food no. 04089, per 100 g edible portion. Energy and carbohydrate by difference marked as source calculations. Dried soy pulp. Parenthesized amino acids are publisher estimates: https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04089_7&MODE=1"
+  },
+  {
+    "id": "study-mext-06329",
+    "name": "Standard Tables of Food Composition in Japan (Eighth Revised Edition, Supplement 2023): raw pea shoots",
+    "version": "2023, MEXT-06329",
+    "license": "CC BY 4.0-compatible MEXT Website Usage Policy",
+    "text": "MEXT (2023). https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=6_06329_7&MODE=0\nLicence: https://www.mext.go.jp/en/other/title01/detail01/1375290.htm\nAdapted from MEXT food no. 06329, per 100 g edible portion. Energy and carbohydrate by difference marked as source calculations. Toumyou, raw green shoots of Pisum sativum. Kept separate from USDA mature germinated pea seeds."
+  },
+  {
+    "id": "study-mext-07147",
+    "name": "Standard Tables of Food Composition in Japan (Eighth Revised Edition, Supplement 2023): dried longan",
+    "version": "2023, MEXT-07147",
+    "license": "CC BY 4.0-compatible MEXT Website Usage Policy",
+    "text": "MEXT (2023). https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=7_07147_7&MODE=0\nLicence: https://www.mext.go.jp/en/other/title01/detail01/1375290.htm\nAdapted from MEXT food no. 07147, per 100 g edible portion. Energy and carbohydrate by difference marked as source calculations. Dried longan flesh. The database reports 60% refuse; its nutrient column already refers to edible flesh."
   },
   {
     "id": "nih-dsld",

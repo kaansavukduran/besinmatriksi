@@ -1,5 +1,7 @@
 // B141 katalog açıklamaları; ana sözlük tarafından kullanılır.
 export const CATALOG_EN = {
+  'Japonya besin tablosunda taze soya posasının amino asitleri ölçüm, kuru posanın amino asitleri kaynak tahminidir.': 'The Japanese food composition table reports measured amino acids for fresh soy pulp and estimated amino acids for dried pulp.',
+  'Japonya kaydı bezelyenin yeşil sürgünlerine aittir. USDA ilk iki biçimde filizlenmiş taneleri bildirir.': 'The Japanese record describes green pea shoots. The two USDA forms describe germinated seeds.',
   'Kaynak tahmini': 'Source estimate',
   'Kaynak, bu değeri tahmin veya hesap olarak bildiriyor': 'The source reports this value as estimated or calculated',
   "{n} mL için etiket değerleri": "Label values per {n} mL",
