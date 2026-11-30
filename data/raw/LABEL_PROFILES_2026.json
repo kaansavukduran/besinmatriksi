@@ -121,10 +121,10 @@
   },
   {
     "id": "DSLD-314493",
-    "database": "NIH Dietary Supplement Label Database",
+    "database": "NIH Dietary Supplement Label Database and NOW Foods typical amino acid profile",
     "brand": "NOW Sports",
     "product": "Pea Protein Pure Unflavored",
-    "url": "https://dsld.od.nih.gov/label/314493",
+    "url": "https://www.nowfoods.com/products/sports-nutrition/pea-protein-unflavored-powder",
     "servingGrams": 33,
     "amounts": {
       "energy": 120,
@@ -134,7 +134,25 @@
       "protein": 24,
       "fe": 8,
       "ca": 43,
-      "k": 83
+      "k": 83,
+      "his": 590,
+      "ile": 1094,
+      "leu": 2009,
+      "lys": 1798,
+      "met": 211,
+      "phe": 1322,
+      "thr": 936,
+      "trp": 211,
+      "val": 1183,
+      "ala": 974,
+      "arg": 2030,
+      "asp": 2822,
+      "cys": 358,
+      "glu": 4286,
+      "gly": 986,
+      "pro": 1042,
+      "ser": 1248,
+      "tyr": 895
     }
   },
   {

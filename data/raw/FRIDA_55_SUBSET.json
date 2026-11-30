@@ -510,6 +510,100 @@
           "analyses": 1
         }
       }
+    },
+    {
+      "id": 1815,
+      "name": "White beans, dried and boiled",
+      "form": "kuru_fasulye/haslanmis",
+      "comparison": {
+        "protein": 8.7296,
+        "fat": 1.16666666666667,
+        "water": 59.8633333333333,
+        "na": 8.8
+      },
+      "values": {
+        "biotin": {
+          "amount": 5.43,
+          "unit": "µg",
+          "references": "2184",
+          "analyses": 1
+        },
+        "mo": {
+          "amount": 17,
+          "unit": "µg",
+          "references": "2184",
+          "analyses": 1
+        }
+      }
+    },
+    {
+      "id": 34,
+      "name": "Mackerel, raw",
+      "form": "uskumru/cig",
+      "comparison": {
+        "protein": 17.8291666666667,
+        "fat": 12.8916666666667,
+        "water": 68.0666666666667,
+        "na": 104.5
+      },
+      "values": {
+        "biotin": {
+          "amount": 5.4,
+          "unit": "µg",
+          "references": "2068",
+          "analyses": 2
+        },
+        "iodine": {
+          "amount": 20,
+          "unit": "µg",
+          "references": "2068",
+          "analyses": 2
+        }
+      }
+    },
+    {
+      "id": 72,
+      "name": "Cod, fillet, raw",
+      "form": "morina/cig",
+      "comparison": {
+        "protein": 17.5135140325146,
+        "fat": 0.579661016949153,
+        "water": 80.6989898989899,
+        "na": 76
+      },
+      "values": {
+        "biotin": {
+          "amount": 1.1,
+          "unit": "µg",
+          "references": "1071",
+          "analyses": 4
+        },
+        "iodine": {
+          "amount": 252.84375,
+          "unit": "µg",
+          "references": "1126, 1069, 1841",
+          "analyses": 96
+        }
+      }
+    },
+    {
+      "id": 1121,
+      "name": "Sardine, in oil, canned",
+      "form": "sardalya/konserve",
+      "comparison": {
+        "protein": 24.6,
+        "fat": 11.3388235294118,
+        "water": 59.6,
+        "na": 329
+      },
+      "values": {
+        "iodine": {
+          "amount": 25,
+          "unit": "µg",
+          "references": "1041",
+          "analyses": 8
+        }
+      }
     }
   ]
 }

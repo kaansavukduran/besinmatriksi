@@ -31,6 +31,13 @@ profiles = {
     '9876': 'Pasta, dry, gluten-free (from red lentils), cooked, no added salt',
     '11069': 'Sage, fresh',
     '18316': 'Water kefir or Tibicos, prepacked',
+    '19593': 'Yogurt or fermented milk, plain',
+    '19594': 'Yogurt or fermented milk, plain, 0% fat',
+    '12115': "Emmental cheese, from cow's milk",
+    '12729': "Edam cheese, from cow's milk",
+    '12060': 'Feta-type cheese, 100% from cow\'s milk',
+    '19590': "Mozzarella cheese, from cow's milk",
+    '20917': 'Tempeh',
 }
 supplement_matches = {
     '20057': ('brokoli/cig', 'Broccoli, raw', ('chloride',)),

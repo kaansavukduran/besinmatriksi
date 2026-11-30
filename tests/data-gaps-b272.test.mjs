@@ -130,3 +130,19 @@ test('B275 preserves beverage volume and omits it from gram-based totals', () =>
   assert.deepEqual(sum.v, {});
   assert.match(volumeMeasurementCSV(coffee.volumeMeasurement, coffee.name), /129,6;mg;100 mL;BAWAZEER-TURKISH/u);
 });
+
+test('B277 keeps new K2 profiles, Frida records and label amino values traceable', () => {
+  const mozzarella = find('mozzarella_inek');
+  assert.equal(mozzarella.v.k2, 3.6);
+  assert.equal(mozzarella.v.mk4, undefined);
+  assert.equal(find('mozzarella').v.k2, undefined);
+  assert.equal(foods.find(food => food.id === 'tempeh').forms[2].v.fiber, 6.2);
+  assert.equal(find('tempeh', 'pismis').v.his, undefined);
+  const pea = find('bezelye_proteini', 'toz');
+  const amount = scaleItem(pea, 33);
+  for (const key of ['his', 'ile', 'leu', 'lys', 'met', 'phe', 'thr', 'trp', 'val']) assert.ok(amount.v[key] > 0, key);
+  assert.equal(Math.round(amount.v.lys), 1798);
+  const total = aggregate([amount, scaleItem(find('tempeh', 'pismis'), 100)]);
+  assert.equal(total.cov.lys, 1);
+  assert.match(matrixCSV(total, 'Tarif'), /1798;mg;[^;]*;Ürün etiketi;1\/2/u);
+});

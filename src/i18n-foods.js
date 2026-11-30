@@ -81,6 +81,7 @@ export const EN_FORMS = { "Bitkisel sütle (USDA FNDDS)": "With plant milk (USDA
   'Kurutulmuş (CoFID hesabı)': 'Dried (CoFID calculation)',
   'Tam yağlı (%3,25)': 'Whole (3.25% fat)', '%2 yağlı': '2% fat', '%1 yağlı': '1% fat',
   'Pişmemiş': 'Uncooked',
+  'Ciqual örneği': 'Ciqual sample', '%0 yağ': '0% fat',
 };
 
 export const EN_FOODS = {
@@ -199,6 +200,11 @@ export const EN_FOODS = {
   beyaz_peynir: 'White cheese (feta)',
   kasar: 'Kashar-type cheese (cheddar)',
   mozzarella: 'Mozzarella (whole milk)',
+  mozzarella_inek: 'Mozzarella (cow’s milk)',
+  emmental: 'Emmental cheese',
+  edam_peyniri: 'Edam cheese',
+  feta_inek: 'Feta-style cheese (cow’s milk)',
+  fermente_sut_sade: 'Plain yogurt or fermented milk',
   ricotta: 'Ricotta (whole milk)',
   parmesan: 'Parmesan',
   krem_peynir: 'Cream cheese',

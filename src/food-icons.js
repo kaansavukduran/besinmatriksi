@@ -2,6 +2,7 @@
 // Tam karşılığı olmayan besinlerde en yakın görsel seçildi; listede olmayanlar kategori simgesine düşer.
 // Unicode 15+ (ör. zencefil, bezelye kabuğu) bazı Windows/Android sürümlerinde görünmediği için kullanılmadı.
 export const FOOD_ICONS = {
+  mozzarella_inek: '🧀', emmental: '🧀', edam_peyniri: '🧀', feta_inek: '🧀', fermente_sut_sade: '🥣',
   inek_sutu_laktozsuz: '🥛',
   kuru_ananas_sekerli: '🍍',
   sogan_kirmizi: '🧅',

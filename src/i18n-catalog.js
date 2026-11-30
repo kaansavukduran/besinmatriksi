@@ -1,5 +1,6 @@
 // B141 katalog açıklamaları; ana sözlük tarafından kullanılır.
 export const CATALOG_EN = {
+  "Amino asitler, üreticinin bu ürün için yayımladığı tipik profil örneğidir. Miktarlar üretim partisine göre değişebilir.": "The amino acids are from the manufacturer's typical profile for this product. Amounts may vary by batch.",
   "Değerler hazır su kefiri içindir. Marka ve fermantasyon süresi bileşimi değiştirir.": "Values are for a ready-to-drink water kefir. Brands and fermentation times affect its composition.",
   "Ölçümler Türkiye kökenli, kükürtsüz ve güneşte kurutulmuş bir paketli kayısı örneğine ait. Ürüne paketlemeden önce kontrollü ek kurutma uygulanmış. Enerji ve toplam diyet lifi ölçümü bulunmuyor.": "Measurements come from a retail sample of unsulphured sun-dried apricots of Turkish origin. The product underwent controlled additional drying before packaging. Energy and total dietary fibre were not reported.",
   "Araştırma ölçümü": "Research measurement",

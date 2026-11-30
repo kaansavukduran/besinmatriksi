@@ -38,6 +38,10 @@ matches = {
     12: ('yogurt/cig', 'Yogurt plain, whole milk', ('biotin', 'chloride')),
     194: ('elma_suyu/icecek', 'Apple juice, canned or bottled', ('iodine',)),
     1868: ('havuc_suyu/icecek', 'Carrot juice', ('iodine',)),
+    1815: ('kuru_fasulye/haslanmis', 'White beans, dried and boiled', ('biotin', 'mo')),
+    34: ('uskumru/cig', 'Mackerel, raw', ('biotin', 'iodine')),
+    72: ('morina/cig', 'Cod, fillet, raw', ('biotin', 'iodine')),
+    1121: ('sardalya/konserve', 'Sardine, in oil, canned', ('iodine',)),
 }
 parameters = {
     'Water': ('water', 'g'), 'Protein': ('protein', 'g'), 'Fat': ('fat', 'g'), 'Sodium': ('na', 'mg'),

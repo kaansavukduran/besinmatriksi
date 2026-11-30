@@ -1,4 +1,12 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 81
+# 🫐 Besin Matriksi 1.1.2 Beta 82
+
+- Altı süt ürünü biçimine Ciqual toplam K2 verisi eklendi. İnek sütünden mozzarella ve feta tipi peynir, önceki kayıtların yanında kendi bileşimleriyle yer alıyor.
+- Haşlanmış beyaz fasulye, çiğ Atlantik uskumru ve morina, yağda sardalya için Frida ölçümleri eklendi.
+- NOW Sports bezelye izolatına üreticinin dokuz esansiyel ve dokuz diğer amino asit değeri eklendi. Tempehin Ciqual örneği kendi lif ve makro değerleriyle açılıyor.
+
+[Kaynaklar ve eşleştirme kararları](DATA_RESEARCH.md#b277-k2-mikro-besinler-ve-amino-asitler)
+
+## Beta 81
 
 - Çiğ siyah Frenk üzümüne Anses–Ciqual kaynağından 100 g başına 7,13 g toplam diyet lifi eklendi.
 - İngilizce katalog denetimi üretici adını çevrilmemiş arayüz metninden ayırıyor. Seleköy adı özgün yazımıyla gösteriliyor.

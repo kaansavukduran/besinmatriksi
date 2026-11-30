@@ -238,6 +238,11 @@ const SHAPES = {
 
 // Besine özgü çizim: [şekil, renk, ikinci renk, biçim seçeneği]
 export const FOOD_ART = {
+  mozzarella_inek: ['block', '#fff6de', '#e9dbc8', 'ball'],
+  emmental: ['block', '#e7b941', '#b77b2e', 'wedge'],
+  edam_peyniri: ['block', '#f5d269', '#aa3e39', 'wedge'],
+  feta_inek: ['block', '#fffcf3', '#e0caba', 'cube'],
+  fermente_sut_sade: ['bowl', '#fff8e5', '#899cba', 'swirl'],
   pizza_peynirli: ["pizza", "#e5b66d", "#e6a73b", "cheese"],
   pizza_pepperoni: ["pizza", "#dfac60", "#bd4936", "pepperoni"],
   dondurulmus_pizza_peynirli: ["pizza", "#d6b47a", "#eec066", "cheese"],
