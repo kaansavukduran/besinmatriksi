@@ -127,7 +127,7 @@ function updateDiet(patch) {
   if (!saveSettings(next)) { toast(tr('storageError')); render(); return; }
   S.settings = next; setDietSettings(next);
   S.extPage = 0; if(S.picker)S.picker.extPage=0;
-  S.picked = S.picked.filter(id=>eligibleFood(FOODS.find(f=>f.id===id)));
+  S.picked = S.picked.filter(eligibleRef);
   render();
 }
 

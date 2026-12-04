@@ -2,7 +2,7 @@
 // arama geçmişi, tarife/kıyasa ekleme) app.js'ten ayrıldı. app.js yardımcıları bindExploreActions ile verilir; modül app.js'ten içe aktarmaz.
 import { S } from '../state.js';
 import { L } from '../i18n.js';
-import { customFoods, setCustomFoods } from '../data.js';
+import { customFoods, refKey, setCustomFoods } from '../data.js';
 import { saveRecent, saveSearches, saveCustom } from '../store.js';
 import { aionPlay } from '../aion.js';
 import { toast, activeRecipe, announceRecord, persistRecipes, recipeFeedbackItem, recipeFeedbackText } from '../views/ui.js';
@@ -26,7 +26,7 @@ export const EXPLORE_ACTIONS = {
   'ex-full-search': async (b) => { S.sel = null; S.cat = 'ext'; S.extGroup = null; S.extPage = 0; render(); return; },
   'ex-extpage': async (b) => { S.extPage = Math.max(0, Number(b.dataset.page) || 0); render(); $('#foodlist .catalog-heading h2')?.focus(); $('#foodlist .catalog-heading')?.scrollIntoView({ block: 'start' }); return; },
   'ex-extgroup': async (b) => { S.extGroup = S.extGroup === b.dataset.g ? null : b.dataset.g; render(); return; },
-  'ex-pick': async (b) => { selectFood('ex', { t: 'c', id: b.dataset.id, f: 0 }); return; },
+  'ex-pick': async (b) => { selectFood('ex', { t: 'c', id: b.dataset.id, f: Number(b.dataset.f) || 0 }); return; },
   'gap-open': async (b) => { S.tab = 'kesfet'; selectFood('ex', { t: 'c', id: b.dataset.id, f: Number(b.dataset.f) || 0 }); return; },
   'ex-pick-ext': async (b) => { selectFood('ex', { t: 'x', n: b.dataset.ndb }); return; },
   'ex-pick-custom': async (b) => { selectFood('ex', { t: 'u', id: b.dataset.cid }); return; },
@@ -36,11 +36,17 @@ export const EXPLORE_ACTIONS = {
   'recent-clear': async (b) => { S.recent = []; saveRecent([]); render(); return; },
   'ing-open': async (b) => { const id = b.dataset.id; if (S.ingOpen.has(id)) S.ingOpen.delete(id); else S.ingOpen.add(id); render(); document.querySelector(`[data-action="ing-open"][data-id="${CSS.escape(id)}"]`)?.focus(); return; },
   'multi-toggle': async (b) => { S.multi = !S.multi; S.picked = []; render(); return; },
-  'multi-pick': async (b) => { const id = b.dataset.id; S.picked = S.picked.includes(id) ? S.picked.filter((x) => x !== id) : [...S.picked, id]; render(); return; },
+  'multi-pick': async (b) => {
+    const ref = { t: 'c', id: b.dataset.id, f: Number(b.dataset.f) || 0 };
+    const index = S.picked.findIndex(item => refKey(item) === refKey(ref));
+    if (index < 0) S.picked.push(ref);
+    else S.picked.splice(index, 1);
+    render();
+  },
   'multi-add': async (b) => {
       const n = S.picked.length; if (!n) return;
       const rc = activeRecipe(), previous = structuredClone(rc.items);
-      for (const id of S.picked) addToRecipe({ t: 'c', id, f: 0 }, 100, { quiet: true });
+      for (const ref of S.picked) addToRecipe(ref, 100, { quiet: true });
       if (!persistRecipes()) { rc.items = previous; render(); return; }
       toast(L("{n} besin → {r} (her biri 100 g)", { n, r: activeRecipe().name })); aionPlay('celebrate');
       S.multi = false; S.picked = []; render(); return;

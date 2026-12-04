@@ -61,7 +61,7 @@ export const PICK_ACTIONS = {
   'pk-cats-toggle': async () => { if (S.picker) { S.picker.catsOpen = !S.picker.catsOpen; render(); } return; },
   'pk-cat': async (b) => { S.picker.cat = b.dataset.cat || null; S.picker.extGroup = null; S.picker.extPage = 0; S.picker.catsOpen = false; render(); $('[data-action="pk-cats-toggle"]')?.focus(); },
   'pk-extgroup': async (b) => { S.picker.extGroup = S.picker.extGroup === b.dataset.g ? null : b.dataset.g; render(); return; },
-  'pk-pick': async (b) => { selectFood('pk', { t: 'c', id: b.dataset.id, f: 0 }); return; },
+  'pk-pick': async (b) => { selectFood('pk', { t: 'c', id: b.dataset.id, f: Number(b.dataset.f) || 0 }); return; },
   'pk-pick-ext': async (b) => { selectFood('pk', { t: 'x', n: b.dataset.ndb }); return; },
   'pk-form': async (b) => { S.picker.sel = { ...S.picker.sel, f: +b.dataset.f }; render(); return; },
   'pk-back': async () => { S.picker.sel = null; render(); $('#pq')?.focus(); },

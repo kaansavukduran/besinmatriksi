@@ -238,6 +238,10 @@ const SHAPES = {
 
 // Besine özgü çizim: [şekil, renk, ikinci renk, biçim seçeneği]
 export const FOOD_ART = {
+  malta_erigi: ['pear', '#eea445', '#65814c'], taze_longan: ['round', '#c19a66', '#f1dfb8', 'half noleaf'],
+  dikenli_incir: ['pear', '#c85978', '#8d9e51'], shoyu: ['bottle', '#3b2319', '#d5914f', 'small'],
+  siyah_fasulye_konserve: ['bowl', '#30262b', '#a58d7a', 'beans'], biberiye_taze: ['cluster', '#426844', '#789b57', 'grape'],
+  frenk_sogani: ['long', '#568a45', '#e0f1bf', 'chili'],
   tarhana_corbasi: ['bowl', '#c6643b', '#bca77e', 'plain'],
   yayla_corbasi: ['bowl', '#fff4d8', '#77945b', 'dots'],
   karniyarik: ['bowl', '#5a3b65', '#c4552d', 'dots'],

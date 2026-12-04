@@ -2,6 +2,7 @@
 // Tam karşılığı olmayan besinlerde en yakın görsel seçildi; listede olmayanlar kategori simgesine düşer.
 // Unicode 15+ (ör. zencefil, bezelye kabuğu) bazı Windows/Android sürümlerinde görünmediği için kullanılmadı.
 export const FOOD_ICONS = {
+  malta_erigi: '🍊', taze_longan: '🟤', dikenli_incir: '🌵', shoyu: '🍶', siyah_fasulye_konserve: '🫘', biberiye_taze: '🌿', frenk_sogani: '🌱',
   tarhana_corbasi: '🥣', yayla_corbasi: '🥣', karniyarik: '🍆', salgam_suyu: '🥤', boza: '🥛', suzme_yogurt_tr: '🥣',
   mozzarella_inek: '🧀', emmental: '🧀', edam_peyniri: '🧀', feta_inek: '🧀', fermente_sut_sade: '🥣',
   inek_sutu_laktozsuz: '🥛',

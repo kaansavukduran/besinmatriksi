@@ -123,6 +123,8 @@ export const UI_EN = {
  "1 porsiyon": "1 serving",
  "Son ürün 100 g": "100 g finished dish",
  "veri yok": "no data",
+ "Enerji verisi yok": "Energy data unavailable",
+ "Karttaki biçimin 100 g değeriyle sıralanır. Yalnız hacim verisi olanlar ve eksik değerler sonda.": "Sorted by 100 g of the displayed form. Volume-only and missing values appear last.",
  "kısmi {a}/{b}": "partial {a}/{b}",
  "Tarif özeti": "Recipe summary",
  "Toplam tarif": "Whole recipe",

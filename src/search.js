@@ -1,5 +1,6 @@
 import { norm } from './util.js';
 export const SEARCH_ALIASES = {
+  malta_erigi: ['yeni dünya', 'yenidünya'], dikenli_incir: ['frenk inciri', 'hint inciri', 'kaktüs meyvesi'],
   gun_kurusu_kayisi: ["gün kurusu", "günkurusu", "gunkurusu", "gunkursu", "kükürtsüz kuru kayısı", "kayısı kurusu", "unsulfured apricot"],
   kuru_dut: ["dut kurusu", "beyaz kuru dut"],
   kuru_cilek: ["çilek kurusu", "kurutulmuş çilek"],

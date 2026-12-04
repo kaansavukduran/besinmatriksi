@@ -379,7 +379,7 @@ export function basicCard(r, cfg, title = null, opts = {}) {
   const pie = opts.pie ? macroPie(r, cfg, { inline: true }) : '';
   const pieNote = pie ? ' ' + L("Pasta: kalorinin protein, karbonhidrat, yağ ve liften gelen payı (Atwater 4 / 4 / 9 / 2 kcal/g; yaklaşık).") : '';
   const full = `<div class="basic-layout">${pie}<div class="basic-tiles"><div class="basic-grid">${tiles}</div></div></div><p class="hint basic-src">${foot}${pieNote}</p>`;
-  const content = opts.overview ? `<h2>${title || L("Temel besin değerleri")}</h2><dl class="food-overview">${overview.join('')}</dl>
+  const content = opts.overview ? `<h2>${title || L("Temel besin değerleri")}${opts.basis ? ` <span class="hint overview-basis">${esc(opts.basis)}</span>` : ''}</h2><dl class="food-overview">${overview.join('')}</dl>
     <details class="food-reference" data-ux-details="${opts.overviewKey || 'food-reference'}" ${opts.overviewOpen ? 'open' : ''}><summary>${L("Grafik ve günlük referanslar")}</summary>${full}</details>` : `<h3>${title || L("Temel besin değerleri")}</h3>${full}`;
   return `<section class="basic-card${opts.overview ? ' food-overview-card' : ' card'}${opts.goals ? ' goals' : ''}${pie ? ' with-pie' : ''}" aria-label="${L("Temel besin değerleri")}">${content}</section>`;
 }
@@ -394,7 +394,7 @@ export function renderMatrix(r, cfg, ctx = {}) {
   // satırlarda yalnız farklı kaynaklar (FDC, Flavonoid, tahmin…) etiketlenir.
   cfg.baseSrc = dominantSource(r.s);
   const open = (id) => !ctx.closed?.has(id);
-  const d = [ctx.recipe ? '' : basicCard(r, cfg, null, { persona: ctx.persona, pie: true, overview: ctx.overview, overviewOpen: ctx.overviewOpen })];
+  const d = [ctx.recipe ? '' : basicCard(r, cfg, null, { persona: ctx.persona, pie: true, overview: ctx.overview, overviewOpen: ctx.overviewOpen, basis: ctx.basis })];
   // Hesaplanan göstergeler temel değer + pasta kartının hemen altında (gizlenmediyse)
   const hesapFirst = cfg.sectionOrder.includes('hesap') && !cfg.hiddenSections.includes('hesap');
   if (hesapFirst) d.push(derivedCard(r, cfg, open('hesap')));

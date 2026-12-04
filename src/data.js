@@ -1,4 +1,4 @@
-import { categoryContains, rootCategories } from './catalog-tree.js';
+import { browseCategoryContains, juiceListing, rootCategories } from './catalog-tree.js';
 import { matchesDiet, extendedDietProfile } from './diet.js';
 import PACKED from './data/foods.json';
 import { decodeDB, decodeExt } from './foods-codec.js';
@@ -24,7 +24,11 @@ for (const food of FOODS) food.forms.forEach((form, f) => {
   const ndb = form.usda?.ndb;
   if (ndb && !curatedByNdb.has(ndb)) curatedByNdb.set(ndb, { t: 'c', id: food.id, f });
 });
-for (const f of FOODS) f._k = searchKey(f) + ' ' + norm(EN_FOODS[f.id] || ''); // ekranda görünen İngilizce adla da bulunur
+for (const f of FOODS) {
+  f._k = searchKey(f) + ' ' + norm(EN_FOODS[f.id] || '');
+  const juice = juiceListing(f);
+  if (juice) f._k += ' ' + norm(juice.browseNames.join(' '));
+}
 
 const LITE = typeof __LITE__ !== 'undefined' && __LITE__ === true;
 let EXT = null, EXT_REQUEST = null; // geniş katalog tembel yüklenir; eşzamanlı çağrılar aynı yüklemeyi kullanır
@@ -60,10 +64,11 @@ export function resolve(ref) {
     if (!food) return null;
     const form = food.forms[ref.f];
     if (!form) return null;
+    const juice = juiceListing(food);
     const liquid = ['icecek', 'demleme', 'suyu', 'yag'].includes(form.key);
     return {
       ref, food, form, animal: !!food.animal,
-      name: foodName(food), formLabel: formName(form.label), cat: food.cat,
+      name: juice?.browseForm === ref.f ? juice.browseNames[en() ? 1 : 0] : foodName(food), formLabel: formName(form.label), cat: food.cat,
       liquid,
       density: liquid ? volumeDensity(form.portions) : null,
       customLiquid: false,
@@ -145,7 +150,7 @@ export function search(q, { cat = null, ext = false, extGroup = null } = {}) {
   const k = norm(q);
   const terms = k ? k.split(' ') : [];
   const match = (s) => terms.every((t) => s.includes(t));
-  let out = visibleFoods({ niche: SHOW_NICHE || terms.length > 0 }).filter((f) => (!cat || categoryContains(f,cat)) && (!terms.length || match(f._k)));
+  let out = visibleFoods({ niche: SHOW_NICHE || terms.length > 0 }).filter((f) => (!cat || browseCategoryContains(f,cat)) && (!terms.length || match(f._k)));
   if (terms.length) {
     out.sort((a, b) => score(b._k, k) - score(a._k, k) || a.tr.localeCompare(b.tr, 'tr'));
   }

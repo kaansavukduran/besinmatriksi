@@ -1,4 +1,10 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 86
+# 🫐 Besin Matriksi 1.1.2 Beta 87
+
+- Keşfet kartındaki değerler, sıralama ve açılan besin ayrıntısı aynı tüketim biçimine dayanır.
+- Portakal, nar, limon ve beyaz greyfurt suları mevcut biçimleriyle İçecekler’e eklendi.
+- Yedi SR28 kaydı Keşfet’te Türkçe ve İngilizce adlarıyla görünür. Eski Tam Katalog kayıtları korunur.
+
+## Beta 86
 
 - Keşfet’te hedef günlük tarihi ve tarif adı eklemeden önce görünür. Tarih ve tarif besin ayrıntısından değiştirilebilir. Günlük düğmesi kaydın plan olarak ekleneceğini gösterir.
 - Tarife ekleme teyidi malzeme, miktar ve tarif adını gösterir. Aynı yerde tarifi açabilir veya son eklemeyi geri alabilirsin.

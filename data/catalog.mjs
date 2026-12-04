@@ -1046,3 +1046,14 @@ export const WORLD_DISH_ADDITIONS = [
  F("ceviche","Ceviche (Peru, çiğ balık)","ceviche","yemek",[["cig","N27151030",null,"Hazır"]],{animal:true,allergens:["balik"],note:"USDA FNDDS tarifi: çiğ balık (snapper), misket limonu ve limon suyu, domates, soğan, jalapeño. Asitte bekletmek pişirme değildir; gebelikte ve bağışıklığı zayıf kişilerde risklidir."}),
 ];
 FOODS.push(...WORLD_DISH_ADDITIONS);
+
+// B282: SR28 Tam Katalog kayıtları, aynı NDB kimliği korunarak Keşfet'e alınır.
+FOODS.push(
+  F('malta_erigi', 'Malta eriği (yenidünya)', 'loquat', 'meyve', [['cig', '09174', null]]),
+  F('taze_longan', 'Longan (taze)', 'longan fresh', 'meyve', [['cig', '09172', null]]),
+  F('dikenli_incir', 'Dikenli incir (meyve)', 'prickly pear fruit', 'meyve', [['cig', '09287', null]]),
+  F('shoyu', 'Buğdaylı soya sosu (shoyu)', 'soy sauce shoyu', 'soya', [['icecek', '16123', null, 'Sos']], { allergens: ['soya', 'gluten'] }),
+  F('siyah_fasulye_konserve', 'Siyah fasulye (az tuzlu konserve)', 'black beans canned low sodium', 'baklagil', [['konserve', '16316', null]]),
+  F('biberiye_taze', 'Taze biberiye', 'rosemary fresh', 'taze_ot', [['taze', '02063', null]]),
+  F('frenk_sogani', 'Frenk soğanı', 'chives', 'taze_ot', [['cig', '11156', null]]),
+);

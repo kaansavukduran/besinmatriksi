@@ -18,7 +18,20 @@ const PLANT_MILK = new Set(['soya_sutu','soya_sutu_z','badem_sutu','pirinc_sutu'
 const DAIRY_DRINK = new Set(['inek_sutu','inek_sutu_yarim','inek_sutu_yagsiz','inek_sutu_laktozsuz','keci_sutu','koyun_sutu','manda_sutu','kefir','ayran','ayran_yayik','ayran_yagsiz','peynir_alti']);
 const JUICE = new Set(['elma_suyu','domates_suyu','havuc_suyu','uzum_suyu','mandalina_suyu','turna_yemisi_suyu','hindistancevizi_suyu']);
 const ALCOHOL = new Set(['bira','kirmizi_sarap','beyaz_sarap']);
+const FRUIT_JUICES = {
+ portakal: ['Portakal suyu', 'Orange juice'],
+ nar: ['Nar suyu', 'Pomegranate juice'],
+ limon: ['Limon suyu', 'Lemon juice'],
+ greyfurt_beyaz: ['Beyaz greyfurt suyu', 'White grapefruit juice'],
+};
+export function juiceListing(food) {
+ const names = FRUIT_JUICES[food.id];
+ if (!names) return null;
+ const index = food.forms.findIndex(form => form.key === 'suyu');
+ return index < 0 ? null : { ...food, browseForm: index, browseNames: names };
+}
 export function catalogGroup(food){
+ if(food.browseNames)return 'icecek_meyvesuyu';
  if(food.cat==='kahve')return food.id.startsWith('buzlu_latte')?'icecek_soguk':'icecek_kahve';
  if(TEA.has(food.id))return 'icecek_cay';
  if(HERBAL.has(food.id))return 'icecek_bitki';
@@ -39,6 +52,7 @@ export function categoryContains(food,id){
  if(id==='kahve')return food.cat==='kahve'; // Old internal category selections remain readable.
  return group===id;
 }
+export const browseCategoryContains = (food, id) => categoryContains(food, id) || (id === 'icecek' && !!juiceListing(food));
 export function rootCategories(categories){
  const roots=categories.filter(c=>!CHILDREN.has(c.id)).map(c=>c.id==='icecek'?{...c,name:'İçecekler',icon:'🥤'}:c);
  const trailing=['icecek','fastfood','atistirmalik'];

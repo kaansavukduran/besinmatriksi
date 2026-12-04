@@ -33,6 +33,10 @@ jobs:
       - run: node scripts/build-notices.mjs --check
       - run: npm test
       - run: npm run build
+      - run: node scripts/check-bundle.mjs dist
+      - run: npx playwright install --with-deps chromium
+      - name: Kayıt ve katalog için hızlı tarayıcı kontrolü
+        run: npm run test:browser -- --project=desktop --reporter=line record-targets.spec.mjs catalog-basis.spec.mjs
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with: { path: dist }
   deploy:

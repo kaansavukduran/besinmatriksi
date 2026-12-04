@@ -1606,3 +1606,9 @@
 - Taban `bb5b3ee` (beta 85). Impeccable incelemesinden günlük tarihi, tarif hedefi ve ondalıklı miktar öncelikleri uygulandı.
 - Tarih yerel dilde gösterilir ve yerleşik tarih seçiciden düzenlenebilir. Tarif seçimi, tarif adı, miktar ve geri alma teyidi besin ayrıntısındadır. Geri alma yalnız son ekleme üzerinde çalışır ve aynı malzemedeki sonraki düzenlemeyi korur.
 - 380 birim testi ve 72 hedefli tarayıcı kontrolü geçti. Chromium, Firefox, WebKit ve iPhone/iPad emülasyonu, iki dil, başarısız kayıt ve yeniden deneme kapsandı. Veri üretimi, PWA, tek dosya ve gzip bütçesi doğrulandı.
+
+## B282 · Katalog biçimi ve kaynak eşlemesi · 4 Aralık 2026
+
+- Kart, gram temelli sıralama ve ayrıntı aynı biçime bağlandı. Yalnız hacim profilleri kartta kendi ölçüm birimleriyle görünür.
+- Dört meyve suyu Meyveler ve İçecekler yollarından aynı kimlik ve biçimle açılır. Yedi tam katalog kaydı Keşfet’e alındı. Önceki NDB kayıtları çözülmeye devam eder.
+- 380 birim ve 38 tarayıcı kontrolü geçti. GitHub Pages yayın akışına kısa katalog ve kayıt testleri eklendi.

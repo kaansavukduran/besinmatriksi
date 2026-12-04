@@ -1,10 +1,10 @@
 {
   "schema_version": "1",
   "project": "Besin Matriksi",
-  "product_version": "1.1.2-beta.86",
+  "product_version": "1.1.2-beta.87",
   "development_state": "WEB_PUBLICATION_REQUESTED",
   "last_forge_at": "2026-12-04",
-  "last_completed_forge": "B281",
+  "last_completed_forge": "B282",
   "active_forge": null,
   "next_recommended_forge": "Yenebilir gram temelinde eksik enerji/lif ve pişmiş tempeh için kaynak araştırması; geçmiş b252-ux iPhone/iPad kontrolü",
   "branch": "main",

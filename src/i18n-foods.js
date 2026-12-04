@@ -90,6 +90,8 @@ export const EN_FORMS = { "Bitkisel sütle (USDA FNDDS)": "With plant milk (USDA
 };
 
 export const EN_FOODS = {
+  malta_erigi: 'Loquat', taze_longan: 'Longan (fresh)', dikenli_incir: 'Prickly pear (fruit)', shoyu: 'Soy sauce with wheat (shoyu)',
+  siyah_fasulye_konserve: 'Black beans (canned, low sodium)', biberiye_taze: 'Rosemary (fresh)', frenk_sogani: 'Chives',
   tarhana_corbasi: 'Tarhana soup', yayla_corbasi: 'Yayla soup (yogurt and rice)',
   karniyarik: 'Karniyarik (eggplant stuffed with beef)', salgam_suyu: 'Salgam (mild fermented carrot and turnip drink)',
   boza: 'Boza (fermented millet drink)', suzme_yogurt_tr: 'Turkish strained yogurt',

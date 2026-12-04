@@ -1,14 +1,14 @@
 // B229: Keşfet sekmesi (kategori şeridi, liste, kartlar, arama sonuçları, detay, benzer besinler) app.js'ten ayrıldı; davranış aynı
 import { S } from '../state.js';
 import { FOODS, META, CATEGORIES, NAV_CATEGORIES, ANIMAL_CATS, resolve, refKey, search, foodName, formName, categoryName, eligibleFood, eligibleRef, visibleFoods, customFoods, extLoaded, extFoods, extGroups, extMeta, extAnimalGroup } from '../data.js';
-import { catalogGroup, catalogSections, categoryContains, DRINK_GROUPS } from '../catalog-tree.js';
+import { browseCategoryContains, catalogGroup, catalogSections, categoryContains, DRINK_GROUPS, juiceListing } from '../catalog-tree.js';
 import { dietActive } from '../diet.js';
 import { renderDietFilter } from '../diet-view.js';
 import { collectionRefs, collectionTree, hasRef } from '../collections.js';
 import { similarFoods } from '../similar.js';
 import { renderMatrix } from '../matrix.js';
 import { scaleItem } from '../calc.js';
-import { esc, fmtNum, norm } from '../util.js';
+import { esc, fmtExactAmount, fmtNum, norm } from '../util.js';
 import { L, t as tr, getLanguage } from '../i18n.js';
 import { amountControls } from './amount.js';
 import { foodIcon, persona } from './common.js';
@@ -33,13 +33,19 @@ function formLabel(form) {
 }
 
 
+const listingForm = food => food.forms[food.browseForm ?? 0];
+const listingName = food => food.browseNames?.[getLanguage() === 'en' ? 1 : 0] ?? foodName(food);
+
 export function foodButton(f, action, extra = '') {
-  const multi = S.multi && action === 'ex-pick', on = multi && S.picked.includes(f.id);
+  const index = f.browseForm ?? 0;
+  const form = listingForm(f);
+  const volume = form.volumeMeasurement;
+  const multi = S.multi && action === 'ex-pick', on = multi && S.picked.some(ref => ref.id === f.id && ref.f === index);
   if (multi) { action = 'multi-pick'; extra += ` aria-pressed="${on}"`; }
-  return `<button class="food ${on ? 'picked' : S.sel?.id === f.id ? 'selected' : ''}" data-action="${action}" data-id="${esc(f.id)}" ${extra}>
+  return `<button class="food ${on ? 'picked' : S.sel?.id === f.id && S.sel.f === index ? 'selected' : ''}" data-action="${action}" data-id="${esc(f.id)}" data-f="${index}" ${extra}>
     <span class="fi" aria-hidden="true">${on ? '✓' : foodIcon(f)}</span>
-    <span class="fn">${esc(foodName(f))}${f.animal ? ` <span class="tag-animal">${L("Hayvansal")}</span>` : ''}</span>
-    <span class="ff">${f.forms.length > 1 ? L("{n} biçim", { n: f.forms.length }) : formLabel(f.forms[0])}${quickFacts((f.forms.find((fm) => fm.v?.energy != null) || f.forms[0]).v || {})}</span>
+    <span class="fn">${esc(listingName(f))}${f.animal ? ` <span class="tag-animal">${L("Hayvansal")}</span>` : ''}</span>
+    <span class="ff">${formLabel(form)}${S.settings.cardFacts ? ` · ${volume ? `${fmtNum(volume.ml)} mL` : '100 g'}${quickFacts(volume?.values ?? form.v)}` : ''}</span>
   </button>`;
 }
 // Kartta tek bakışta: 100 g ilk biçim için enerji, protein, lif (veri yoksa yazılmaz)
@@ -50,14 +56,16 @@ export function quickFacts(v) {
   if (v.protein != null) parts.push(`${fmtNum(v.protein, 'low')} g ${L("prot.")}`);
   if (v.fiber != null) parts.push(`${fmtNum(v.fiber, 'low')} g ${L("lif")}`);
   // B208: hiç ölçüm yoksa boş bırakma; kart dürüstçe "ölçüm yok" der (0 değil)
-  return parts.length ? `<span class="facts"> · ${parts.join(' · ')}</span>` : `<span class="facts nodata"> · ${L("ölçüm yok")}</span>`;
+  const missingEnergy = v.energy == null ? [L("Enerji verisi yok")] : [];
+  return `<span class="facts${parts.length ? '' : ' nodata'}"> · ${parts.length ? [...missingEnergy, ...parts].join(' · ') : L("ölçüm yok")}</span>`;
 }
-export const SORTS = { default: () => 0, name: (a, b) => foodName(a).localeCompare(foodName(b), getLanguage() === 'en' ? 'en' : 'tr'),
-  energy: (a, b) => (b.forms[0].v.energy ?? -1) - (a.forms[0].v.energy ?? -1), protein: (a, b) => (b.forms[0].v.protein ?? -1) - (a.forms[0].v.protein ?? -1), fiber: (a, b) => (b.forms[0].v.fiber ?? -1) - (a.forms[0].v.fiber ?? -1) };
+const byNutrient = key => (a, b) => (listingForm(b).v[key] ?? -1) - (listingForm(a).v[key] ?? -1);
+export const SORTS = { default: () => 0, name: (a, b) => listingName(a).localeCompare(listingName(b), getLanguage() === 'en' ? 'en' : 'tr'),
+  energy: byNutrient('energy'), protein: byNutrient('protein'), fiber: byNutrient('fiber') };
 export const sortFoods = (list) => (S.sort === 'default' ? list : list.slice().sort(SORTS[S.sort] || SORTS.default));
 function sortBar() {
   const opts = [['default', L("Önerilen")], ['name', L("A–Z")], ['energy', L("Enerji")], ['protein', L("Protein")], ['fiber', L("Lif")]];
-  return `<div class="sortbar" role="group" aria-label="${L("Sırala")}"><span class="hint">${L("Sırala:")}</span>${opts.map(([id, label]) => `<button class="pchip ${S.sort === id ? 'on' : ''}" aria-pressed="${S.sort === id}" data-action="sort" data-s="${id}">${label}</button>`).join('')}</div>${['energy', 'protein', 'fiber'].includes(S.sort) ? `<p class="hint">${L("100 g ve ilk biçime göre, en yüksekten. Veri olmayanlar sonda.")}</p>` : ''}`;
+  return `<div class="sortbar" role="group" aria-label="${L("Sırala")}"><span class="hint">${L("Sırala:")}</span>${opts.map(([id, label]) => `<button class="pchip ${S.sort === id ? 'on' : ''}" aria-pressed="${S.sort === id}" data-action="sort" data-s="${id}">${label}</button>`).join('')}</div>${['energy', 'protein', 'fiber'].includes(S.sort) ? `<p class="hint">${L("Karttaki biçimin 100 g değeriyle sıralanır. Yalnız hacim verisi olanlar ve eksik değerler sonda.")}</p>` : ''}`;
 }
 
 function multiSelection() {
@@ -73,7 +81,7 @@ export function categoryNav(prefix, current) {
   const vis = visibleFoods();
   const all = `<button class="cat ${!current ? 'on' : ''}" aria-pressed="${!current}" data-action="${prefix}-cat" data-cat=""><span class="cat-i">${S.settings.emoji ? '✨' : ''}</span><span class="cat-l">${L("Tümü")}</span> <span class="cnt">${vis.length}</span></button>`;
   const cats = NAV_CATEGORIES.filter((c) => S.settings.showAnimal || !ANIMAL_CATS.has(c.id)).map((c) => {
-    const n = vis.filter(f=>categoryContains(f,c.id)).length;
+    const n = vis.filter(f=>browseCategoryContains(f,c.id)).length;
     return `<button class="cat ${current === c.id ? 'on' : ''}" aria-pressed="${current === c.id}" data-action="${prefix}-cat" data-cat="${c.id}"><span class="cat-i">${S.settings.emoji ? c.icon : ''}</span><span class="cat-l">${esc(categoryName(c))}</span> <span class="cnt">${n}</span></button>`;
   }).join('');
   const ext = `<button class="cat ${current === 'ext' ? 'on' : ''}" aria-pressed="${current === 'ext'}" data-action="${prefix}-cat" data-cat="ext"><span class="cat-i">${S.settings.emoji ? '🗂️' : ''}</span><span class="cat-l">${L("Tam Katalog")}</span> <span class="cnt">${fmtNum(META.ext)}</span></button>`;
@@ -196,9 +204,14 @@ export function foodList(prefix, cat, q, extGroup) {
   if (prefix==='ex' && groupedCategory && !q && S.sort!=='default') html += `<p class="hint">${L("Her alt başlık kendi içinde sıralanır.")}</p>`;
   const capped = !cat; // kategori listeleri kısa (≤ ~90); ana sayfa ve kategorisiz aramalar uzun
   let budget = capped ? listLimit(prefix, `${q}|${S.sort}`) : Infinity;
-  const total = res.curated.length;
-  if (groupedCategory || (!q && !cat && S.sort === 'default')) {
-    for (const group of catalogSections(res.curated,CATEGORIES)) {
+  const listByGroups = groupedCategory || (!q && !cat && S.sort === 'default');
+  const juiceSearch = !cat && /\b(suyu|juice)\b/.test(norm(q));
+  let listings = res.curated;
+  if (cat === 'icecek' || juiceSearch) listings = listings.map(food => juiceListing(food) || food);
+  else if (!cat && listByGroups) listings = [...listings, ...listings.map(juiceListing).filter(Boolean)];
+  const total = listings.length;
+  if (listByGroups) {
+    for (const group of catalogSections(listings,CATEGORIES)) {
       if (budget <= 0) break;
       const title=categoryName(group);
       const level = prefix === 'ex' && !cat && !q ? 'h2' : 'h3';
@@ -207,7 +220,7 @@ export function foodList(prefix, cat, q, extGroup) {
       html += `<section class="catalog-section" data-catalog-group="${group.id}" aria-label="${esc(title)}">${heading}<div class="foods">${gf.map(f=>foodButton(f,prefix+'-pick')).join('')}</div></section>`;
     }
   } else {
-    const list = sortFoods(res.curated).slice(0, budget); budget -= list.length;
+    const list = sortFoods(listings).slice(0, budget); budget -= list.length;
     html += `<div class="foods">${list.map((f) => foodButton(f, prefix + '-pick')).join('')}</div>`;
   }
   if (capped && Number.isFinite(budget)) html += moreButton(prefix, total - (S.listLimit[prefix].n - Math.max(0, budget)));
@@ -239,13 +252,15 @@ export function similarRow(item) {
 
 export function renderExplore() {
   const item = S.sel ? resolve(S.sel) : null;
+  const juice = item?.food && juiceListing(item.food);
+  const categoryFood = juice?.browseForm === S.sel?.f ? juice : item?.food;
   const inCollection = !!item && S.collections.some(c => hasRef(c, S.sel));
   const detail = item
     ? `<section class="detail food-detail" aria-labelledby="food-title">
       <div class="dhead">
         <button class="back" data-action="ex-back">← ${L("Listeye dön")}</button>
         <div class="dtitle"><h1 id="food-title" tabindex="-1">${S.settings.emoji && item.food ? foodIcon(item.food, 32) + ' ' : ''}${esc(item.name)}</h1>
-          <div class="dsub">${item.animal ? `<span class="tag-animal">${L("Hayvansal")}</span> ` : ''}${esc(item.food ? foodCategoryPath(item.food) : catName(item.cat))}${item.sci ? ` · <i>${esc(item.sci)}</i>` : ''}</div></div>
+          <div class="dsub">${item.animal ? `<span class="tag-animal">${L("Hayvansal")}</span> ` : ''}${esc(categoryFood ? foodCategoryPath(categoryFood) : catName(item.cat))}${item.sci ? ` · <i>${esc(item.sci)}</i>` : ''}</div></div>
       </div>
       ${formChips('ex', S.sel)}
       ${amountControls('ex', S.amount, item.portions, { density: item.density, customLiquid: item.customLiquid })}
@@ -346,7 +361,8 @@ export function catalogHeading(cat, q, count) {
 
 export function matrixForExplore(item) {
   const r = scaleItem(item, S.amount);
-  return renderMatrix(r, S.settings, { item, overview: true, overviewOpen: S.uxDetails['food-reference'], closed: S.closed, aminoProfile: S.personal.profile, persona: persona() });
+  const basis = [item?.formLabel, `${fmtExactAmount(S.amount)} ${item?.customLiquid ? 'mL' : 'g'}`].filter(Boolean).join(' · ');
+  return renderMatrix(r, S.settings, { item, basis, overview: true, overviewOpen: S.uxDetails['food-reference'], closed: S.closed, aminoProfile: S.personal.profile, persona: persona() });
 }
 
 // ---------------------------------------------------------------- TARİF
