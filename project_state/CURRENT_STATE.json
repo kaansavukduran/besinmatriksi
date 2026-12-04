@@ -1,17 +1,27 @@
 {
   "schema_version": "1",
   "project": "Besin Matriksi",
-  "product_version": "1.1.2-beta.88",
+  "product_version": "1.1.2-beta.89",
   "development_state": "WEB_PUBLICATION_REQUESTED",
   "last_forge_at": "2026-12-04",
-  "last_completed_forge": "B283",
+  "last_completed_forge": "B284",
   "active_forge": null,
   "next_recommended_forge": "Yenebilir gram temelinde eksik enerji/lif ve pişmiş tempeh için kaynak araştırması; geçmiş b252-ux iPhone/iPad kontrolü",
   "branch": "main",
   "pull_request": null,
-  "validated_code_commit": "187a96f5ad7621f3054e2912337482377d9bf90c",
+  "validated_code_commit": "5a26b85e5e27dba25b52e19d1cffcba056a6dd85",
   "package_source_commit": "c7164871f2e94c939459f82359a7190b3c71c808",
   "verified_gates": [
+    {
+      "id": "b284-source-forms",
+      "result": "PASS 382 unit tests, 17 source-specific forms, 430 new values and preservation of all 1079 existing form records. PWA gzip budget passed.",
+      "level": "BUILT"
+    },
+    {
+      "id": "b283-web",
+      "result": "PASS beta.88 on GitHub Pages (run 47384099004) and Cloudflare Pages, including mobile panels, recipe and offline smoke checks.",
+      "level": "RUNTIME_TESTED"
+    },
     {
       "id": "b281-record-destinations",
       "result": "PASS 380 unit tests, 72 browser checks on Chromium, Firefox and WebKit, source regeneration, PWA and single-file builds, and gzip budget. Turkish and English diary/recipe destinations, exact grams, and undo verified.",

@@ -13,7 +13,7 @@ if digest != 'a953e8c473d8cee24a32f89a48fbd54d':
     raise SystemExit('Ciqual workbook checksum does not match the publisher record.')
 
 # Workbook columns and definitions are fixed by the checksum. Skip values that
-# are absent, below a reporting limit or reported as traces or zero.
+# are absent, below a reporting limit or reported as traces.
 columns = {
     9: 'energy_kj', 10: 'energy', 13: 'water', 14: 'protein', 16: 'carb_avail',
     17: 'fat', 18: 'sugars', 19: 'fructose', 21: 'glucose', 22: 'lactose',
@@ -38,7 +38,25 @@ profiles = {
     '12060': 'Feta-type cheese, 100% from cow\'s milk',
     '19590': "Mozzarella cheese, from cow's milk",
     '20917': 'Tempeh',
+    '20160': 'Cep or boletus mushroom, raw',
+    '22010': 'Egg, hard-boiled',
+    '22011': 'Egg, poached',
+    '26065': 'European pilchard or sardine, raw',
+    '26080': 'Gilthead seabream, wild, raw',
+    '26088': 'Gilthead seabream, raw, farmed',
+    '26101': 'Bonito, raw',
+    '27031': 'Gilthead seabream, roasted/baked',
 }
+profile_species = {
+    '20160': 'Boletus edulis',
+    '26065': 'Sardina pichardus (Walbaum, 1792)',
+    '26080': 'Sparus aurata',
+    '26088': 'Sparus aurata',
+    '26101': 'Sarda sarda (Bloch, 1793)',
+    '27031': 'Sparus aurata',
+}
+# For these animal products the workbook explicitly reports total fiber as zero.
+fiber_zero_profiles = {'22010', '22011', '26065', '26080', '26088', '26101', '27031'}
 supplement_matches = {
     '20057': ('brokoli/cig', 'Broccoli, raw', ('chloride',)),
     '20059': ('ispanak/cig', 'Spinach, raw', ('chloride',)),
@@ -103,6 +121,8 @@ for row in book['food composition'].iter_rows(values_only=True):
     expected_name = profiles[code] if code in profiles else supplement_matches[code][1]
     if actual_name != expected_name or code in records:
         raise SystemExit(f'Unexpected Ciqual food number or name: {code} ({actual_name})')
+    if code in profile_species and ' '.join((row[8] or '').split()) != profile_species[code]:
+        raise SystemExit(f'Unexpected Ciqual scientific name: {code} ({row[8]})')
     values = {}
     for index, key in columns.items():
         if code in supplement_matches and key not in {'water', 'protein', 'fat', 'na', *supplement_matches[code][2]}:
@@ -110,6 +130,10 @@ for row in book['food composition'].iter_rows(values_only=True):
         amount = positive_amount(row[index])
         if amount is not None:
             values[key] = amount
+        elif key == 'fiber' and code in fiber_zero_profiles:
+            if str(row[index]).strip() != '0':
+                raise SystemExit(f'Expected a numerical Ciqual fiber zero: {code}')
+            values[key] = 0
     record = {'id': code, 'name': actual_name, 'values': values}
     if code in supplement_matches:
         record['form'] = supplement_matches[code][0]

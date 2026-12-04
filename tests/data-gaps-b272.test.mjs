@@ -214,3 +214,35 @@ test('B280 preserves alternate form identity, preparation and amino acid provena
   assert.deepEqual(pea.slice(0, 2).map(form => form.usda.ndb), ['11316', '11317']);
   assert.equal(pea[2].v.fiber, 2.2);
 });
+
+test('B284 keeps food forms, composition and serving bases traceable', () => {
+  const byId = id => foods.find(food => food.id === id);
+  const seabream = byId('cipura').forms;
+  assert.deepEqual(seabream.map(form => [form.ciqual.id, form.v.energy, form.v.iodine]), [
+    ['26088', 129, 5], ['26080', 95.6, 40], ['27031', 148, undefined],
+  ]);
+  assert.equal(byId('yumurta').forms[1].usda.ndb, '01129');
+  assert.equal(byId('yumurta').forms[2].v.iodine, 49.7);
+  assert.equal(byId('yumurta_pismis').forms[2].usda.ndb, '01131');
+  assert.equal(byId('yumurta_pismis').forms[4].v.iodine, 52);
+  assert.equal(byId('taze_kasar').forms[0].v.ca, 785);
+  assert.equal(byId('dana_pastirma').forms[0].labelRecord.id, 'TR-APIKOGLU-DANA-PASTIRMA');
+  const [salep] = byId('salep').forms;
+  assert.match(volumeMeasurementCSV(salep.volumeMeasurement, 'Salep'), /84;kcal;100 mL;TR-SEK-SALEP/u);
+  const meal = aggregate([scaleItem(salep, 100), scaleItem(seabream[0], 100)]);
+  assert.equal(meal.v.energy, 129);
+  assert.equal(meal.cov.energy, 1);
+});
+
+test('B284 preserves MEXT amino acid estimates and measurements by source form', () => {
+  const item = id => foods.find(food => food.id === id).forms.at(-1);
+  const [matcha, isolate, tvp] = ['matcha', 'soya_izolat', 'tvp'].map(item);
+  assert.deepEqual([matcha, isolate, tvp].map(form => [form.study.id, form.v.leu, form.s.leu]), [
+    ['MEXT-16035', 2100, 'S'], ['MEXT-04057', 7000, 'S'], ['MEXT-04058', 5200, 'E'],
+  ]);
+  for (const acid of ['his', 'ile', 'leu', 'lys', 'met', 'phe', 'thr', 'trp', 'val']) {
+    assert.ok(matcha.v[acid] > 0);
+    assert.equal(tvp.s[acid], 'E');
+  }
+  assert.equal(matcha.v.carb_avail, undefined);
+});

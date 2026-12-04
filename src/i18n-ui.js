@@ -870,7 +870,7 @@ export const UI_EN = {
  "ABD \"cultured buttermilk\" kaydı; tuzlu yoğurt ayranı değildir.": "US \"cultured buttermilk\" record; not salted yogurt ayran.",
  "Meksika taze peyniri; Türk taze/örgü peynirine yakın ama aynı değil.": "Mexican fresh cheese; close to, but not the same as, Turkish fresh or braided (orgu) cheese.",
  "ABD pastramisi; çemenli Kayseri pastırmasından üretimi farklıdır. Tuz ve nitrit içerir.": "US pastrami; made differently from Kayseri pastirma with its fenugreek coating. Contains salt and nitrite.",
- "Sucuk için ayrı kayıt yok; en yakın USDA kaydı kürlenmiş füme dana sosisidir. Tuz ve nitrit içerir; işlenmiş et.": "There is no separate record for sucuk; the closest USDA record is a cured, smoked beef sausage. Contains salt and nitrite; processed meat.",
+ "USDA kaydı kürlenmiş, füme dana sosisidir. Tuz ve nitrit içerir. Sucuk için Dana sucuk kaydına bakabilirsin.": "The USDA record describes cured, smoked beef sausage. It contains salt and nitrite. For sucuk, see Beef sucuk.",
  "İşlenmiş et; tuz ve nitrit içerir.": "Processed meat; contains salt and nitrite.",
  "Ton balığında cıva bulunabilir.": "Tuna may contain mercury.",
  "Büyük yırtıcı balık; cıva içeriği yüksek olabilir.": "Large predatory fish; mercury content may be high.",

@@ -1,5 +1,5 @@
 Besin Matriksi
-Version: 1.1.2-beta.88
+Version: 1.1.2-beta.89
 License: MIT
 
 MIT License
@@ -1367,6 +1367,36 @@ License: CC BY 4.0-compatible MEXT Website Usage Policy
 MEXT (2023). https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=7_07147_7&MODE=0
 Licence: https://www.mext.go.jp/en/other/title01/detail01/1375290.htm
 Adapted from MEXT food no. 07147, per 100 g edible portion. Energy and carbohydrate by difference marked as source calculations. Dried longan flesh. The database reports 60% refuse; its nutrient column already refers to edible flesh.
+
+========================================
+
+Standard Tables of Food Composition in Japan (Eighth Revised Edition, Supplement 2023): matcha (green tea powder)
+Version: 2023, MEXT-16035
+License: CC BY 4.0-compatible MEXT Website Usage Policy
+
+MEXT (2023). https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=16_16035_7&MODE=0
+Licence: https://www.mext.go.jp/en/other/title01/detail01/1375290.htm
+Adapted from MEXT food no. 16035, per 100 g edible portion. Energy and carbohydrate by difference are source calculations. Amino acid values are unparenthesized in source. Amino acid table: https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=16_16035_7&MODE=1
+
+========================================
+
+Standard Tables of Food Composition in Japan (Eighth Revised Edition, Supplement 2023): regular soy protein isolate powder
+Version: 2023, MEXT-04057
+License: CC BY 4.0-compatible MEXT Website Usage Policy
+
+MEXT (2023). https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04057_7&MODE=0
+Licence: https://www.mext.go.jp/en/other/title01/detail01/1375290.htm
+Adapted from MEXT food no. 04057, per 100 g edible portion. Energy and carbohydrate by difference are source calculations. Amino acid values are unparenthesized in source. Amino acid table: https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04057_7&MODE=1
+
+========================================
+
+Standard Tables of Food Composition in Japan (Eighth Revised Edition, Supplement 2023): dry textured soy protein
+Version: 2023, MEXT-04058
+License: CC BY 4.0-compatible MEXT Website Usage Policy
+
+MEXT (2023). https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04058_7&MODE=0
+Licence: https://www.mext.go.jp/en/other/title01/detail01/1375290.htm
+Adapted from MEXT food no. 04058, per 100 g edible portion. Energy and carbohydrate by difference are source calculations. Parenthesized amino acid values are publisher estimates. Amino acid table: https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04058_7&MODE=1
 
 ========================================
 

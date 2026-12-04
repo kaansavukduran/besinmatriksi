@@ -492,7 +492,7 @@ for (const food of FOODS) {
       const row = ciqual.get(ndb.slice(1));
       if (!row || row.values.energy == null || row.values.protein == null) throw new Error('Ciqual profili eksik: ' + ndb);
       for (const [nutrient, amount] of Object.entries(row.values)) {
-        if (!NUTRIENT_BY_KEY[nutrient] || !Number.isFinite(amount) || amount <= 0) {
+        if (!NUTRIENT_BY_KEY[nutrient] || !Number.isFinite(amount) || amount < 0 || (amount === 0 && nutrient !== 'fiber')) {
           throw new Error(`Ciqual birim/değer uyuşmuyor: ${row.id}/${nutrient}`);
         }
         v[nutrient] = amount;

@@ -1,4 +1,12 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 88
+# 🫐 Besin Matriksi 1.1.2 Beta 89
+
+- Çipuranın çiftlik, yabani ve fırın biçimleri, palamut, taze sardalya ve porçini eklendi. Haşlanmış ve poşe yumurtanın Ciqual örnekleri ayrı biçimler olarak açılıyor.
+- Taze ve eski kaşar, lor, dana sucuk, dana pastırma ve salep ürün etiketleriyle eklendi. Salep değerleri etiketteki 100 mL üzerinden gösterilir.
+- Matcha, soya izolatı ve kuru soya kıymasında MEXT amino asit profilleri gösterilir. Soya kıymasının kaynak tahminleri etiketlenir.
+
+[Kaynaklar ve veri açıkları](DATA_RESEARCH.md#b284-balık-peynir-işlenmiş-et-ve-amino-asitler)
+
+## Beta 88
 
 - Mobilde kategori ve filtrelerden biri açık kalır. Filtreyi temizleyince klavye odağı aramaya döner.
 - Mobilde etkin tarif önce görünür. Günlük Toplam Tarif iki veya daha fazla tarif olduğunda açılabilir.

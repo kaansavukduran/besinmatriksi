@@ -20,6 +20,13 @@ export const EN_CATEGORIES = {
 
 export const EN_FORMS = { "Bitkisel sütle (USDA FNDDS)": "With plant milk (USDA FNDDS)", "Suyla pişmiş": "Cooked with water", "Buharda": "Steamed", "Közlenmiş": "Roasted", "Sade sosisli": "Plain hot dog", "Mısır unu kaplı": "Corn flour coated", "Ekmekte": "In a bun", "Sert kabuk": "Hard shell", "Peynirsiz": "No cheese", "Peynir soslu": "With cheese", "Tartar soslu": "With tartar sauce", "Beyaz ekmekte, marul ve domatesle": "On white bread with lettuce and tomato", "Marul ve mayonezle": "With lettuce and mayonnaise", "Kıtır, tuzlu": "Hard, salted", "Yağlı, mikrodalga": "Oil-popped, microwave", "Karamel kaplı": "Caramel-coated", "Esmer pirinç, sade": "Brown rice, plain", "Damla": "Chips", "Rulo": "Roll", "Buzlu": "Iced", "Buzlu, bitkisel sütle": "Iced, with plant milk",
   "Normal taban": "Regular crust",
+  "Çiftlik, çiğ": "Farmed, raw",
+  "Yabani, çiğ": "Wild, raw",
+  "Kuru çay tozu": "Dry tea powder",
+  "Katı haşlanmış (Ciqual)": "Hard-boiled (Ciqual)",
+  "Poşe (Ciqual)": "Poached (Ciqual)",
+  "Soya izolatı tozu (MEXT)": "Soy isolate powder (MEXT)",
+  "Kuru soya kıyması (MEXT)": "Dry textured soy protein (MEXT)",
   "Haşlanmış, tuz eklenmemiş": "Boiled, no added salt",
   "İnce taban": "Thin crust",
   "Fırınlanmış, normal taban": "Baked, regular crust",
@@ -90,6 +97,17 @@ export const EN_FORMS = { "Bitkisel sütle (USDA FNDDS)": "With plant milk (USDA
 };
 
 export const EN_FOODS = {
+  cipura: 'Gilthead seabream',
+  palamut: 'Atlantic bonito',
+  sardalya_taze: 'European sardine (fresh)',
+  porcini: 'Porcini mushroom',
+  matcha: 'Matcha (green tea powder)',
+  taze_kasar: 'Fresh kashar cheese',
+  eski_kasar: 'Aged kashar cheese',
+  lor_peyniri: 'Lor whey cheese',
+  dana_sucuk: 'Beef sucuk',
+  dana_pastirma: 'Beef pastırma',
+  salep: 'Salep',
   malta_erigi: 'Loquat', taze_longan: 'Longan (fresh)', dikenli_incir: 'Prickly pear (fruit)', shoyu: 'Soy sauce with wheat (shoyu)',
   siyah_fasulye_konserve: 'Black beans (canned, low sodium)', biberiye_taze: 'Rosemary (fresh)', frenk_sogani: 'Chives',
   tarhana_corbasi: 'Tarhana soup', yayla_corbasi: 'Yayla soup (yogurt and rice)',

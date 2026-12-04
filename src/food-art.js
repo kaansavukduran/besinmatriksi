@@ -238,6 +238,17 @@ const SHAPES = {
 
 // Besine özgü çizim: [şekil, renk, ikinci renk, biçim seçeneği]
 export const FOOD_ART = {
+  cipura: ['fish', '#91a7aa', '#dcad5b'],
+  palamut: ['fish', '#52788d', '#bbc8ce'],
+  sardalya_taze: ['fish', '#809c9d', '#e3e6d9'],
+  porcini: ['mushroom', '#875736', '#eddfba'],
+  matcha: ['powder', '#729450', '#d8c9a6', 'pile'],
+  taze_kasar: ['block', '#edd16b', '#efd581', 'slice'],
+  eski_kasar: ['block', '#d6a950', '#e1c179', 'slice'],
+  lor_peyniri: ['block', '#f8edcb', '#dfc9a3', 'crumble'],
+  dana_sucuk: ['block', '#a04430', '#e6a77e', 'slice'],
+  dana_pastirma: ['block', '#8d4536', '#d58f62', 'slice'],
+  salep: ['cup', '#f4e4bd', '#975a35', 'mug'],
   malta_erigi: ['pear', '#eea445', '#65814c'], taze_longan: ['round', '#c19a66', '#f1dfb8', 'half noleaf'],
   dikenli_incir: ['pear', '#c85978', '#8d9e51'], shoyu: ['bottle', '#3b2319', '#d5914f', 'small'],
   siyah_fasulye_konserve: ['bowl', '#30262b', '#a58d7a', 'beans'], biberiye_taze: ['cluster', '#426844', '#789b57', 'grape'],

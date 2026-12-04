@@ -522,5 +522,114 @@
       "fe": 2,
       "k": 162
     }
+  },
+  {
+    "id": "TR-PINAR-TAZE-KASAR",
+    "database": "Manufacturer product label",
+    "brand": "Pınar",
+    "product": "Taze Kaşar",
+    "url": "https://www.pinar.com.tr/urunler/detay-sut/Pinar-Taze-Kasar/3699/138/0",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 343,
+      "energy_kj": 1423,
+      "fat": 26.5,
+      "sfa": 17.2,
+      "carb_avail": 1,
+      "sugars": 1,
+      "protein": 25,
+      "ca": 785,
+      "p": 500,
+      "salt": 1.5
+    }
+  },
+  {
+    "id": "TR-SUTAS-ESKI-KASAR",
+    "database": "Manufacturer product label",
+    "brand": "Sütaş",
+    "product": "Eski Kaşar 350 g",
+    "url": "https://www.sutas.com.tr/sutas-eski-kasar-350-g",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 373,
+      "energy_kj": 1579,
+      "fat": 29,
+      "sfa": 19,
+      "carb_avail": 1,
+      "sugars": 1,
+      "protein": 27,
+      "ca": 750,
+      "salt": 2.3
+    }
+  },
+  {
+    "id": "TR-MURATBEY-LOR",
+    "database": "Manufacturer product label",
+    "brand": "Muratbey",
+    "product": "Lor 500 g",
+    "url": "https://www.muratbey.com.tr/urunler/lor-500-gr",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 115,
+      "energy_kj": 480,
+      "fat": 7.5,
+      "sfa": 4.4,
+      "carb_avail": 0.9,
+      "sugars": 0.9,
+      "protein": 11,
+      "ca": 700,
+      "p": 650
+    }
+  },
+  {
+    "id": "TR-PINAR-KLASIK-SUCUK",
+    "database": "Manufacturer product label",
+    "brand": "Pınar",
+    "product": "Klasik Sucuk",
+    "url": "https://www.pinar.com.tr/urunler/detay/Sucuk/627/176/0",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 402,
+      "energy_kj": 1663,
+      "fat": 36,
+      "carb_avail": 1.5,
+      "protein": 18
+    }
+  },
+  {
+    "id": "TR-APIKOGLU-DANA-PASTIRMA",
+    "database": "Manufacturer product label",
+    "brand": "Apikoğlu",
+    "product": "Dana Seçme Pastırma 90 g",
+    "url": "https://www.apikoglu.com.tr/dana-pastirma-90-gr",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 216,
+      "energy_kj": 908,
+      "fat": 8,
+      "sfa": 4,
+      "carb_avail": 5,
+      "sugars": 1,
+      "protein": 31,
+      "salt": 5
+    }
+  },
+  {
+    "id": "TR-SEK-SALEP",
+    "database": "SEK product label reproduced by the retailer",
+    "brand": "SEK",
+    "product": "Salep 1 L",
+    "url": "https://www.ozdilekteyim.com/market/sek-salep-1-l",
+    "servingMl": 100,
+    "amounts": {
+      "energy": 84,
+      "energy_kj": 350,
+      "fat": 3,
+      "sfa": 1.2,
+      "carb_avail": 12,
+      "sugars": 8.6,
+      "protein": 3,
+      "salt": 0.2
+    }
   }
 ]

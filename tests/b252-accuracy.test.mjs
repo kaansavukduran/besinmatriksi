@@ -58,7 +58,7 @@ test('B252-D: meta gerçek tarif tahmini, varsayılan sıfır ve CoFID hücre sa
   assert.ok(DB.meta.assumedZeroCells >= 5000, `assumedZeroCells=${DB.meta.assumedZeroCells}`);
   assert.ok(DB.meta.cofidFilledCells >= 120, `cofidFilledCells=${DB.meta.cofidFilledCells}`);
   assert.equal(DB.meta.unavailableForms, 0);
-  assert.equal(DB.meta.volumeOnlyForms, 4);
+  assert.equal(DB.meta.volumeOnlyForms, DB.foods.flatMap(food => food.forms).filter(form => form.volumeMeasurement).length);
 });
 
 test('B254: siyah pirinç USDA Foundation 2710825 ile, elma/domates/patates/kabak/yulaf/hurma UK CoFID 2021 ile doğrulandı', () => {

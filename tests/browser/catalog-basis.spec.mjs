@@ -1,6 +1,30 @@
 import { expect, test } from '@playwright/test';
 import { category, tab } from './navigation.mjs';
 
+test('B284 shows distinct seabream forms and keeps salep on its retail volume basis', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#q').fill('çipura');
+  const seabream = page.locator('#foodlist [data-id="cipura"]');
+  await expect(seabream).toContainText('129 kcal');
+  await seabream.click();
+  await expect(page.locator('.forms [data-f="0"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.forms [data-f="1"]').click();
+  await expect(page.locator('#food-title')).toContainText('Çipura');
+  await expect(page.locator('.overview-basis')).toContainText('Yabani, çiğ');
+  await page.locator('[data-action="ex-add-recipe"]').click();
+  await page.locator('[data-action="ex-back"]').click();
+  await page.locator('#q').fill('salep');
+  const salep = page.locator('#foodlist [data-id="salep"]');
+  await expect(salep).toContainText('100 mL');
+  await salep.click();
+  await expect(page.locator('#measure-volume-title')).toContainText('100 mL');
+  await expect(page.locator('[data-volume-nutrient="energy"]')).toContainText('84 kcal');
+  await page.locator('[data-action="ex-add-recipe"]').click();
+  await tab(page, 'tarif');
+  await expect(page.locator('.ingredient-info')).toHaveCount(2);
+  await expect(page.locator('#recipe-summary [data-basic="energy"]')).toContainText('≥ 95,6');
+});
+
 test('B282 cards identify the opening form and the same energy basis', async ({ page }) => {
   await page.goto('/');
   for (const [query, id] of [['gün kurusu', 'gun_kurusu_kayisi'], ['isot', 'isot'], ['üzüm pekmezi', 'uzum_pekmezi']]) {

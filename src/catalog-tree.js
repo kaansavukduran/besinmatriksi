@@ -12,7 +12,7 @@ export const DRINK_GROUPS = [
 ];
 const fruit = ['meyve','kurumeyve'], vegetables=['sebze','yaprak','kok'], legumes=['baklagil','soya'];
 const CHILDREN = new Set(['kurumeyve','yaprak','kok','kahve','soya']);
-const TEA = new Set(['siyah_cay','yesil_cay','oolong']);
+const TEA = new Set(['siyah_cay','yesil_cay','oolong','matcha']);
 const HERBAL = new Set(['papatya','hibiskus_cayi','bitki_cayi','adacayi_demleme','ihlamur_cayi','nane_cayi','rooibos_cayi']);
 const PLANT_MILK = new Set(['soya_sutu','soya_sutu_z','badem_sutu','pirinc_sutu','yulaf_sutu','hindistancevizi_sutu','hindistancevizi_sutu_konserve','kaju_ayrani']);
 const DAIRY_DRINK = new Set(['inek_sutu','inek_sutu_yarim','inek_sutu_yagsiz','inek_sutu_laktozsuz','keci_sutu','koyun_sutu','manda_sutu','kefir','ayran','ayran_yayik','ayran_yagsiz','peynir_alti']);
@@ -39,7 +39,7 @@ export function catalogGroup(food){
  if(DAIRY_DRINK.has(food.id))return 'icecek_sut';
  if(JUICE.has(food.id))return 'icecek_meyvesuyu';
  if(ALCOHOL.has(food.id))return 'icecek_alkol';
- if(food.id==='sicak_cikolata')return 'icecek_sicak';
+ if(food.id==='sicak_cikolata'||food.id==='salep')return 'icecek_sicak';
  if(food.cat==='icecek')return food.id.endsWith('_sirkesi')?'diger':'icecek_soguk';
  return food.cat;
 }

@@ -825,7 +825,7 @@ export const FOODS = [
   F("dana_kiyma_yagsiz", "Dana kıyma (%5 yağlı)", "lean ground beef", "et", [["cig", "23557", null, "Çiğ"], ["pismis", "23559", null, "Tavada köfte"]]),
   F("buzagi_eti", "Buzağı eti (but, yağsız)", "veal leg", "et", [["cig", "17099", null, "Çiğ"], ["firin", "17103", null, "Fırında"]]),
   F("pastirma_benzeri", "Pastırma benzeri (pastrami)", "beef pastrami", "et", [["kurutulmus", "13355", null, "Kürlenmiş"]], { note: "ABD pastramisi; çemenli Kayseri pastırmasından üretimi farklıdır. Tuz ve nitrit içerir." }),
-  F("sucuk_benzeri", "Sucuk benzeri (füme dana sosis)", "beef smoked sausage", "et", [["pismis", "13357", null, "Pişmiş, füme"]], { note: "Sucuk için ayrı kayıt yok; en yakın USDA kaydı kürlenmiş füme dana sosisidir. Tuz ve nitrit içerir; işlenmiş et." }),
+  F("sucuk_benzeri", "Sucuk benzeri (füme dana sosis)", "beef smoked sausage", "et", [["pismis", "13357", null, "Pişmiş, füme"]], { note: "USDA kaydı kürlenmiş, füme dana sosisidir. Tuz ve nitrit içerir. Sucuk için Dana sucuk kaydına bakabilirsin." }),
   F("sosis_dana", "Sosis (dana)", "beef frankfurter", "et", [["cig", "07022", null, "Isıtılmamış"], ["pismis", "07945", null, "Isıtılmış"]], { note: "İşlenmiş et; tuz ve nitrit içerir." }),
   F("tavsan", "Tavşan eti", "rabbit", "et", [["cig", "17177", null, "Çiğ"], ["firin", "17178", null, "Fırında"], ["pismis", "17179", null, "Haşlama"]]),
   F("tavuk_gogus_derili", "Tavuk göğsü (derili)", "chicken breast with skin", "kumes", [["cig", "05057", null, "Çiğ"], ["firin", "05060", null, "Fırında"]]),
@@ -1057,3 +1057,25 @@ FOODS.push(
   F('biberiye_taze', 'Taze biberiye', 'rosemary fresh', 'taze_ot', [['taze', '02063', null]]),
   F('frenk_sogani', 'Frenk soğanı', 'chives', 'taze_ot', [['cig', '11156', null]]),
 );
+
+FOODS.push(
+  F('cipura', 'Çipura', 'gilthead seabream sparus aurata çupra', 'balik', [
+    ['cig', 'A26088', null, 'Çiftlik, çiğ'], ['cig', 'A26080', null, 'Yabani, çiğ'], ['pismis', 'A27031', null, 'Fırında'],
+  ], { allergens: ['balik'] }),
+  F('palamut', 'Palamut', 'atlantic bonito sarda sarda', 'balik', [['cig', 'A26101', null]], { allergens: ['balik'] }),
+  F('sardalya_taze', 'Sardalya (taze)', 'european pilchard sardine', 'balik', [['cig', 'A26065', null]], { allergens: ['balik'] }),
+  F('porcini', 'Porçini mantarı (ayı mantarı)', 'porcini cep king bolete boletus edulis', 'mantar', [['cig', 'A20160', null]]),
+  F('matcha', 'Matcha (toz yeşil çay)', 'matcha green tea powder maca maça', 'icecek', [['toz', 'SMEXT-16035', null, 'Kuru çay tozu']]),
+  F('taze_kasar', 'Taze kaşar peyniri', 'kashar cheese pınar kaşar', 'sut', [['cig', 'TTR-PINAR-TAZE-KASAR', null, 'Pınar']], { allergens: ['sut'] }),
+  F('eski_kasar', 'Eski kaşar peyniri', 'aged kashar cheese sütaş kaşar', 'sut', [['cig', 'TTR-SUTAS-ESKI-KASAR', null, 'Sütaş']], { allergens: ['sut'] }),
+  F('lor_peyniri', 'Lor peyniri', 'turkish whey cheese muratbey lor', 'sut', [['cig', 'TTR-MURATBEY-LOR', null, 'Muratbey']], { allergens: ['sut'] }),
+  F('dana_sucuk', 'Dana sucuk', 'turkish beef sucuk sujuk pınar klasik', 'et', [['kurutulmus', 'TTR-PINAR-KLASIK-SUCUK', null, 'Pınar']]),
+  F('dana_pastirma', 'Dana pastırma', 'turkish cured beef pastirma apikoglu', 'et', [['kurutulmus', 'TTR-APIKOGLU-DANA-PASTIRMA', null, 'Apikoğlu']], { allergens: ['gluten'] }),
+  F('salep', 'Salep', 'sahlep sahlab sek milk drink', 'icecek', [['icecek', 'TTR-SEK-SALEP', null, 'SEK']], { animal: true, allergens: ['sut'] }),
+);
+
+// Append to preserve saved references to the previous source forms.
+FOODS.find(food => food.id === 'yumurta').forms.push(['haslanmis', 'A22010', null, 'Katı haşlanmış (Ciqual)']);
+FOODS.find(food => food.id === 'yumurta_pismis').forms.push(['haslanmis', 'A22011', null, 'Poşe (Ciqual)']);
+FOODS.find(food => food.id === 'soya_izolat').forms.push(['toz', 'SMEXT-04057', null, 'Soya izolatı tozu (MEXT)']);
+FOODS.find(food => food.id === 'tvp').forms.push(['kuru', 'SMEXT-04058', null, 'Kuru soya kıyması (MEXT)']);

@@ -1612,3 +1612,14 @@
 - Kart, gram temelli sıralama ve ayrıntı aynı biçime bağlandı. Yalnız hacim profilleri kartta kendi ölçüm birimleriyle görünür.
 - Dört meyve suyu Meyveler ve İçecekler yollarından aynı kimlik ve biçimle açılır. Yedi tam katalog kaydı Keşfet’e alındı. Önceki NDB kayıtları çözülmeye devam eder.
 - 380 birim ve 38 tarayıcı kontrolü geçti. GitHub Pages yayın akışına kısa katalog ve kayıt testleri eklendi.
+
+## B283 · Mobil Keşfet ve Tarif düzeni · 4 Aralık 2026
+
+- Mobil kategori ve filtre panelleri sırayla açılır. Filtre temizlendiğinde odağın arama alanına döndüğü doğrulandı.
+- Etkin tarifin başlığı mobilde tarif arşivinden önce gelir. Günlük Toplam Tarif iki tariften itibaren görünür.
+- Beta.88 kaynak kodu `5a26b85`. 380 birim ve 66 hedefli tarayıcı senaryosu geçti. Bir Firefox senaryosu paralel koşuda zaman aşımına uğradı ve tek başına 8,4 saniyede geçti. GitHub Pages ve Cloudflare Pages’te sürüm, Keşfet, Tarif ve çevrimdışı açılış doğrulandı. [Pages çalışması](https://github.com/kaansavukduran/besinmatriksi/actions/runs/47384099004)
+
+## B284 · Kaynaklı yerel ürünler ve amino asitler · 4 Aralık 2026
+
+- Ciqual’dan sekiz profil, MEXT’ten üç profil ve altı ürün etiketi eklendi. Ciqual için tür adı ve eser miktar sınırı denetlendi. MEXT’in amino asit tahminleri ve SEK salebin hacim temeli görünür.
+- 17 yeni biçimde 430 yeni değer. Önceki 1.079 biçim, besin değerleri ve kaynak etiketleriyle birebir eşleşti. Gram ve hacim kapsamı veri envanterinde ayrı gösteriliyor. [Ayrıntılar](../docs/DATA_RESEARCH.md#b284-balık-peynir-işlenmiş-et-ve-amino-asitler)

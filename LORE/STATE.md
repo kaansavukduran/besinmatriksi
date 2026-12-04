@@ -2,6 +2,7 @@
 
 4 Aralık 2026 · `kaansavukduran/besinmatriksi` · `main`.
 
+- B284 ve `1.1.2-beta.89` 917 besin ve 1.096 biçim. Balık ve yumurta için Ciqual, üç amino asit profili için MEXT ve altı ürün etiketi eklendi. Beş biçim yalnız hacim verisi içerir.
 - B283 ve `1.1.2-beta.88` arama filtrelerini tek panelde tutar, odağı aramaya döndürür ve mobilde etkin tarifi öne alır.
 - B282 ve `1.1.2-beta.87` Keşfet kartını, sıralamayı ve ayrıntıyı aynı biçime bağlar. Dört meyve suyu mevcut biçimiyle İçecekler’de listelenir. Yedi SR28 kaydı Keşfet’e taşındı.
 - B281 ve `1.1.2-beta.86` Keşfet’te günlük ve tarif hedeflerini, tarif teyidi ve geri almayı ve ondalıklı malzeme miktarlarını gösterir.
