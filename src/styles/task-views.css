@@ -156,7 +156,7 @@
 .amount-primary > div { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
 .amount-primary .amt-input { inline-size: min(7em, 100%); min-block-size: 48px; text-align: start; background: var(--card); }
 .amount-primary .amt-val { min-inline-size: 0; text-align: start; padding: 0; font-size: .95em; color: var(--muted); }
-.amount-error, .picker-error { margin-block: .25rem; color: var(--bad); font-size: .9em; }
+.amount-error, .picker-error, #explore-day-error { margin-block: .25rem; color: var(--bad); font-size: .9em; }
 .amount-options, .food-tools, .food-reference, .diary-disclosure { min-inline-size: 0; }
 :is(.amount-options, .food-tools, .food-reference, .diary-disclosure) > summary {
   cursor: pointer;
@@ -169,6 +169,16 @@
 .amount-options .presets, .amount-options .portions { flex-wrap: wrap !important; overflow: visible !important; }
 .amount-options .pchip { white-space: normal; overflow-wrap: anywhere; }
 .food-detail .dact { margin-block: .35rem; }
+.food-detail .food-record-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: .6rem; margin-block: .75rem .4rem; max-inline-size: 32rem; }
+.food-record-target { display: flex; flex-direction: column; align-items: stretch; gap: .25rem; min-inline-size: 0; }
+.food-record-target > :is(label, span, button) { overflow-wrap: anywhere; }
+.food-record-target select, .food-record-date input { inline-size: 100%; min-inline-size: 0; font-size: max(1rem, 1em); }
+.food-record-target summary { cursor: pointer; overflow-wrap: anywhere; font-weight: 650; padding-block: .32rem; }
+.food-record-name { font-weight: 650; }
+.food-record-target > .btn { margin-block-start: auto; white-space: normal; }
+@media (max-width: 350px) {
+  .food-detail .food-record-actions { grid-template-columns: 1fr; }
+}
 .food-overview-card { margin-block: .5rem .7rem; }
 .food-overview-card h2 { margin: 0 0 .3rem; font-size: 1.2rem; }
 .food-overview {
@@ -242,6 +252,7 @@ dialog.food-picker .modal-h { inset-block-start: 0; }
 @media (pointer: coarse) {
   :is(.amount-options, .food-tools, .food-reference, .diary-disclosure) > summary { min-block-size: 44px; }
   .food-detail .dact .btn, .food-picker .modal-h .btn, .diary-date input { min-block-size: 48px; }
+  .food-record-target :is(input, select, summary), #food-recipe-feedback .linkish { min-block-size: 48px; }
 }
 @media (forced-colors: active) {
   .tabs .tab.on { text-decoration-color: Highlight; }
@@ -286,7 +297,7 @@ dialog.food-picker .modal-h { inset-block-start: 0; }
 :root[data-ui-compact="true"] .browse-tools { gap: 0 .4em; }
 :root[data-ui-compact="true"] .browse-tools button { min-block-size: 32px; }
 :root[data-ui-compact="true"] .browse-categories .cat-i { display: none; }
-:root[data-ui-compact="true"] .food-detail .dact > .btn { flex-basis: 100%; }
+:root[data-ui-compact="true"] .food-detail .food-record-actions { grid-template-columns: 1fr; }
 :root[data-ui-compact="true"] .food-picker .modal-h { position: static; flex-wrap: wrap; }
 @media print {
   .food-tools, .day-feedback, .food-detail .similar, .food-overview, .food-overview-card > h2, .food-reference > summary { display: none; }

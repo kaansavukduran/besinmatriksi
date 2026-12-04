@@ -5,7 +5,7 @@ import { L } from '../i18n.js';
 import { customFoods, setCustomFoods } from '../data.js';
 import { saveRecent, saveSearches, saveCustom } from '../store.js';
 import { aionPlay } from '../aion.js';
-import { toast, activeRecipe, persistRecipes } from '../views/ui.js';
+import { toast, activeRecipe, announceRecord, persistRecipes, recipeFeedbackItem, recipeFeedbackText } from '../views/ui.js';
 
 let render = () => {}, selectFood = () => {}, addToRecipe = () => false, addToCompare = () => false, uiDialog = async () => null, saveCustomEdit = () => false;
 const $ = (sel) => document.querySelector(sel);
@@ -40,7 +40,7 @@ export const EXPLORE_ACTIONS = {
   'multi-add': async (b) => {
       const n = S.picked.length; if (!n) return;
       const rc = activeRecipe(), previous = structuredClone(rc.items);
-      for (const id of S.picked) addToRecipe({ t: 'c', id, f: 0 }, 100, true);
+      for (const id of S.picked) addToRecipe({ t: 'c', id, f: 0 }, 100, { quiet: true });
       if (!persistRecipes()) { rc.items = previous; render(); return; }
       toast(L("{n} besin → {r} (her biri 100 g)", { n, r: activeRecipe().name })); aionPlay('celebrate');
       S.multi = false; S.picked = []; render(); return;
@@ -68,6 +68,36 @@ export const EXPLORE_ACTIONS = {
   'search-recent': async (b) => { S.q = b.dataset.q; S.cat = null; render(); return; },
   'search-clear': async (b) => { S.searches = []; saveSearches([]); render(); return; },
   'ex-clear': async () => { S.q = ''; render(); $('#q')?.focus(); },
-  'ex-add-recipe': async (b) => { addToRecipe(S.sel, S.amount); render(); return; },
+  'ex-add-recipe': async () => {
+    const feedback = addToRecipe(S.sel, S.amount, { inline: true });
+    if (!feedback) return;
+    S.recipeFeedback = feedback;
+    render();
+    announceRecord(recipeFeedbackText(activeRecipe(), feedback));
+  },
+  'ex-recipe-open': async () => {
+    const recipe = S.recipes.find(r => r.id === S.recipeFeedback?.recipeId);
+    if (!recipe) return;
+    S.activeRecipe = recipe.id;
+    S.recipeDaily = false;
+    S.tab = 'tarif';
+    render();
+    $('#active-recipe-title')?.focus();
+  },
+  'ex-recipe-undo': async () => {
+    const feedback = S.recipeFeedback;
+    if (!feedback || feedback.undone) return;
+    const recipe = S.recipes.find(r => r.id === feedback.recipeId);
+    const ingredient = recipeFeedbackItem(recipe, feedback);
+    if (!ingredient) return;
+    const current = recipe.items;
+    recipe.items = feedback.before == null ? current.filter(item => item !== ingredient)
+      : current.map(item => item === ingredient ? { ...item, g: feedback.before } : item);
+    if (!persistRecipes(recipe)) { recipe.items = current; return; }
+    S.recipeFeedback = { ...feedback, undone: true };
+    render();
+    $('[data-action="ex-add-recipe"]')?.focus();
+    announceRecord(recipeFeedbackText(recipe, S.recipeFeedback));
+  },
   'ex-add-compare': async (b) => { addToCompare(S.sel, S.amount); render(); return; },
 };

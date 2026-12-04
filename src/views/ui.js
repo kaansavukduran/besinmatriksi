@@ -4,10 +4,14 @@ import { S } from '../state.js';
 import { L } from '../i18n.js';
 import { resolve, loadExt, extLoaded, isLite } from '../data.js';
 import { saveRecipes } from '../store.js';
+import { fmtExactAmount } from '../util.js';
 
 let renderFn = () => {};
 export function setRenderer(fn) { renderFn = fn; }
 export function rerender() { renderFn(); }
+export function announceRecord(message) {
+  document.getElementById('record-announcement').textContent = message;
+}
 
 export function toast(msg) {
   document.querySelectorAll('.toast').forEach((x) => x.remove());
@@ -36,8 +40,19 @@ export function catalogPending() {
 
 export const activeRecipe = () => S.recipes.find((r) => r.id === S.activeRecipe) || S.recipes[0];
 export const recipeItemCount = () => S.recipeDaily ? S.recipes.reduce((sum, r) => sum + r.items.length, 0) : activeRecipe()?.items.length || 0;
-export function persistRecipes() {
-  const rc = activeRecipe();
+export function recipeFeedbackItem(recipe, feedback) {
+  return recipe?.items.find(item => item.id === feedback.ingredientId && item.g === feedback.total
+    && (feedback.before != null || item.pricePerKg == null));
+}
+export function recipeFeedbackText(recipe, feedback) {
+  if (feedback.undone) return L("Tarife ekleme geri alındı.");
+  const food = resolve(feedback.ref);
+  const u = food?.customLiquid ? 'mL' : 'g';
+  const vals = { n: food?.name || '', r: recipe.name, g: fmtExactAmount(feedback.total - (feedback.before ?? 0)), u };
+  const text = L("{n} · {g} {u} “{r}” tarifine eklendi.", vals);
+  return feedback.before == null ? text : `${text} ${L("Tarifte toplam {g} {u}.", { g: fmtExactAmount(feedback.total), u })}${feedback.capped ? ' ' + L("Üst sınıra ulaşıldı.") : ''}`;
+}
+export function persistRecipes(rc = activeRecipe()) {
   const updated = rc?.updated;
   if (rc) rc.updated = Date.now();
   if (!saveRecipes(S.recipes)) { if (rc) rc.updated = updated; toast(L("Kaydedilemedi: cihaz depolaması kullanılamıyor")); return false; }

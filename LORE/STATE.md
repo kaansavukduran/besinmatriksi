@@ -1,7 +1,8 @@
 # Güncel durum
 
-30 Kasım 2026 · `kaansavukduran/besinmatriksi` · `main`.
+4 Aralık 2026 · `kaansavukduran/besinmatriksi` · `main`.
 
-- B280 ve `1.1.2-beta.85` katalogda 899 besin ve 1.072 biçim. Beş yeni biçimde 142 kaynaklı alan. Gram başına 14 enerji ve 65 lif alanı boş. Dört biçim yalnız hacim temelinde veri içerir. [Araştırma ve açıklar](../docs/DATA_RESEARCH.md#b280-okara-bezelye-sürgünü-kuru-longan-ve-yulaf) · Envanter `node scripts/report-data-gaps.mjs`.
+- B281 ve `1.1.2-beta.86` Keşfet’te günlük ve tarif hedeflerini, tarif teyidi ve geri almayı ve ondalıklı malzeme miktarlarını gösterir.
+- B280 katalogda 899 besin ve 1.072 biçim. Beş yeni biçimde 142 kaynaklı alan. Gram başına 14 enerji ve 65 lif alanı boş. Dört biçim yalnız hacim temelinde veri içerir. [Araştırma ve açıklar](../docs/DATA_RESEARCH.md#b280-okara-bezelye-sürgünü-kuru-longan-ve-yulaf) · Envanter `node scripts/report-data-gaps.mjs`.
 - Ciqual toplam K2 ile MK-4, etiket hacmi ile gram ağırlığı ve farklı örneklerin değerleri kendi kaynaklarıyla izlenir.
 - Sonraki veri turunda eksik biçimi açık lisanslı kaynağın türü, hazırlanma biçimi ve yenebilir 100 g temeliyle eşleştir. [Durum kaydı](../project_state/CURRENT_STATE.json) · [Sürüm notları](../docs/RELEASE_NOTES.md)

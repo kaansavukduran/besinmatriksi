@@ -1,4 +1,10 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 85
+# 🫐 Besin Matriksi 1.1.2 Beta 86
+
+- Keşfet’te hedef günlük tarihi ve tarif adı eklemeden önce görünür. Tarih ve tarif besin ayrıntısından değiştirilebilir. Günlük düğmesi kaydın plan olarak ekleneceğini gösterir.
+- Tarife ekleme teyidi malzeme, miktar ve tarif adını gösterir. Aynı yerde tarifi açabilir veya son eklemeyi geri alabilirsin.
+- Tarif malzemelerinde ondalıklı miktarlar seçili sayı biçimiyle gösterilir.
+
+## Beta 85
 
 - Japonya besin tablosundan taze ve kurutulmuş okara, bezelye sürgünü ve kuru longan biçimleri eklendi.
 - Taze okaranın amino asitleri Japon tablosunda ölçüm olarak, kuru okaranın amino asitleri kaynak tahmini olarak görünür.

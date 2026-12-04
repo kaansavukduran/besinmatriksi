@@ -12,8 +12,9 @@ import { esc, fmtNum, norm } from '../util.js';
 import { L, t as tr, getLanguage } from '../i18n.js';
 import { amountControls } from './amount.js';
 import { foodIcon, persona } from './common.js';
-import { catalogPending } from './ui.js';
-import { diaryAddedText } from '../personal-view.js';
+import { activeRecipe, catalogPending, recipeFeedbackItem, recipeFeedbackText } from './ui.js';
+import { dateText, diaryAddedText } from '../personal-view.js';
+import { localDay } from '../personal.js';
 export function catName(id) {
   if (id?.startsWith('ext:')) return 'USDA: ' + L(extGroups()[id.slice(4)] || '');
   const c = NAV_CATEGORIES.find(c=>c.id===id) || DRINK_GROUPS.find(c=>c.id===id) || CATEGORIES.find(c=>c.id===id);
@@ -248,11 +249,7 @@ export function renderExplore() {
       </div>
       ${formChips('ex', S.sel)}
       ${amountControls('ex', S.amount, item.portions, { density: item.density, customLiquid: item.customLiquid })}
-      <div class="dact" role="group" aria-label="${L("Besin eylemleri")}">
-        <button class="btn primary" data-action="ex-add-day">${tr('addDay')}</button>
-        <button class="btn" data-action="ex-add-recipe">${tr('addRecipe')}</button>
-      </div>
-      <div id="food-day-feedback" class="day-feedback">${renderDayFeedback()}</div>
+      ${renderRecordActions()}
       ${item.food && (item.study || item.labelRecord || !Object.keys(item.v || {}).length) ? `<div class="unavail"><p>${esc(item.note || '')}</p><button class="btn" data-action="cu-new" data-name="${esc(item.name)}">＋ ${L("Etiketten kendi besinim olarak ekle")}</button></div>` : ''}
       <details class="food-tools" data-ux-details="food-tools" ${S.uxDetails['food-tools'] ? 'open' : ''}>
         <summary>${L("Besin işlemleri")}</summary>
@@ -281,6 +278,48 @@ export function renderExplore() {
     </section>
     ${detail}
   </div>`;
+}
+
+function renderRecordActions() {
+  const recipe = activeRecipe();
+  const day = S.personalDay;
+  const multiple = S.recipes.length > 1;
+  return `<div class="dact food-record-actions" role="group" aria-label="${L("Besin eylemleri")}">
+    <div class="food-record-target">
+      <span>${L("Günlük tarihi")}</span>
+      <details class="food-record-date" data-ux-details="food-record-date" ${S.uxDetails['food-record-date'] ? 'open' : ''}>
+        <summary id="explore-day-toggle"><time id="explore-day-date" datetime="${esc(day)}">${esc(dateText(day))}</time></summary>
+        <label class="sr" for="explore-diary-day">${L("Günlük tarihi")}</label>
+        <input id="explore-diary-day" type="date" value="${esc(day)}" aria-describedby="explore-day-plan explore-day-error" required>
+        <p id="explore-day-error" hidden>${tr('dateInvalid')}</p>
+      </details>
+      <span id="explore-day-plan" class="hint">${day === localDay() ? L("Bugün · Plan olarak eklenir") : L("Plan olarak eklenir")}</span>
+      <button type="button" class="btn primary" data-action="ex-add-day" aria-describedby="explore-day-date explore-day-plan">${tr('addDay')}</button>
+    </div>
+    <div class="food-record-target">
+      <span>${L("Hedef tarif")}</span>
+      ${multiple ? `<details class="food-record-choice">
+        <summary id="explore-recipe-toggle"><span id="explore-recipe-name">${esc(recipe.name)}</span></summary>
+        <label class="sr" for="explore-recipe-target">${L("Hedef tarif")}</label>
+        <select id="explore-recipe-target">${S.recipes.map(r => `<option value="${esc(r.id)}" ${r.id === recipe.id ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</select>
+      </details>` : `<span id="explore-recipe-name" class="food-record-name">${esc(recipe.name)}</span>`}
+      <button type="button" class="btn" data-action="ex-add-recipe" aria-describedby="explore-recipe-name">${tr('addRecipe')}</button>
+    </div>
+  </div>
+  <div id="food-day-feedback" class="day-feedback">${renderDayFeedback()}</div>
+  <div id="food-recipe-feedback" class="day-feedback">${renderRecipeFeedback()}</div>`;
+}
+
+function renderRecipeFeedback() {
+  const feedback = S.recipeFeedback;
+  if (!feedback || refKey(feedback.ref) !== refKey(S.sel)) return '';
+  const recipe = S.recipes.find(r => r.id === feedback.recipeId);
+  if (!recipe) return '';
+  const status = `<p>${esc(recipeFeedbackText(recipe, feedback))}</p>`;
+  if (feedback.undone) return status;
+  return `${status}
+    <button type="button" class="linkish" data-action="ex-recipe-open">${L("Tarifi aç")}</button>
+    ${recipeFeedbackItem(recipe, feedback) ? `<button type="button" class="linkish" data-action="ex-recipe-undo">${L("Tarife eklemeyi geri al")}</button>` : ''}`;
 }
 
 function renderDayFeedback() {

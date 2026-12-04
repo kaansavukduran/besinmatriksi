@@ -1,10 +1,10 @@
 {
   "schema_version": "1",
   "project": "Besin Matriksi",
-  "product_version": "1.1.2-beta.85",
+  "product_version": "1.1.2-beta.86",
   "development_state": "WEB_PUBLICATION_REQUESTED",
-  "last_forge_at": "2026-11-30",
-  "last_completed_forge": "B280",
+  "last_forge_at": "2026-12-04",
+  "last_completed_forge": "B281",
   "active_forge": null,
   "next_recommended_forge": "Yenebilir gram temelinde eksik enerji/lif ve pişmiş tempeh için kaynak araştırması; geçmiş b252-ux iPhone/iPad kontrolü",
   "branch": "main",
@@ -12,6 +12,11 @@
   "validated_code_commit": "187a96f5ad7621f3054e2912337482377d9bf90c",
   "package_source_commit": "c7164871f2e94c939459f82359a7190b3c71c808",
   "verified_gates": [
+    {
+      "id": "b281-record-destinations",
+      "result": "PASS 380 unit tests, 72 browser checks on Chromium, Firefox and WebKit, source regeneration, PWA and single-file builds, and gzip budget. Turkish and English diary/recipe destinations, exact grams, and undo verified.",
+      "level": "RUNTIME_TESTED"
+    },
     {
       "id": "b280-source-forms",
       "result": "PASS deterministic data and 380 unit tests; five source-specific forms, 142 new amounts, including 30 publisher calculations or estimates. Existing nutrient values, form indices and nutrient source tags preserved.",

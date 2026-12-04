@@ -8,7 +8,7 @@ import { renderMatrix, basicCard } from '../matrix.js';
 import { renderRecipeSources } from '../recipe-sources.js';
 import { recipeGaps } from '../gaps.js';
 import { referenceFor } from '../settings.js';
-import { esc, fmtNum, norm, pctText } from '../util.js';
+import { esc, fmtExactAmount, fmtNum, norm, pctText } from '../util.js';
 import { L, getLanguage } from '../i18n.js';
 import { nutrientLabel } from '../i18n-nutrients.js';
 import { amountControls, perServing } from './amount.js';
@@ -58,7 +58,7 @@ export function renderRecipe() {
   }
   const items = rc.items.map((it, idx) => {
     const item = resolve(it.ref);
-    if (!item && it.ref.t === 'x' && !extLoaded()) return `<div class="ing pending-ref"><span>USDA NDB ${esc(it.ref.n)} · ${fmtNum(it.g)} g</span>${catalogPending()}</div>`;
+    if (!item && it.ref.t === 'x' && !extLoaded()) return `<div class="ing pending-ref"><span>USDA NDB ${esc(it.ref.n)} · ${fmtExactAmount(it.g)} g</span>${catalogPending()}</div>`;
     if (!item) return `<div class="ing missing"><span>${L("Bulunamayan kayıt ({key})", { key: esc(refKey(it.ref)) })} ${it.ref.t === 'x' ? '— ' + L("geniş katalog açık olmalı") : ''}</span><button class="btn ghost" data-action="rc-del-item" data-id="${it.id}">${L("Kaldır")}</button></div>`;
     const isOpen = S.ingOpen.has(it.id);
     const panelId = `ingredient-${esc(it.id)}`;
@@ -70,7 +70,7 @@ export function renderRecipe() {
           <span class="muted">${esc(item.formLabel)}</span>
           <span class="ing-kcal">${item.v.energy != null ? fmtNum((item.v.energy * it.g) / 100) + ' kcal' : ''}</span>
         </div>
-        ${isOpen ? '' : `<span class="ingredient-amount">${fmtNum(it.g)} ${item.customLiquid ? 'mL' : 'g'}</span>`}
+        ${isOpen ? '' : `<span class="ingredient-amount">${fmtExactAmount(it.g)} ${item.customLiquid ? 'mL' : 'g'}</span>`}
         <button type="button" class="btn ghost" data-action="ing-open" data-id="${esc(it.id)}" aria-controls="${panelId}" aria-expanded="${isOpen}" aria-label="${esc(`${L(isOpen ? "Kapat" : "Düzenle")} · ${item.name}`)}">${L(isOpen ? "Kapat" : "Düzenle")}</button>
       </div>
       <div id="${panelId}" ${isOpen ? '' : 'hidden'}>${isOpen ? `

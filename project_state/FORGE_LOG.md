@@ -1600,3 +1600,9 @@
 - B196 kapsama eşiği, USDA SR28’in ölçtüğü yağ asidi toplamlarını izlediği için SR28 biçimlerine bağlandı. Bütün bitkisel biçimlerin toplam yağ asitleri için tutarlılık kontrolü sürer. Birim, veri üretimi, web ve tek dosya derlemeleri geçti.
 
 - Chromium, Firefox, WebKit, Pixel, iPhone ve iPad profillerinde 30 hedefli tarayıcı kontrolü geçti.
+
+## B281 · Keşfet’te günlük ve tarif hedefleri · 4 Aralık 2026
+
+- Taban `bb5b3ee` (beta 85). Impeccable incelemesinden günlük tarihi, tarif hedefi ve ondalıklı miktar öncelikleri uygulandı.
+- Tarih yerel dilde gösterilir ve yerleşik tarih seçiciden düzenlenebilir. Tarif seçimi, tarif adı, miktar ve geri alma teyidi besin ayrıntısındadır. Geri alma yalnız son ekleme üzerinde çalışır ve aynı malzemedeki sonraki düzenlemeyi korur.
+- 380 birim testi ve 72 hedefli tarayıcı kontrolü geçti. Chromium, Firefox, WebKit ve iPhone/iPad emülasyonu, iki dil, başarısız kayıt ve yeniden deneme kapsandı. Veri üretimi, PWA, tek dosya ve gzip bütçesi doğrulandı.

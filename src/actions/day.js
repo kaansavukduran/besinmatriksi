@@ -67,8 +67,21 @@ export const DAY_ACTIONS = {
     },
   'ex-add-day': async () => {
       if (!S.sel || !resolve(S.sel)) return;
-      if (S.personalDayAuto) S.personalDay = localDay();
-      if (addDiaryFood(S.sel, S.amount, S.personalDay)) render();
+    const input = $('#explore-diary-day');
+    const day = input.value;
+    if (!validDay(day)) {
+      input.closest('details').open = true;
+      input.setAttribute('aria-invalid', 'true');
+      $('#explore-day-error').hidden = false;
+      input.focus();
+      return;
+    }
+    if (addDiaryFood(S.sel, S.amount, day)) {
+      S.personalDay = day;
+      S.personalDayAuto = day === localDay();
+      input.closest('details').open = false;
+      render();
+    }
     },
   'personal-save': async (b) => {
       if ([...document.querySelectorAll('[data-personal-field]')].some(el => !el.checkValidity())) { toast(tr('profile.invalid')); return; }

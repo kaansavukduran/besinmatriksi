@@ -25,6 +25,7 @@ export const S = {
   settings: loadSettings(),
   recipes: loadRecipes(),
   activeRecipe: null,
+  recipeFeedback: null,
   recipeDaily: false,
   basis: 'total',
   recipeSource: 'energy',

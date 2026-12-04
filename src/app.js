@@ -532,19 +532,29 @@ function aionMoodFor() {
   return 'idle';
 }
 
-function addToRecipe(ref, g, quiet = false) {
-  S.recipeDaily = false;
+function addToRecipe(ref, g, { quiet = false, inline = false } = {}) {
+  const food = resolve(ref);
+  if (!food) return false;
   const rc = activeRecipe();
   const previous = quiet ? null : structuredClone(rc.items);
-  const existing = rc.items.find((i) => refKey(i.ref) === refKey(ref));
-  const capped = !!existing && existing.g + g > MAX_G; // B164: sınır sessizce kırpılmaz
-  if (existing) existing.g = clamp(existing.g + g, 1, MAX_G);
-  else rc.items.push({ id: Math.random().toString(36).slice(2, 9), ref: { ...ref }, g });
+  let ingredient = rc.items.find((i) => refKey(i.ref) === refKey(ref));
+  const before = ingredient?.g ?? null;
+  const total = Math.min((before ?? 0) + g, MAX_G);
+  const capped = (before ?? 0) + g > MAX_G;
+  const u = food.customLiquid ? 'mL' : 'g';
+  const limitMessage = () => L("“{n}” için tarifteki üst sınır {m} {u}.", { n: food.name, m: fmtNum(MAX_G), u });
+  if (total === before) {
+    if (!quiet) toast(limitMessage());
+    return !inline;
+  }
+  if (ingredient) ingredient.g = total;
+  else { ingredient = { id: uid(), ref: { ...ref }, g: total }; rc.items.push(ingredient); }
+  if (!quiet && !persistRecipes()) { rc.items = previous; return false; }
+  S.recipeDaily = false;
   if (quiet) return true;
-  if (!persistRecipes()) { rc.items = previous; return false; }
-  toast(capped ? L("“{n}” zaten tarifte; toplam en fazla {m} g olabilir, {m} g'da kaldı.", { n: resolve(ref).name, m: fmtNum(MAX_G) }) : `“${resolve(ref).name}” → ${rc.name} (${fmtNum(g)} g)`);
+  if (!inline) toast(capped ? limitMessage() : `“${food.name}” → ${rc.name} (${fmtExactAmount(g)} ${u})`);
   aionPlay('celebrate');
-  return true;
+  return { recipeId: rc.id, ingredientId: ingredient.id, ref: { ...ref }, before, total, capped };
 }
 function addToCompare(ref, g) {
   if (S.compare.length >= 4) { toast(L("En fazla 4 besin karşılaştırılabilir")); return false; }
@@ -753,6 +763,10 @@ function parseExactAmount(raw) {
 
 function onInput(e) {
   const t = e.target;
+  if (t.id === 'explore-diary-day') {
+    if (validDay(t.value)) { t.removeAttribute('aria-invalid'); $('#explore-day-error').hidden = true; }
+    return;
+  }
   if (t.dataset.amtinput) {
     const val = parseExactAmount(t.value);
     if (val != null) { clearAmountError(t); setAmount(t.dataset.amtinput, val, { fromInput: true }); }
@@ -847,6 +861,27 @@ function onChange(e) {
     render(); return;
   }
   const t = e.target;
+  if (t.id === 'explore-diary-day') {
+    if (!validDay(t.value)) return;
+    S.personalDay = t.value;
+    S.personalDayAuto = t.value === localDay();
+    const day = $('#explore-day-date');
+    day.dateTime = t.value;
+    day.textContent = dateText(t.value);
+    $('#explore-day-plan').textContent = S.personalDayAuto ? L("Bugün · Plan olarak eklenir") : L("Plan olarak eklenir");
+    return;
+  }
+  if (t.id === 'explore-recipe-target') {
+    const recipe = S.recipes.find(r => r.id === t.value);
+    if (recipe) {
+      S.activeRecipe = recipe.id;
+      S.recipeDaily = false;
+      $('#explore-recipe-name').textContent = recipe.name;
+      t.closest('details').open = false;
+      $('#explore-recipe-toggle').focus({ preventScroll: true });
+    }
+    return;
+  }
   if (t.dataset.diet && DIET_KEYS.includes(t.dataset.diet)) { updateDiet({[t.dataset.diet]:t.type==='checkbox'?t.checked:t.value}); return; }
   if (t.dataset.personalField) { updatePersonalDraft(t); return; }
   if (t.dataset.settingNumber) { if (!t.checkValidity()) toast(tr('settingInvalid')); return; }
