@@ -133,6 +133,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .browse-categories .cat { min-block-size: 44px; border: 0; border-block-end: 1px solid var(--line); background: transparent; }
+  :root[data-ui-scaled="false"] .explore .browse-categories {
+    max-block-size: min(42vh, 23rem);
+    max-block-size: min(42dvh, 23rem);
+    overflow-y: auto;
+  }
+  :root[data-ui-scaled="false"] { scroll-padding-block-end: calc(64px + env(safe-area-inset-bottom)); }
 }
 #foodlist .catalog-heading { margin-block: .35rem .5rem; }
 #foodlist .catalog-section > .grp { margin-block: .8rem .35rem; padding-block: .35rem .25rem; }

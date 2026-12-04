@@ -18,9 +18,11 @@ export const EXPLORE_ACTIONS = {
   'ex-home': async () => { S.tab = 'kesfet'; S.sel = null; S.cat = null; S.q = ''; S.extGroup = null; S.extPage = 0; S.catsOpen = undefined; S.browseFilters.ex = false; S.moreNav = false; render(); window.scrollTo(0, 0); },
   'ex-cat': async (b) => {
     S.sel = null; S.cat = b.dataset.cat || null; S.extGroup = null; S.extPage = 0;
-    S.catsOpen = S.settings.catGrid;
+    const narrow = document.documentElement.dataset.uiNarrow === 'true';
+    S.catsOpen = !narrow && S.settings.catGrid;
     render();
     $('.list').scrollTop = 0;
+    if (narrow) window.scrollTo(0, 0);
     if (!S.catsOpen) $('.cats-toggle')?.focus({ preventScroll: true });
   },
   'ex-full-search': async (b) => { S.sel = null; S.cat = 'ext'; S.extGroup = null; S.extPage = 0; render(); return; },
@@ -70,7 +72,11 @@ export const EXPLORE_ACTIONS = {
     render(); window.scrollTo(0, S.browseScrollY || 0);
     ((previous && $(previous)) || $('#q'))?.focus({ preventScroll: true });
   },
-  'cats-toggle': async () => { S.catsOpen = !(S.catsOpen ?? S.settings.catGrid); render(); },
+  'cats-toggle': async () => {
+    S.catsOpen = !(S.catsOpen ?? S.settings.catGrid);
+    if (S.catsOpen) S.browseFilters.ex = false;
+    render();
+  },
   'search-recent': async (b) => { S.q = b.dataset.q; S.cat = null; render(); return; },
   'search-clear': async (b) => { S.searches = []; saveSearches([]); render(); return; },
   'ex-clear': async () => { S.q = ''; render(); $('#q')?.focus(); },

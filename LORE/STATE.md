@@ -2,6 +2,7 @@
 
 4 Aralık 2026 · `kaansavukduran/besinmatriksi` · `main`.
 
+- B283 ve `1.1.2-beta.88` arama filtrelerini tek panelde tutar, odağı aramaya döndürür ve mobilde etkin tarifi öne alır.
 - B282 ve `1.1.2-beta.87` Keşfet kartını, sıralamayı ve ayrıntıyı aynı biçime bağlar. Dört meyve suyu mevcut biçimiyle İçecekler’de listelenir. Yedi SR28 kaydı Keşfet’e taşındı.
 - B281 ve `1.1.2-beta.86` Keşfet’te günlük ve tarif hedeflerini, tarif teyidi ve geri almayı ve ondalıklı malzeme miktarlarını gösterir.
 - B280 katalogda 899 besin ve 1.072 biçim. Beş yeni biçimde 142 kaynaklı alan. Gram başına 14 enerji ve 65 lif alanı boş. Dört biçim yalnız hacim temelinde veri içerir. [Araştırma ve açıklar](../docs/DATA_RESEARCH.md#b280-okara-bezelye-sürgünü-kuru-longan-ve-yulaf) · Envanter `node scripts/report-data-gaps.mjs`.

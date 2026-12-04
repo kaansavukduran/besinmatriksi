@@ -42,8 +42,9 @@ export function renderRecipe() {
   const list = tools + ordered.map((r) => { const k = kcalOf.get(r.id); return `<div class="rlist-item ${!S.recipeDaily && r.id === rc.id ? 'on' : ''}" data-rname="${esc(norm(r.name))}">
       <button type="button" class="rname" data-action="rc-open" data-id="${esc(r.id)}" aria-pressed="${!S.recipeDaily && r.id === rc.id}">${esc(r.name)} <span class="cnt">${r.items.length}</span>${k ? `<small class="rkcal">${k.partial ? '≥ ' : ''}${fmtNum(k.v)} kcal/${L("porsiyon")}</small>` : ''}</button>
     </div>`; }).join('') + `<p class="hint" id="rc-none" hidden>${L("Bu aramaya uyan tarif yok.")}</p>`;
-  const totalEntry = `<div class="rlist-item daily-total-entry ${S.recipeDaily ? 'on' : ''}"><button class="rname" data-action="rc-daily-total" aria-pressed="${S.recipeDaily}">${L("Günlük Toplam Tarif")}<small class="rkcal">${L("Otomatik toplam · {n} tarif", { n: S.recipes.length })}</small></button></div>`;
-  const archiveOpen = S.uxDetails?.recipes ?? !globalThis.matchMedia?.('(max-width: 900px)')?.matches;
+  const totalEntry = S.recipes.length < 2 ? '' : `<div class="rlist-item daily-total-entry ${S.recipeDaily ? 'on' : ''}"><button class="rname" data-action="rc-daily-total" aria-pressed="${S.recipeDaily}">${L("Günlük Toplam Tarif")}<small class="rkcal">${L("Otomatik toplam · {n} tarif", { n: S.recipes.length })}</small></button></div>`;
+  const narrow = document.documentElement.dataset.uiNarrow === 'true';
+  const archiveOpen = S.uxDetails?.recipes ?? !narrow;
   const recipeList = `<aside class="rlist" aria-label="${L("Tarifler")}">
       <button type="button" class="btn" data-action="rc-new">＋ ${L("Yeni tarif")}</button>
       <details class="recipe-list" data-ux-details="recipes" ${archiveOpen ? 'open' : ''}>
@@ -94,7 +95,7 @@ export function renderRecipe() {
     </div>
   </details>`;
   return `<div class="recipe">
-    ${recipeList}
+    ${narrow ? '' : recipeList}
     <section class="rmain">
       <header id="active-recipe-title" class="rhead" tabindex="-1" aria-labelledby="current-recipe-heading">
         <h1 id="current-recipe-heading" class="sr">${esc(rc.name)}</h1>
@@ -104,6 +105,7 @@ export function renderRecipe() {
           ${rc.items.length ? `<button type="button" class="btn" data-action="rc-to-day">${L("Günlüğe ekle")}</button>` : ''}
         </div>
       </header>
+      ${narrow ? recipeList : ''}
       <div class="ings">${items || `<p class="empty">${L("Henüz malzeme yok")}</p>`}</div>
       ${rc.items.length ? `<div class="presets recipe-basis">${basisBtn('total', L("Toplam"))}${basisBtn('serving', L("1 porsiyon"))}${basisBtn('per100', L("Son ürün 100 g"))}</div>
       <div id="recipe-summary">${renderRecipeSummary(rc, r)}</div>

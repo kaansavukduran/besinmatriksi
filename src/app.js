@@ -68,9 +68,10 @@ let printController;
 function updateLayout() {
   const s = S.settings, r = document.documentElement;
   const width = window.innerWidth / (s.uiScale / 100);
-  r.dataset.uiNarrow = String(width < 900);
+  const narrow = String(width < 900);
   const compact = String(width < 300 || (width < 540 && s.fontSize >= 24));
-  const changed = r.dataset.uiCompact !== compact;
+  const changed = r.dataset.uiCompact !== compact || r.dataset.uiNarrow !== narrow;
+  r.dataset.uiNarrow = narrow;
   r.dataset.uiCompact = compact;
   return changed;
 }
@@ -292,6 +293,7 @@ function rememberDetails(d) {
 
 export function render() {
   if (S.personalDayAuto && S.personalDay !== localDay()) S.personalDay = localDay();
+  if (S.recipes.length < 2) S.recipeDaily = false;
   document.querySelectorAll('[data-diet-details]').forEach(el=>S.dietOpen[el.dataset.dietDetails]=el.open);
   document.querySelectorAll(REMEMBERED_DETAILS).forEach(rememberDetails);
   const keep = {};
@@ -626,8 +628,13 @@ async function onClick(e) {
     case 'setting-reset': if (Object.hasOwn(DEFAULT_SETTINGS, b.dataset.key)) { setSetting(b.dataset.key, DEFAULT_SETTINGS[b.dataset.key]); render(); } break;
     case 'nav-more': S.moreNav = !S.moreNav; render(); break;
     case 'browse-filters': {
-      if (b.dataset.prefix === 'pk') S.picker.filtersOpen = !S.picker.filtersOpen;
-      else S.browseFilters.ex = !S.browseFilters.ex;
+      if (b.dataset.prefix === 'pk') {
+        S.picker.filtersOpen = !S.picker.filtersOpen;
+        if (S.picker.filtersOpen) S.picker.catsOpen = false;
+      } else {
+        S.browseFilters.ex = !S.browseFilters.ex;
+        if (S.browseFilters.ex) S.catsOpen = false;
+      }
       render(); break;
     }
     case 'tab': {
@@ -641,7 +648,12 @@ async function onClick(e) {
     }
     case 'pwa-reload': flushSave(); location.reload(); break;
     case 'pwa-dismiss': $('#pwa-update-bar')?.remove(); break;
-    case 'diet-reset': updateDiet(Object.fromEntries(DIET_KEYS.map(k=>[k,DEFAULT_SETTINGS[k]]))); break;
+    case 'diet-reset': {
+      const search = b.closest('.modal') ? '#pq' : '#q';
+      updateDiet(Object.fromEntries(DIET_KEYS.map(k => [k, DEFAULT_SETTINGS[k]])));
+      $(search)?.focus();
+      break;
+    }
     case 'ext-reload': location.reload(); break;
     case 'csv': exportCSV(); break;
     case 'print': try { printController.print(); } catch { toast(L("Yazdırma bu ortamda kullanılamıyor; CSV olarak indirebilirsin")); } break;

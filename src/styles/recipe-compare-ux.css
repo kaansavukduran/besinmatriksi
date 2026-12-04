@@ -104,6 +104,9 @@
   .recipe-list:not([open]) { flex: 1 1 auto; }
   .recipe-list[open], .rlist .daily-total-entry { flex: 1 0 100%; }
 }
+:root[data-ui-narrow="true"] .recipe { grid-template-columns: minmax(0, 1fr); }
+.rmain > .rlist { display: flex; flex-wrap: wrap; gap: .35rem .6rem; margin-block: .45rem .7rem; }
+.rmain > .rlist .recipe-list[open], .rmain > .rlist .daily-total-entry { flex-basis: 100%; }
 @media (max-width: 600px) {
   .compare-basis > span { flex-basis: 100%; }
 }

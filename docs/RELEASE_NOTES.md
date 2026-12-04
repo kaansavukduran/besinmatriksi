@@ -1,4 +1,9 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 87
+# 🫐 Besin Matriksi 1.1.2 Beta 88
+
+- Mobilde kategori ve filtrelerden biri açık kalır. Filtreyi temizleyince klavye odağı aramaya döner.
+- Mobilde etkin tarif önce görünür. Günlük Toplam Tarif iki veya daha fazla tarif olduğunda açılabilir.
+
+## Beta 87
 
 - Keşfet kartındaki değerler, sıralama ve açılan besin ayrıntısı aynı tüketim biçimine dayanır.
 - Portakal, nar, limon ve beyaz greyfurt suları mevcut biçimleriyle İçecekler’e eklendi.
