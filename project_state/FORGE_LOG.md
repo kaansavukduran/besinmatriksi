@@ -1623,3 +1623,10 @@
 
 - Ciqual’dan sekiz profil, MEXT’ten üç profil ve altı ürün etiketi eklendi. Ciqual için tür adı ve eser miktar sınırı denetlendi. MEXT’in amino asit tahminleri ve SEK salebin hacim temeli görünür.
 - 17 yeni biçimde 430 yeni değer. Önceki 1.079 biçim, besin değerleri ve kaynak etiketleriyle birebir eşleşti. Gram ve hacim kapsamı veri envanterinde ayrı gösteriliyor. [Ayrıntılar](../docs/DATA_RESEARCH.md#b284-balık-peynir-işlenmiş-et-ve-amino-asitler)
+
+- Beta.89 kaynak kodu `93f064c`. GitHub Pages ve Cloudflare Pages’te sürüm, katalog, tarif ve çevrimdışı açılış doğrulandı. [Pages çalışması](https://github.com/kaansavukduran/besinmatriksi/actions/runs/47385639434)
+
+## B285 · Pirinç ve hazır ürün etiketleri · 4 Aralık 2026
+
+- Gönen Baldo, Osmancık, tam buğdaylı bazlama, Kayseri mantısı, sade poğaça ve margarita pizza. Kaynak etiketlerine göre altı yeni biçim ve 51 besin değeri. Önceki 1.096 biçimin verisi birebir eşleşti.
+- 382 birim testi, kaynak bildirimleri, PWA ve paket bütçesi geçti. Seçili mantı ve Osmancık biçimlerinin kartı ile ayrıntısı normal Keşfet akışında doğrulandı.

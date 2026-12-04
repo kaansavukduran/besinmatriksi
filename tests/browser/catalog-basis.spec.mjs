@@ -1,6 +1,21 @@
 import { expect, test } from '@playwright/test';
 import { category, tab } from './navigation.mjs';
 
+test('B285 frozen Kayseri mantı and dry Osmancık rice keep their package labels', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#q').fill('kayseri mantısı');
+  const manti = page.locator('#foodlist [data-id="kayseri_mantisi"]');
+  await expect(manti).toContainText('263 kcal');
+  await manti.click();
+  await expect(page.locator('#food-title')).toHaveText('Kayseri mantısı (dondurulmuş)');
+  await expect(page.locator('.overview-basis')).toContainText('SuperFresh · 100 g');
+  await page.locator('[data-action="ex-back"]').click();
+  await page.locator('#q').fill('osmancık');
+  await page.locator('#foodlist [data-id="osmancik_pirinc"]').click();
+  await expect(page.locator('.overview-basis')).toContainText('Yayla · 100 g');
+  await expect(page.locator('[data-overview="fiber"]')).toContainText('3,5 g');
+});
+
 test('B284 shows distinct seabream forms and keeps salep on its retail volume basis', async ({ page }) => {
   await page.goto('/');
   await page.locator('#q').fill('çipura');

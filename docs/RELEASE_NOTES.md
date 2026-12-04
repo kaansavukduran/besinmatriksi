@@ -1,4 +1,10 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 89
+# 🫐 Besin Matriksi 1.1.2 Beta 90
+
+- Baldo ve Osmancık pirinci, tam buğdaylı bazlama, dondurulmuş Kayseri mantısı, sade poğaça ve margarita pizza eklendi. Ürün etiketi ve satış biçimi besin ayrıntısında görünüyor.
+
+[Etiketler ve ölçüm temelleri](DATA_RESEARCH.md#b285-pirinç-bazlama-mantı-poğaça-ve-pizza)
+
+## Beta 89
 
 - Çipuranın çiftlik, yabani ve fırın biçimleri, palamut, taze sardalya ve porçini eklendi. Haşlanmış ve poşe yumurtanın Ciqual örnekleri ayrı biçimler olarak açılıyor.
 - Taze ve eski kaşar, lor, dana sucuk, dana pastırma ve salep ürün etiketleriyle eklendi. Salep değerleri etiketteki 100 mL üzerinden gösterilir.

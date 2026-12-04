@@ -97,6 +97,12 @@ export const EN_FORMS = { "Bitkisel sütle (USDA FNDDS)": "With plant milk (USDA
 };
 
 export const EN_FOODS = {
+  baldo_pirinc: 'Baldo rice (dry)',
+  osmancik_pirinc: 'Osmancık rice (dry)',
+  bazlama_tam_bugday: 'Bazlama (whole wheat)',
+  kayseri_mantisi: 'Kayseri mantı (frozen)',
+  sade_pogaca: 'Plain poğaça (frozen)',
+  margarita_pizza_donmus: 'Margherita pizza (frozen)',
   cipura: 'Gilthead seabream',
   palamut: 'Atlantic bonito',
   sardalya_taze: 'European sardine (fresh)',

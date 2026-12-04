@@ -1079,3 +1079,12 @@ FOODS.find(food => food.id === 'yumurta').forms.push(['haslanmis', 'A22010', nul
 FOODS.find(food => food.id === 'yumurta_pismis').forms.push(['haslanmis', 'A22011', null, 'Poşe (Ciqual)']);
 FOODS.find(food => food.id === 'soya_izolat').forms.push(['toz', 'SMEXT-04057', null, 'Soya izolatı tozu (MEXT)']);
 FOODS.find(food => food.id === 'tvp').forms.push(['kuru', 'SMEXT-04058', null, 'Kuru soya kıyması (MEXT)']);
+
+FOODS.push(
+  F('baldo_pirinc', 'Baldo pirinç (kuru)', 'baldo rice dry gönen', 'tahil', [['kuru', 'TTR-YAYLA-BALDO-GONEN', null, 'Yayla']]),
+  F('osmancik_pirinc', 'Osmancık pirinç (kuru)', 'osmancik rice dry', 'tahil', [['kuru', 'TTR-YAYLA-OSMANCIK', null, 'Yayla']]),
+  F('bazlama_tam_bugday', 'Bazlama (tam buğdaylı)', 'whole wheat bazlama flatbread', 'ekmek', [['pismis', 'TTR-HAMURDAN-TAM-BUGDAY-BAZLAMA', null, 'Hamurdan']], { allergens: ['gluten'] }),
+  F('kayseri_mantisi', 'Kayseri mantısı (dondurulmuş)', 'kayseri manti frozen turkish dumplings', 'yemek', [['cig', 'TTR-SUPERFRESH-KAYSERI-MANTISI', null, 'SuperFresh']], { animal: true, allergens: ['gluten', 'yumurta'] }),
+  F('sade_pogaca', 'Sade poğaça (dondurulmuş)', 'plain pogaca frozen turkish pastry', 'ekmek', [['cig', 'TTR-SUPERFRESH-SADE-POGACA', null, 'SuperFresh']], { animal: true, allergens: ['gluten', 'sut', 'yumurta'] }),
+  F('margarita_pizza_donmus', 'Margarita pizza (dondurulmuş)', 'frozen margherita cheese pizza', 'fastfood', [['cig', 'TTR-SUPERFRESH-PIZZA-MARGARITA', null, 'SuperFresh']], { animal: true, allergens: ['gluten', 'sut'] }),
+);

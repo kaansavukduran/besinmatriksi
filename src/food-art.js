@@ -238,6 +238,12 @@ const SHAPES = {
 
 // Besine özgü çizim: [şekil, renk, ikinci renk, biçim seçeneği]
 export const FOOD_ART = {
+  baldo_pirinc: ['grain', '#f4e6bc', '#b19c70', 'sack'],
+  osmancik_pirinc: ['grain', '#eddbad', '#ad9063', 'sack'],
+  bazlama_tam_bugday: ['bread', '#bb8652', '#dec28e', 'flat'],
+  kayseri_mantisi: ['bowl', '#f5d6a1', '#b4b9ad', 'peak'],
+  sade_pogaca: ['round', '#d59646', '#edce8d', 'dots noleaf'],
+  margarita_pizza_donmus: ['pizza', '#be7942', '#f0ce75'],
   cipura: ['fish', '#91a7aa', '#dcad5b'],
   palamut: ['fish', '#52788d', '#bbc8ce'],
   sardalya_taze: ['fish', '#809c9d', '#e3e6d9'],

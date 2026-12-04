@@ -2,6 +2,8 @@
 // Tam karşılığı olmayan besinlerde en yakın görsel seçildi; listede olmayanlar kategori simgesine düşer.
 // Unicode 15+ (ör. zencefil, bezelye kabuğu) bazı Windows/Android sürümlerinde görünmediği için kullanılmadı.
 export const FOOD_ICONS = {
+  baldo_pirinc: '🍚', osmancik_pirinc: '🍚', bazlama_tam_bugday: '🫓',
+  kayseri_mantisi: '🥟', sade_pogaca: '🥐', margarita_pizza_donmus: '🍕',
   cipura: '🐟', palamut: '🐟', sardalya_taze: '🐟', porcini: '🍄',
   matcha: '🍵', taze_kasar: '🧀', eski_kasar: '🧀', lor_peyniri: '🧀',
   dana_sucuk: '🥩', dana_pastirma: '🥩', salep: '🥛',

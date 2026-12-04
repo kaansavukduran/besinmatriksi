@@ -631,5 +631,122 @@
       "protein": 3,
       "salt": 0.2
     }
+  },
+  {
+    "id": "TR-YAYLA-BALDO-GONEN",
+    "database": "Supplier product label reproduced by the retailer",
+    "brand": "Yayla",
+    "product": "Baldo Pirinç Gönen Bölgesi Mahsulü 1 kg",
+    "url": "https://www.migros.com.tr/yayla-baldo-pirinc-1-kg-gonen-bolgesi-mahsulu-p-f7441",
+    "basis": "Label for 100 g dry uncooked rice as sold.",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 341,
+      "energy_kj": 1426,
+      "fat": 0.4,
+      "sfa": 0.1,
+      "carb_avail": 75.7,
+      "protein": 6.8,
+      "salt": 0.1
+    }
+  },
+  {
+    "id": "TR-YAYLA-OSMANCIK",
+    "database": "Supplier product label reproduced by the retailer",
+    "brand": "Yayla",
+    "product": "Osmancık Bölgesi Mahsulü Yerli Pirinç 1 kg",
+    "url": "https://www.migros.com.tr/yayla-osmancik-bolgesi-mahsulu-yerli-pirinc-1-kg-p-f69ab",
+    "basis": "Label for 100 g dry uncooked rice as sold.",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 341,
+      "energy_kj": 1426,
+      "fat": 0.4,
+      "sfa": 0.1,
+      "carb_avail": 75.7,
+      "fiber": 3.5,
+      "protein": 6.8,
+      "salt": 0.1,
+      "p": 113
+    }
+  },
+  {
+    "id": "TR-HAMURDAN-TAM-BUGDAY-BAZLAMA",
+    "database": "Supplier product label reproduced by the retailer",
+    "brand": "Hamurdan",
+    "product": "Tam Buğday Unlu Bazlama 6 × 60 g",
+    "url": "https://www.migros.com.tr/hamurdan-tam-bugday-unlu-bazlama-6-x-60-g-p-4d14e2",
+    "basis": "Label for 100 g bread as sold.",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 221,
+      "energy_kj": 928,
+      "fat": 1.73,
+      "sfa": 0.92,
+      "mufa": 0.42,
+      "pufa": 0.39,
+      "carb_avail": 40.81,
+      "sugars": 2.8,
+      "fiber": 6.2,
+      "protein": 10.74,
+      "salt": 1.04
+    }
+  },
+  {
+    "id": "TR-SUPERFRESH-KAYSERI-MANTISI",
+    "database": "Supplier product label reproduced by the retailer",
+    "brand": "SuperFresh",
+    "product": "Kayseri Mantısı 480 g",
+    "url": "https://www.migros.com.tr/superfresh-kayseri-mantisi-480-g-p-10be218",
+    "basis": "Label for 100 g frozen product as sold, before heating or cooking.",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 263,
+      "energy_kj": 1101,
+      "fat": 3,
+      "sfa": 1.1,
+      "carb_avail": 51,
+      "sugars": 3.2,
+      "protein": 7.7,
+      "salt": 1.7
+    }
+  },
+  {
+    "id": "TR-SUPERFRESH-SADE-POGACA",
+    "database": "Supplier product label reproduced by the retailer",
+    "brand": "SuperFresh",
+    "product": "7/24 Fırından Sade Poğaça 420 g",
+    "url": "https://www.migros.com.tr/superfresh-724-firindan-sade-pogaca-420-g-p-10be1f4",
+    "basis": "Label for 100 g frozen product as sold, before heating or cooking.",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 416,
+      "energy_kj": 1742,
+      "fat": 25,
+      "sfa": 12,
+      "carb_avail": 40,
+      "sugars": 4.1,
+      "protein": 8,
+      "salt": 1.95
+    }
+  },
+  {
+    "id": "TR-SUPERFRESH-PIZZA-MARGARITA",
+    "database": "Supplier product label reproduced by the retailer",
+    "brand": "SuperFresh",
+    "product": "Pizza Margarita Super Boy 395 g",
+    "url": "https://www.migros.com.tr/superfresh-pizza-margarita-super-boy-395-g-p-10be10b",
+    "basis": "Label for 100 g frozen product as sold, before heating or cooking.",
+    "servingGrams": 100,
+    "amounts": {
+      "energy": 236,
+      "energy_kj": 985,
+      "fat": 7.5,
+      "sfa": 5.5,
+      "carb_avail": 31,
+      "sugars": 9,
+      "protein": 11,
+      "salt": 1.4
+    }
   }
 ]
