@@ -7,7 +7,7 @@ export function settingSlider(key, value, min, max, step, unit = '', presets = [
   const name = t(key);
   return `<div class="setting-slider"><label for="range-${key}">${name}: <output data-setting-output="${key}">${fmtNum(value)}${unit}</output></label>
     <input id="range-${key}" type="range" min="${min}" max="${max}" step="${step}" value="${value}" data-setting-range="${key}" aria-label="${name}">
-    <div class="setting-number"><input type="number" min="${min}" max="${max}" step="${step}" value="${value}" data-setting-number="${key}" aria-label="${name} (${unit || 'value'})"><span>${unit}</span><button class="btn" data-action="setting-reset" data-key="${key}">${t('reset')}</button></div>
+    <div class="setting-number"><input type="number" min="${min}" max="${max}" step="${step}" value="${value}" data-setting-number="${key}" aria-label="${name} (${unit || 'value'})"><span>${unit}</span></div><button class="btn setting-reset" data-action="setting-reset" data-key="${key}">${t('reset')}</button>
     ${presets.length ? `<div class="presets">${presets.map(n => `<button class="pchip ${n === value ? 'on' : ''}" data-action="set" data-k="${key}" data-v="${n}">${n}%</button>`).join('')}</div>` : ''}</div>`;
 }
 export function renderAppearance(s) {

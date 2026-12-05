@@ -65,7 +65,7 @@ export function renderSettings() {
       ${tog('largeCursor', L("Büyük fare imleci"))}
       ${step('focusWidth', 'Odak halkası kalınlığı', 2, 6, 1, ' px')}
       <h3>${L("Klavye kısayolları")}</h3><p class="hint">${L("Metin yazarken ve pencereler açıkken sekme kısayolları devre dışıdır. Tab ile gez, Enter / Boşluk ile seç, Escape ile pencereyi kapat. Kısayolları yeniden ata veya kapat.")}</p>
-      ${Object.entries(SHORTCUT_ACTIONS).map(([id, name]) => `<label class="field"><span>${tr(id)}</span><select data-shortcut="${id}"><option value="" ${!s.shortcuts[id] ? 'selected' : ''}>${L("Kapalı")}</option>${Array.from({ length: 9 }, (_, i) => `Alt+${i + 1}`).map(key => `<option value="${key}" ${s.shortcuts[id] === key ? 'selected' : ''}>${key}</option>`).join('')}</select></label>`).join('')}
+      <div class="shortcut-grid">${Object.entries(SHORTCUT_ACTIONS).map(([id, name]) => `<label class="field"><span>${tr(id)}</span><select data-shortcut="${id}"><option value="" ${!s.shortcuts[id] ? 'selected' : ''}>${L("Kapalı")}</option>${Array.from({ length: 9 }, (_, i) => `Alt+${i + 1}`).map(key => `<option value="${key}" ${s.shortcuts[id] === key ? 'selected' : ''}>${key}</option>`).join('')}</select></label>`).join('')}</div>
     </section>
 
     <section class="card"><h2>${L("Matriks gösterimi")}</h2><button class="btn ghost" data-action="reset-group" data-group="matrix">${L("Matriks ayarlarını sıfırla")}</button>

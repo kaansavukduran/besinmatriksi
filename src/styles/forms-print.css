@@ -28,10 +28,19 @@ select { max-width: 100%; background: var(--card); border: 1px solid var(--line)
 .ref-kind { display: block; font-size: .72rem; font-weight: bold; }
 .efsa-settings { overflow-wrap: anywhere; }
 .efsa-table > summary { cursor: pointer; min-height: var(--tap); }
-.setting-slider { display: grid; gap: .5rem; margin: 1rem 0; min-width: 0; }
-.setting-slider input[type="range"] { width: 100%; min-height: 40px; accent-color: var(--acc); }
-.setting-number { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.setting-number input { width: 6rem; max-width: 100%; min-height: var(--tap); padding: .4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+/* B291: etiket + sıfırlama üst satırda, kaydırıcı + sayı alt satırda (üç satır yerine iki; telefonda Ayarlar kısalır) */
+.setting-slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label reset" "range num" "presets presets"; gap: .4rem .75rem; align-items: center; margin: .8rem 0; min-width: 0; }
+.setting-slider > label { grid-area: label; min-width: 0; }
+.setting-slider > .setting-reset { grid-area: reset; justify-self: end; }
+.setting-slider input[type="range"] { grid-area: range; width: 100%; min-width: 0; min-height: 40px; accent-color: var(--acc); }
+.setting-number { grid-area: num; display: flex; gap: .4rem; align-items: center; }
+.setting-number input { width: 5.5rem; max-width: 100%; min-height: var(--tap); padding: .4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.setting-number span { min-width: 1.2em; }
+.setting-slider > .presets { grid-area: presets; }
+@media (max-width: 359px) { .setting-slider { grid-template-areas: "label label" "range num" "reset reset"; } .setting-slider > .setting-reset { justify-self: start; } }
+/* B291: kısayol seçimleri iki-üç sütunlu ızgarada */
+.shortcut-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0 .75rem; }
+.shortcut-grid .field select { width: 100%; }
 .appearance-controls > .toggle { margin: .7rem 0; }
 .personal { display: grid; gap: var(--gap); min-width: 0; max-width: 1200px; margin: auto; }
 .personal > *, .personal section, .personal .cu-grid > * { min-width: 0; }

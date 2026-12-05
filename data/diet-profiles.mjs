@@ -11,7 +11,14 @@ const SOY_EXCEPT = new Set(['sebze_burger']);
 const SINGLE_SWEETENERS = new Set(['kakao','keciboynuzu','akcaagac','melas','seker','esmer_seker','jaggery','uzum_pekmezi','agave']);
 // B211: USDA FNDDS tarifleri; girdi listesi (inputFoods) tek tek incelendi (2026-11-19), hepsi bitkisel.
 // Restoran/hazır bileşenli olanlar burada yok (bilinmiyor kalır). Alerjen yokluğu iddia edilmez (freeFrom boş).
-const FNDDS_PLANT = new Set(['sambar','dosa','masala_dosa','idli','pakora','bezelye_corbasi','yuca_kizartmasi','grits','guacamole','ratatouille','gazpacho','congee','vejetaryen_chili','pho_etsiz','ramen_vejetaryen','minestrone','borscht']);
+const FNDDS_PLANT = new Set(['sambar','dosa','masala_dosa','idli','pakora','bezelye_corbasi','yuca_kizartmasi','grits','guacamole','ratatouille','gazpacho','congee','vejetaryen_chili','pho_etsiz','ramen_vejetaryen','minestrone','borscht',
+ // B292 (2026-12-05): girdi listesi derlenmiş veride (usda.ingredients) tek tek okundu; yalnız bitki, tuz, su, şeker, sirke, kabartma tozu ve bitkisel yağ.
+ // Bilinmiyor kalanlar: et suyu olabilecek "Soup, broth" (miso), "Curry sauce", "Oil or table fat" (tereyağı olabilir), geleneksel kuru fasulye ezmesi (domuz yağı olabilir),
+ // un tortilla, ekmek, hazır sos/çikolata ve biçimi belirtilmeyen "Vitamin D as ingredient" (D3 lanolinden olabilir; bitkisel yoğurtlar).
+ 'kombucha','falafel','tabule','zeytinyagli_sarma','mercimekli_pilav','patlican_ezmesi','zeytinyagli_taze_fasulye','ispanak_yemegi','sebzeli_susi']);
+// B292: kimliği tek bileşeni belirleyen kayıtlar: kuru ekmek mayası (SR28 18375), sade esmer pirinç patlağı (19051), şekersiz içime hazır yeşil çay (14261),
+// matcha (MEXT 16035, toz yeşil çay) ve sentetik kreatin monohidrat. Alerjen yokluğu iddia edilmez (freeFrom boş).
+const SINGLE_IDENTITY_PLANT = new Set(['besin_mayasi','pirinc_patlagi','soguk_yesil_cay','matcha','kreatin']);
 export function curatedDietProfile(food, ctx = {}) {
  const allergens = new Set(food.allergens || []);
  if(food.cat==='soya'||food.id==='soya_filizi')allergens.add('soya');
@@ -34,6 +41,7 @@ export function curatedDietProfile(food, ctx = {}) {
   return {kind:'unknown',freeFrom:[]};
  }
  if(FNDDS_PLANT.has(food.id))return {kind:'plant',freeFrom:[]};
+ if(SINGLE_IDENTITY_PLANT.has(food.id))return {kind:'plant',freeFrom:[]};
  // Ev tarifi hesabı: tüm malzemeler bitkisel USDA kayıtlarıysa (derlemede SR28 grubundan doğrulanır) bitkiseldir
  if(food.recipe&&ctx.recipePlant)return simple('plant');
  if(SIMPLE_PLANT.has(food.cat)||food.cat==='tahil'&&!SIMPLE_GRAINS_EXCEPT.has(food.id)||PLAIN_DRINKS.has(food.id)||SINGLE_SWEETENERS.has(food.id)||food.cat==='yag'&&food.id!=='margarin'||food.id==='tuz')return simple('plant');

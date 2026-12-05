@@ -89,3 +89,23 @@ test('B290 Ayarlar: ilk öğe arama bloğu, başlık içinde; arama sırasında 
   await expect(page.locator('.settings-search h1')).toBeVisible();
   await expect(page.locator('.aion-settings')).toBeVisible();
 });
+
+// B291: Ayarlar kaydırıcısı iki satır (etiket+sıfırla / kaydırıcı+sayı); telefonda kısayollar iki sütun, dar ekranda taşma yok
+test('B291 Ayarlar kaydırıcıları ve kısayollar telefonda sıkı, taşmasız', async ({ page }) => {
+  await page.goto('/#/settings');
+  const box = async (sel) => page.locator(sel).first().boundingBox();
+  const range = await box('[data-setting-range="radius"]'), num = await box('[data-setting-number="radius"]'), reset = await box('[data-action="setting-reset"][data-key="radius"]');
+  expect(Math.abs((range.y + range.height / 2) - (num.y + num.height / 2))).toBeLessThan(12);
+  expect(range.width).toBeGreaterThan(90);
+  expect(reset.y + reset.height).toBeLessThanOrEqual(range.y + 2);
+  const vw = await page.evaluate(() => document.documentElement.clientWidth);
+  expect(await page.evaluate((w) => [...document.querySelectorAll('.setting-slider *, .shortcut-grid *')].filter(e => e.getBoundingClientRect().right > w + 1).length, vw)).toBe(0);
+  if (vw < 500) {
+    const a = await box('[data-shortcut="kesfet"]'), b = await box('[data-shortcut="tarif"]');
+    expect(Math.abs(a.y - b.y)).toBeLessThan(4);
+  }
+  await page.locator('[data-setting-number="radius"]').fill('10');
+  await expect(page.locator('[data-setting-output="radius"]')).toContainText('10');
+  await page.locator('[data-action="setting-reset"][data-key="radius"]').click();
+  await expect(page.locator('[data-setting-number="radius"]')).toHaveValue('6');
+});

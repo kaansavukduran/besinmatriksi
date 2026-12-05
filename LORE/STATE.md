@@ -2,6 +2,7 @@
 
 5 Aralık 2026 · `kaansavukduran/besinmatriksi` · `main`.
 
+- B291–B292 ve `1.1.2-beta.93` Ayarlar kaydırıcılarını iki satıra, kısayolları ızgaraya indirir (telefonda 10.779 → 10.371 px) ve FNDDS girdisi tamamen bitkisel 9 tarif ile tek bileşenli 5 kaydı vegan filtresine alır (diyet sınıfı bilinmeyen 226 → 212; hayvansal olmayan 110 → 96).
 - B290 ve `1.1.2-beta.92` Ayarlar aramasının WebKit'te kartları gizlemesini düzeltir.
 - B286–B289 ve `1.1.2-beta.91` CI'ı kıran filtre notu/temizleme erişimini onarır, yeni kurulumda cihaz temasını izler, Ayarlar'a başlık ve Günlük'e "Bugün neyim eksik?" ekler.
 - B285 ve `1.1.2-beta.90` 923 besin ve 1.102 biçim. Baldo ve Osmancık pirinci, bazlama, dondurulmuş mantı, poğaça ve pizza ürün etiketleri eklendi.
