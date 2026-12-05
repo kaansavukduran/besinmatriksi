@@ -1197,5 +1197,8 @@ export const UI_EN = {
  "Sonra": "Later",
  "Besin karşılaştırma tablosu": "Nutrient comparison table",
  "Siyez bulguru için USDA SR28 / FoodData Central’da kayıt yok (yalnız tam siyez buğdayı kaydı var; bulgura aktarılmadı). Paket etiketindeki 100 g değerleriyle “Kendi besinlerim”den ekle.": "No USDA SR28 / FoodData Central record exists for einkorn bulgur (only whole raw einkorn grain exists, and it was not copied to bulgur). Add it from “My foods” using the 100 g values on your package label.",
- "USDA FoodData Central Foundation Foods (2026, FDC 2710825; zenginleştirilmemiş kuru siyah pirinç).": "USDA FoodData Central Foundation Foods (2026, FDC 2710825; unenriched raw black rice)."
+ "USDA FoodData Central Foundation Foods (2026, FDC 2710825; zenginleştirilmemiş kuru siyah pirinç).": "USDA FoodData Central Foundation Foods (2026, FDC 2710825; unenriched raw black rice).",
+ "Cihaz teması (açık/koyu)": "Device theme (light/dark)",
+ "Bugün neyim eksik?": "What am I missing today?",
+ "Bu günde ne eksik kaldı?": "What was missing on this day?"
 };

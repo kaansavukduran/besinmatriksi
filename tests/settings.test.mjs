@@ -55,11 +55,12 @@ test('matriks gizleme, sıralama ve sabitleme ölçümleri değiştirmez', async
   assert.deepEqual(r, before);
 });
 
-test('yeni kurulum: sıcak açık tema, Inter; eski koyu ve erişilebilirlik seçimleri korunur (B141)', () => {
-  assert.equal(DEFAULT_SETTINGS.theme, 'light'); assert.equal(DEFAULT_SETTINGS.font, 'inter');
+test('yeni kurulum: cihaz teması (sıcak açık / sıcak koyu), Inter; kayıtlı açık, koyu ve erişilebilirlik seçimleri korunur (B141, B287)', () => {
+  assert.equal(DEFAULT_SETTINGS.theme, 'system'); assert.equal(DEFAULT_SETTINGS.font, 'inter');
   const old = normalizeSettings({ theme: 'dark', font: 'atkinson' });
   assert.equal(old.theme, 'dark'); assert.equal(old.font, 'atkinson');
-  assert.equal(normalizeSettings({}).theme, 'light');
+  assert.equal(normalizeSettings({ theme: 'light' }).theme, 'light'); // B287 öncesi kayıtlı açık tema açık kalır
+  assert.equal(normalizeSettings({}).theme, 'system');
 });
 test('yazı tipi: varsayılan Inter; bir kerelik geçiş yuvarlak/sistem yazısını Inter yapar, erişilebilirlik seçimini korur (B110)', async () => {
   const { DEFAULT_SETTINGS, migrateFontV2 } = await import('../src/settings.js');

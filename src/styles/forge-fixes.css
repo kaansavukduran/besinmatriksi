@@ -352,3 +352,17 @@ table.cmp thead th:first-child { position: sticky; left: 0; z-index: 2; backgrou
   .tabs { flex-wrap: wrap; overflow-x: visible; gap: 4px; }
   .tabs .tab { padding: 0 .62rem; font-size: .92rem; }
 }
+
+/* B286: beslenme filtresi notu panelin dışında, sonuçların üstünde */
+.browse-filters ~ .diet-note { margin: .5rem 0 0; }
+.diet-note + .diet-reset { justify-self: start; font-size: .8rem; text-align: left; margin-top: .15rem; }
+
+/* B288: Ayarlar'ın ana başlığı (diğer ekranlarla aynı hiyerarşi) */
+.settings-title { margin: 0 0 .75rem; font-size: clamp(1.5rem, 4vw, 2.15rem); }
+/* B288: arama kutusunun yanında "Temizle" düğmesi olduğundan tarayıcının kendi × işareti gizlenir (aynı işi yapan iki denetim) */
+#q::-webkit-search-cancel-button, #pq::-webkit-search-cancel-button { display: none; }
+
+/* B289: Günlük'te "Bugün neyim eksik?" açılır bölümü */
+.diary-gaps { margin-top: .75rem; }
+.diary-gaps > summary { min-height: var(--tap); padding: .35rem 0; font-weight: 700; cursor: pointer; }
+.diary-gaps .recipe-gaps { margin-top: .5rem; }

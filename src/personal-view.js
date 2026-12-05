@@ -111,6 +111,7 @@ export function renderPersonal(state, draft, day, consumedOnly, settings, resolv
       }).join('')}</ul>` : `<p class="empty day-empty">${dayHasEntries ? L("Bu gün tüketildi olarak işaretlenmiş kayıt yok.") : L("Bu güne henüz besin eklenmedi.")}</p>`}
       ${entries.length ? basicCard(result, settings, L("Günün temel besin değerleri"), { goals: true, pie: true, overview: true, overviewOpen: ui.open?.['diary-reference'], overviewKey: 'diary-reference', energyTarget: target, persona: { sex: ['female', 'male'].includes(state.profile?.sex) ? state.profile.sex : null } }) : ''}
       ${dayHasEntries ? `<div class="presets day-actions"><button class="btn" data-action="personal-to-recipe">${L("Bu günü tarif olarak kaydet")}</button>${day !== localDay() ? `<button class="btn" data-action="personal-copy-day">${L("Bu günü bugüne kopyala")}</button>` : ''}</div>` : ''}
+      ${dayHasEntries && ui.gaps ? `<details class="diary-gaps" data-ux-details="diary-gaps" ${ui.open?.['diary-gaps'] ? 'open' : ''}><summary>${day === localDay() ? L("Bugün neyim eksik?") : L("Bu günde ne eksik kaldı?")}</summary>${ui.gaps}</details>` : ''}
     </section>
     ${dayHasEntries ? disclosure('diary-nutrients', L("Ayrıntılı besin değerleri"), `
       ${entries.length ? renderMicronutrients(result, settings, { open: microOpen, contributions: 'day' }) : ''}

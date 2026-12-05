@@ -29,12 +29,19 @@
     /* B193: açılışta beyaz parlama ve süssüz "yükleniyor" yazısı yerine uygulama renklerinde sade açılış */
     html { background: #f7f4ec; color: #29372a; }
     @media (prefers-color-scheme: dark) { html { background: #1b211b; color: #f1eee3; } }
+    /* B287: kayıtlı tema açıkça seçilmişse açılış ekranı ona uyar (aşağıdaki küçük betik işaretler) */
+    html[data-boot-theme="light"] { background: #f7f4ec; color: #29372a; }
+    html[data-boot-theme="dark"] { background: #1b211b; color: #f1eee3; }
     .boot { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-family: system-ui, sans-serif; }
     .boot img { width: 72px; height: 72px; border-radius: 18px; animation: boot 1.2s ease-in-out infinite alternate; }
     .boot span { font-size: 15px; opacity: .7; }
     @keyframes boot { from { transform: scale(.94); opacity: .75; } to { transform: scale(1); opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .boot img { animation: none; } }
   </style>
+  <script>
+    // B287: açılışta tema parlamasını önle: kayıtlı tema "cihaz" değilse açılış ekranını ona göre boya
+    try { var bt = (JSON.parse(localStorage.getItem('bm.settings.v2') || '{}').settings || {}).theme; if (bt && bt !== 'system') document.documentElement.setAttribute('data-boot-theme', /dark|oled/.test(bt) ? 'dark' : 'light'); } catch (e) {}
+  </script>
 </head>
 <body>
   <div id="ruler" aria-hidden="true"></div>

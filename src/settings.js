@@ -10,7 +10,7 @@ export const SHORTCUT_ACTIONS = { kesfet: 'Keşfet', tarif: 'Tarif oluştur', ka
 export const DEFAULT_SETTINGS = {
   dietPattern: 'omnivore', vegetarianEggs: true, vegetarianDairy: true,
   dietGlutenFree: false, dietLactoseFree: false, dietSoyFree: false, dietTreeNutFree: false, dietPeanutFree: false, dietSesameFree: false,
-  theme: 'light', accent: 'auto', font: 'inter', fontSize: 17,
+  theme: 'system', accent: 'auto', font: 'inter', fontSize: 17, // B287: yeni kurulum cihazın açık/koyu tercihini izler; kayıtlı seçim korunur
   lineHeight: 1.55, letterSpacing: 0, wordSpacing: 0, density: 'comfy',
   radius: 6, bold: false, reduceMotion: false, ruler: false,
   showNrv: true, showSource: true, showSd: false, showAlt: true,

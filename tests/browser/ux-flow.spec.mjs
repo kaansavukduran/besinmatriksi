@@ -42,3 +42,39 @@ test('B248 telefon ilk ekran: ilk besin alt menünün üstünde, yatay taşma yo
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   }
 });
+
+// B287: yeni kurulum cihaz temasını izler; kayıtlı açık tema koyu cihazda da açık kalır ve açılış ekranı ona uyar
+test('B287 cihaz teması: yeni kurulum koyu cihazda koyu; kayıtlı açık tema korunur; Ayarlar düğmesi', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.goto('/#/settings');
+  await expect(page.locator('[data-k="theme"][data-v=\'"system"\']')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-k="theme"][data-v=\'"light"\']').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).toHaveAttribute('data-boot-theme', 'light');
+  await page.locator('[data-k="theme"][data-v=\'"system"\']').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+// B289: Günlük'te günün en düşük kalan besinleri ve onları içeren besinler; öneriye dokununca besin Keşfet'te açılır
+test('B289 Günlük "Bugün neyim eksik?": kayıt varken görünür, öneri besini açar; boş günde yok', async ({ page }) => {
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/#/diary');
+  await expect(page.locator('.diary-gaps')).toHaveCount(0);
+  await page.goto('/#/food/muz');
+  await page.locator('[data-action="ex-add-day"]').click();
+  await page.goto('/#/diary');
+  const gaps = page.locator('.diary-gaps');
+  await expect(gaps.locator('summary')).toHaveText('Bugün neyim eksik?');
+  await gaps.locator('summary').click();
+  await expect(gaps.locator('.gaps li')).toHaveCount(3);
+  const first = gaps.locator('[data-action="gap-open"]').first();
+  const id = await first.getAttribute('data-id');
+  await first.click();
+  await expect(page).toHaveURL(new RegExp(`#/food/${id}`));
+  await expect(page.locator('#food-title')).toBeVisible();
+  expect(errors).toEqual([]);
+});

@@ -1630,3 +1630,15 @@
 
 - Gönen Baldo, Osmancık, tam buğdaylı bazlama, Kayseri mantısı, sade poğaça ve margarita pizza. Kaynak etiketlerine göre altı yeni biçim ve 51 besin değeri. Önceki 1.096 biçimin verisi birebir eşleşti.
 - 382 birim testi, kaynak bildirimleri, PWA ve paket bütçesi geçti. Seçili mantı ve Osmancık biçimlerinin kartı ile ayrıntısı normal Keşfet akışında doğrulandı.
+
+## B286–B289 · 2026-12-05 · CI onarımı, cihaz teması, Ayarlar başlığı, "Bugün neyim eksik?"; 1.1.2-beta.91
+
+- Başlangıç (main 3fa8744, beta.90): CI B283'ten beri kırmızı; yerelde `diet.spec.mjs` 8 test düşüyor (460/468). Kök neden: B283 Kategoriler/Filtreler'i tek panele indirdi; beslenme filtresi notu ve "filtreleri temizle" düğmesi kapalı Filtreler panelinin içinde kalıyordu. Filtre yüzünden boşalan koleksiyonda kullanıcı temizleme düğmesine ulaşamıyordu.
+- B286: `renderDietNote` not + "Beslenme filtrelerini temizle" düğmesini panelin dışına, sonuçların üstüne taşır (filtre etkinken hep görünür). Testler değiştirilmedi; 8 test geçti.
+- B287: varsayılan tema `system` (DEC-20261205-varsayilan-tema; B141'in sabit açık varsayılanının yerini alır). Kayıtlı tema korunur. Tema kartına seçili durumu gösteren "Cihaz teması (açık/koyu)" düğmesi (listenin sonunda; mevcut testler sıraya güveniyor); Görünüm kartındaki durumsuz eski "Sistem teması" düğmesi kaldırıldı. `index.html` açılışı kayıtlı temaya göre boyar (koyu cihazda kayıtlı açık temada parlama yok).
+- B288: Ayarlar'a `h1`; arama kutularında tarayıcının kendi × işareti gizlendi ("Temizle" düğmesi yanında). Boş sonuçtaki "Aramayı temizle" B283 testiyle korunan davranış; kaldırma denemesi geri alındı.
+- B289: Günlük'te "Bugün neyim eksik?" açılır bölümü: tarifteki `recipeGaps` hesabı günün toplamına uygulanır (en düşük 3 bileşen + 100 g'da en çok veren besinler; beslenme filtresi ve B12/D notları aynı). Kayıtsız günde görünmez.
+- Yanlış alarm: 24 px'ten küçük sayılan 29 denetim kapalı `details` içindeymiş (görünmüyor).
+- Ertelenen: Ayarlar kartlarını açılır-kapanır yapmak (çok sayıda test açık kartlara güveniyor; ayrı Forge), 110 diyet sınıfı bilinmeyen besin (içerik kaynağı gerekir), iyot/ALA veri turu.
+- Test: `ux-flow.spec.mjs` B287 ve B289; `settings.test.mjs` varsayılan tema.
+- Kanıt: `npm test` 382/382; build + build:single; bütçe ilk yük 484 / 580 KB; B286–B288 Playwright Chromium tam koşu 469/469; B289 ve sürüm yükseltme sonrası tam koşu 471/471.

@@ -15,3 +15,7 @@ Kabul edildi. Keşfet aramayla açılır. Kuru meyve, yapraklılar, kökler ve s
 ## DEC-20261123-forge-zamanlamasi
 
 Kabul edildi. Kullanıcının isteğiyle zamanlanmış Forge kapalıdır. Forge açık isteğin kapsamıyla ve etkin oturumda yürür. [Durum kaydı](../project_state/CURRENT_STATE.json)
+
+## DEC-20261205-varsayilan-tema
+
+Kabul edildi. Yeni kurulum cihazın açık/koyu tercihini izler (`theme: 'system'`); B141'deki sabit açık varsayılanın yerini alır. Gerekçe: koyu tema kullanan cihazda açılış ekranı koyu, uygulama açık geliyordu. Kayıtlı tema seçimi (açık dahil) değişmez; Ayarlar'da "Cihaz teması" düğmesi vardır. Kaan 5 Aralık 2026 planında onayladı. [Ayarlar](../src/settings.js)

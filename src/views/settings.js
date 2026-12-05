@@ -23,6 +23,7 @@ export function renderSettings() {
   const tog = (k, label, help = '') => `<label class="toggle"><input type="checkbox" data-setbool="${k}" ${s[k] ? 'checked' : ''}><span class="sw"></span><span>${label}${help ? ` <span class="help" title="${esc(help)}">?</span>` : ''}</span></label>`;
   const step = (k, label, min, max, st, unit) => settingSlider(k, s[k], min, max, st, unit);
   return withSettingsToc(`<div class="settings">
+    <h1 class="settings-title">${tr('ayarlar')}</h1>
     <div class="settings-search"><label class="field"><span>🔎 ${L("Ayarlarda ara")}</span><input id="settings-q" type="search" value="${esc(S.settingsQ)}" placeholder="${L("ör. yazı, tema, Aion, yedek")}" autocomplete="off"></label>
       <p class="hint" id="settings-none" role="status" hidden>${L("Bu aramaya uyan ayar yok.")}</p></div>
     <section class="card lang-card" aria-label="${tr('language')}"><h2>🌐 ${tr('language')}</h2>
@@ -45,7 +46,7 @@ export function renderSettings() {
       <button class="btn" data-action="preset" data-p="cute">${tr('pastelPreset')}</button>
       <button class="btn ghost" data-action="preset" data-p="reset">${L("Varsayılana dön")}</button></div></section>
 
-    <section class="card"><h2>${tr('themes')}</h2><button class="btn ghost" data-action="reset-group" data-group="appearance">${tr('resetTheme')}</button><div class="themes">${THEMES.map((t) => `<button class="theme ${s.theme === t.id ? 'on' : ''}" data-action="set" data-k="theme" data-v='"${t.id}"' style="--tbg:${t.bg};--tfg:${t.fg};--tac:${t.ac}"><span class="tprev"><i></i><b>Aa</b></span>${tr('theme_' + t.id)}</button>`).join('')}</div>
+    <section class="card"><h2>${tr('themes')}</h2><button class="btn ghost" data-action="reset-group" data-group="appearance">${tr('resetTheme')}</button><div class="themes">${THEMES.map((t) => `<button class="theme ${s.theme === t.id ? 'on' : ''}" data-action="set" data-k="theme" data-v='"${t.id}"' style="--tbg:${t.bg};--tfg:${t.fg};--tac:${t.ac}"><span class="tprev"><i></i><b>Aa</b></span>${tr('theme_' + t.id)}</button>`).join('')}<button class="theme ${s.theme === 'system' ? 'on' : ''}" data-action="set" data-k="theme" data-v='"system"' aria-pressed="${s.theme === 'system'}" style="--tbg:#f7f4ec;--tfg:#29372a;--tac:#475c35"><span class="tprev tprev-system"><i></i><b>Aa</b></span>${L("Cihaz teması (açık/koyu)")}</button></div>
       <h3>${tr('color_accent')}</h3><div class="swatches">${ACCENTS.map((a) => `<button class="sw-btn ${s.accent === a ? 'on' : ''}" data-action="set" data-k="accent" data-v='"${a}"' style="${a === 'auto' ? '' : `--sw:${a}`}" aria-label="${a === 'auto' ? tr('themeColor') : a}">${a === 'auto' ? tr('themes') : ''}</button>`).join('')}</div></section>
 
     <section class="card"><h2>${tr('fontTitle')}</h2><button class="btn ghost" data-action="reset-group" data-group="reading">${tr('resetReading')}</button><div class="fonts">${FONTS.map((f) => `<button class="fontbtn ${s.font === f.id ? 'on' : ''}" data-action="font" data-v="${f.id}" style="font-family:${esc(fontStack(f.id))}"><b>${f.id === 'system' ? tr('systemFont') : esc(f.name)}</b><span>${tr('fontSample')}</span><small>${tr('font_' + f.id)}</small></button>`).join('')}</div>

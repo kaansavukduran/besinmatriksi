@@ -1,7 +1,8 @@
 # Güncel durum
 
-4 Aralık 2026 · `kaansavukduran/besinmatriksi` · `main`.
+5 Aralık 2026 · `kaansavukduran/besinmatriksi` · `main`.
 
+- B286–B289 ve `1.1.2-beta.91` CI'ı kıran filtre notu/temizleme erişimini onarır, yeni kurulumda cihaz temasını izler, Ayarlar'a başlık ve Günlük'e "Bugün neyim eksik?" ekler.
 - B285 ve `1.1.2-beta.90` 923 besin ve 1.102 biçim. Baldo ve Osmancık pirinci, bazlama, dondurulmuş mantı, poğaça ve pizza ürün etiketleri eklendi.
 - B284 ve `1.1.2-beta.89` 917 besin ve 1.096 biçim. Balık ve yumurta için Ciqual, üç amino asit profili için MEXT ve altı ürün etiketi eklendi. Beş biçim yalnız hacim verisi içerir.
 - B283 ve `1.1.2-beta.88` arama filtrelerini tek panelde tutar, odağı aramaya döndürür ve mobilde etkin tarifi öne alır.

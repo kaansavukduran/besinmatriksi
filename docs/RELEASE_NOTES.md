@@ -1,4 +1,11 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 90
+# 🫐 Besin Matriksi 1.1.2 Beta 91
+
+- **Bugün neyim eksik?** Günlük'te günün toplamına göre referansın en altında kalan besin öğeleri ve onları 100 g'da en çok içeren besinler. Öneriye dokununca besin Keşfet'te açılır; beslenme filtren önerilere de uygulanır.
+- **Cihaz teması.** Yeni kurulum cihazın açık/koyu tercihini izler ve açılışta parlama olmaz. Kayıtlı tema seçimin değişmez. Ayarlar'daki Tema kartında "Cihaz teması" düğmesi var.
+- **Filtre notu hep görünür.** Beslenme filtresi açıkken "sonuçlar daraltıldı" notu ve "Beslenme filtrelerini temizle" düğmesi artık sonuçların üstünde durur; Filtreler paneli kapalıyken de erişilir.
+- Ayarlar ekranına ana başlık eklendi; arama kutusunda aynı işi yapan ikinci × işareti kaldırıldı.
+
+## Beta 90
 
 - Baldo ve Osmancık pirinci, tam buğdaylı bazlama, dondurulmuş Kayseri mantısı, sade poğaça ve margarita pizza eklendi. Ürün etiketi ve satış biçimi besin ayrıntısında görünüyor.
 

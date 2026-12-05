@@ -3,7 +3,7 @@ import { S } from '../state.js';
 import { FOODS, META, CATEGORIES, NAV_CATEGORIES, ANIMAL_CATS, resolve, refKey, search, foodName, formName, categoryName, eligibleFood, eligibleRef, visibleFoods, customFoods, extLoaded, extFoods, extGroups, extMeta, extAnimalGroup } from '../data.js';
 import { browseCategoryContains, catalogGroup, catalogSections, categoryContains, DRINK_GROUPS, juiceListing } from '../catalog-tree.js';
 import { dietActive } from '../diet.js';
-import { renderDietFilter } from '../diet-view.js';
+import { renderDietFilter, renderDietNote } from '../diet-view.js';
 import { collectionRefs, collectionTree, hasRef } from '../collections.js';
 import { similarFoods } from '../similar.js';
 import { renderMatrix } from '../matrix.js';
@@ -108,7 +108,8 @@ export function browseControls(prefix, cat, { catsOpen, filtersOpen } = {}) {
     ${picker ? '' : `<button type="button" class="browse-multi" data-action="multi-toggle" aria-pressed="${S.multi}">${L("Çoklu seç")}</button>`}
   </div>
   <nav id="${prefix}-categories" class="cats browse-categories${picker ? ' pk-cats-nav' : ''}${S.settings.catGrid && !picker ? ' cats-grid' : ''}" aria-label="${L("Kategoriler")}" ${catsOpen ? '' : 'hidden'}>${categoryNav(prefix, cat)}</nav>
-  <div id="${prefix}-filters" class="browse-filters" ${filtersOpen ? '' : 'hidden'}>${renderDietFilter(S.settings, prefix, S.dietOpen[prefix])}${picker ? '' : sortBar()}</div>`;
+  <div id="${prefix}-filters" class="browse-filters" ${filtersOpen ? '' : 'hidden'}>${renderDietFilter(S.settings, prefix, S.dietOpen[prefix])}${picker ? '' : sortBar()}</div>
+  ${renderDietNote(S.settings)}`;
 }
 
 export function refButton(ref, prefix, colId, index = -1, count = 0) {
