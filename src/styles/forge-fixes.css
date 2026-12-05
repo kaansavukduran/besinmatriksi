@@ -357,7 +357,8 @@ table.cmp thead th:first-child { position: sticky; left: 0; z-index: 2; backgrou
 .browse-filters ~ .diet-note { margin: .5rem 0 0; }
 .diet-note + .diet-reset { justify-self: start; font-size: .8rem; text-align: left; margin-top: .15rem; }
 
-/* B288: Ayarlar'ın ana başlığı (diğer ekranlarla aynı hiyerarşi) */
+/* B288: Ayarlar'ın ana başlığı (diğer ekranlarla aynı hiyerarşi). B290: başlık, tüm sütunlara yayılan arama bloğunun içindedir;
+   sütun akışında yayılan öğeden önce duran ayrı bir başlık WebKit'te sonraki kartları gizliyordu (CI Safari/iPhone/iPad B064). */
 .settings-title { margin: 0 0 .75rem; font-size: clamp(1.5rem, 4vw, 2.15rem); }
 /* B288: arama kutusunun yanında "Temizle" düğmesi olduğundan tarayıcının kendi × işareti gizlenir (aynı işi yapan iki denetim) */
 #q::-webkit-search-cancel-button, #pq::-webkit-search-cancel-button { display: none; }

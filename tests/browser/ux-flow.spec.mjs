@@ -78,3 +78,14 @@ test('B289 Günlük "Bugün neyim eksik?": kayıt varken görünür, öneri besi
   await expect(page.locator('#food-title')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+// B290: Ayarlar çok sütunlu düzeninde ilk öğe, tüm sütunlara yayılan arama bloğu olmalı (başlık onun içinde);
+// önüne ayrı öğe konunca WebKit sonraki kartları gizliyordu
+test('B290 Ayarlar: ilk öğe arama bloğu, başlık içinde; arama sırasında başlık görünür kalır', async ({ page }) => {
+  await page.goto('/#/settings');
+  expect(await page.evaluate(() => document.querySelector('.settings').firstElementChild.className)).toContain('settings-search');
+  await expect(page.locator('.settings-search h1')).toHaveText('Ayarlar');
+  await page.locator('#settings-q').fill('aion');
+  await expect(page.locator('.settings-search h1')).toBeVisible();
+  await expect(page.locator('.aion-settings')).toBeVisible();
+});

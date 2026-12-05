@@ -1642,3 +1642,11 @@
 - Ertelenen: Ayarlar kartlarını açılır-kapanır yapmak (çok sayıda test açık kartlara güveniyor; ayrı Forge), 110 diyet sınıfı bilinmeyen besin (içerik kaynağı gerekir), iyot/ALA veri turu.
 - Test: `ux-flow.spec.mjs` B287 ve B289; `settings.test.mjs` varsayılan tema.
 - Kanıt: `npm test` 382/382; build + build:single; bütçe ilk yük 484 / 580 KB; B286–B288 Playwright Chromium tam koşu 469/469; B289 ve sürüm yükseltme sonrası tam koşu 471/471.
+
+## B290 · 2026-12-05 · WebKit Ayarlar araması regresyonu; 1.1.2-beta.92
+
+- beta.91 doğrulama: release.yml 47535612500 başarılı, `v1.1.2-beta.91` 23 varlık; Pages ve Chromium "test" işi yeşil (471 geçti). "Tarayıcı uyumu" kırmızı: `app.spec.mjs:570` (B064) Safari, iPhone, iPad'de; Ayarlar'da arama sonrası eşleşen Aion kartı gizli.
+- Kök neden (B288 regresyonu): `.settings` çok sütunlu (`columns`) ve ilk çocuğu `column-span: all` arama bloğuydu. Eklenen `h1` yayılan öğeden önce sütun akışına girdi; arama sırasında gizlenince WebKit sonraki kartları yerleştirmedi. Chromium ve Firefox etkilenmiyor; WebKit yerelde yok (BLOCKED_ENVIRONMENT), kanıt CI.
+- Düzeltme: `h1` arama bloğunun içine alındı (ilk çocuk eskisi gibi; arama sırasında başlık görünür kalır).
+- Test: `ux-flow.spec.mjs` B290 (ilk çocuk arama bloğu, başlık içinde, arama sırasında başlık ve eşleşen kart görünür).
+- Kanıt: `npm test` 382/382; build + build:single; Playwright Chromium tam koşu 473/473; masaüstü ve telefon ekran görüntüsü. WebKit doğrulaması push sonrası CI'da. macOS/iOS paketleri WebKit kullandığından beta.92 yeniden yayınlanır.

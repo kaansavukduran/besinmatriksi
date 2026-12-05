@@ -1,4 +1,8 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 91
+# 🫐 Besin Matriksi 1.1.2 Beta 92
+
+- **Düzeltme (Safari, iPhone, iPad, macOS):** Ayarlar'da arama yapınca eşleşen kartlar da kayboluyordu. Beta 91'de eklenen başlığın sütun düzenindeki yeri düzeltildi.
+
+## Beta 91
 
 - **Bugün neyim eksik?** Günlük'te günün toplamına göre referansın en altında kalan besin öğeleri ve onları 100 g'da en çok içeren besinler. Öneriye dokununca besin Keşfet'te açılır; beslenme filtren önerilere de uygulanır.
 - **Cihaz teması.** Yeni kurulum cihazın açık/koyu tercihini izler ve açılışta parlama olmaz. Kayıtlı tema seçimin değişmez. Ayarlar'daki Tema kartında "Cihaz teması" düğmesi var.
