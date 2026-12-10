@@ -654,6 +654,7 @@ export const UI_EN = {
  "{n} malzemeli tarif oluşturuldu": "Recipe created with {n} ingredients",
  "{n} besin 1 kg sınırında kesildi": "{n} foods capped at 1 kg",
  "Ayarlarda ara": "Search settings",
+ "Bağlantıdaki besin bulunamadı; “{q}” aranıyor.": "The linked food was not found; searching for “{q}”.",
  "Aç: {t}": "Expand: {t}",
  "Daralt: {t}": "Collapse: {t}",
  "Tüm bölümleri daralt": "Collapse all sections",

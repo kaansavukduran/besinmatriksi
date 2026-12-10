@@ -2,6 +2,7 @@
 
 5 Aralık 2026 · `kaansavukduran/besinmatriksi` · `main`.
 
+- B295 ve `1.1.2-beta.95` bilinmeyen `#/food/<id>` bağlantısını Keşfet aramasına çevirir (`missingFoodQuery`). B296 veri denetimi: depodaki CoFID alt kümesi iyot için tükendi, ALA verisi yok; yeni değer eklenmedi.
 - B294 ve `1.1.2-beta.94` Ayar kartlarını daraltılabilir yapar (cihazda saklanan `bm.settingsFold.v1`; varsayılan hepsi açık, arama ve bölüm düğmesi içeriği gösterir). Hepsi daraltılınca telefonda 1.917 px.
 - B291–B292 ve `1.1.2-beta.93` Ayarlar kaydırıcılarını iki satıra, kısayolları ızgaraya indirir (telefonda 10.779 → 10.371 px) ve FNDDS girdisi tamamen bitkisel 9 tarif ile tek bileşenli 5 kaydı vegan filtresine alır (diyet sınıfı bilinmeyen 226 → 212; hayvansal olmayan 110 → 96).
 - B290 ve `1.1.2-beta.92` Ayarlar aramasının WebKit'te kartları gizlemesini düzeltir.

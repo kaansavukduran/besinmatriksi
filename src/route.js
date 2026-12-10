@@ -25,3 +25,13 @@ export function parseRoute(hash, knownFood = () => true) {
   if (parts[0] in ROUTE_TABS) return { tab: ROUTE_TABS[parts[0]], sel: null };
   return { tab: 'kesfet', sel: null };
 }
+
+// B295: katalogda olmayan besin bağlantısı (ör. eski veya elle yazılmış #/food/mercimek) aramaya dönüşür; '' → besin bağlantısı değil veya biliniyor
+export function missingFoodQuery(hash, knownFood = () => true) {
+  const r = parseRoute(hash, knownFood);
+  if (r.sel) return '';
+  const m = /^#?\/?food\/([^/]+)/.exec(String(hash || ''));
+  if (!m) return '';
+  let id = m[1]; try { id = decodeURIComponent(id); } catch {}
+  return id.replace(/[_\-+.]+/g, ' ').replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+}

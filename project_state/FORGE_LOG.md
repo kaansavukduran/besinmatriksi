@@ -1668,3 +1668,9 @@
 - Yerinde daraltma (yeniden çizim yok, odak düğmede); bölüm düğmesi kapalı kartı açar; arama sırasında `.settings.searching` daraltmayı yok sayar.
 - Ölçüm (390 px telefon): hepsi açık 10.423 px, hepsi daraltılmış 1.917 px.
 - Test: `settings-fold.test.mjs`; `ux-flow.spec.mjs` B294. Kanıt: `npm test` 386/386; build + build:single; Playwright Chromium masaüstü + telefon 477 geçti, 1 atlandı.
+
+## B295–B296 · 2026-12-10 · Bilinmeyen besin bağlantısı; iyot/ALA veri denetimi; 1.1.2-beta.95
+
+- B295: `route.js` `missingFoodQuery(hash, knownFood)`; `applyRoute` katalogda olmayan besin bağlantısında adı (alt çizgi → boşluk, harf/rakam dışı atılır, en çok 60 karakter) Keşfet aramasına koyar ve bildirim gösterir. `parseRoute` sözleşmesi değişmedi (B205 testleri aynen geçer).
+- B296 (veri değişikliği yok): 793 bitkisel biçimin 619'unda iyot, yağı 0,5 g üstü 423 biçimde ALA eksik. Yerel `CoFID_2021_SUBSET` yağ asidi içermez (ALA mümkün değil). İyot için 1.395 sayısal CoFID kaydı ad + hazırlama + su ±5 g + protein ±%25/±1 g kuralıyla tarandı; yaygın besinlerin çoğu zaten iyotlu. Kalan adaylar kuralı geçmedi: roka (protein 2,58/3,6), makarna (genel haşlanmış makarna 11-1129 ve spagetti Tr; yalnız fusilli 4 µg, genelleme yanıltıcı), nori/wakame (bizdeki taze, CoFID kurutulmuş), mercimek kuru (CoFID N). Sonraki iyot turu yeni açık lisanslı kaynak gerektirir (ör. Ciqual tam tablosu, Frida tam tablosu).
+- Test: `route.test.mjs` B295; `ux-flow.spec.mjs` B295. Kanıt: `npm test` 387/387; build + build:single; Playwright Chromium tam koşu 478 geçti, 1 atlandı, 1 kararsız (`b252-ux.spec.mjs:78` telefon; tek başına 3/3 geçti, değişen kodla ilgisiz).

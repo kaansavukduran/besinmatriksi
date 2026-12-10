@@ -1,4 +1,8 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 94
+# 🫐 Besin Matriksi 1.1.2 Beta 95
+
+- **Bulunamayan besin bağlantısı aramaya dönüşür.** Eski ya da elle yazılmış bir bağlantı (ör. `#/food/mercimek`) artık sessizce ana sayfaya düşmez; ad Keşfet aramasına konur ve "Bağlantıdaki besin bulunamadı" bildirimi görünür.
+
+## Beta 94
 
 - **Ayar bölümleri daraltılabilir.** Her kartın sağ üstündeki düğme bölümü daraltır veya açar; "Tüm bölümleri daralt" tek dokunuşla sayfayı başlıklara indirir (telefonda yaklaşık 10.400 px yerine 1.900 px). Tercih yalnız bu cihazda saklanır. Arama daraltılmış bölümlerin içinde de bulur, bölüm düğmesi hedef kartı açar.
 

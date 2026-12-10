@@ -35,7 +35,7 @@ import { similarFoods } from './similar.js';
 import { FOOD_ICONS } from './food-icons.js';
 import { foodArt } from './food-art.js';
 import { morphHtml } from './morph.js';
-import { routeOf, parseRoute } from './route.js';
+import { routeOf, parseRoute, missingFoodQuery } from './route.js';
 import { loadFolded, saveFolded, toggleFolded } from './settings-fold.js';
 import { withSettingsToc } from './settings-toc.js';
 import { compareChart, compareAminoChart } from './compare-chart.js';
@@ -377,8 +377,11 @@ function quickKeys(e) {
 // B205: adres çubuğu durumu izler (Geri/İleri, paylaşılabilir besin bağlantısı)
 let routeReady = false;
 function applyRoute(hash) {
-  const r = parseRoute(hash, (id, f) => !!FOODS.find((x) => x.id === id)?.forms[f]);
+  const known = (id, f) => !!FOODS.find((x) => x.id === id)?.forms[f];
+  const r = parseRoute(hash, known);
   S.tab = r.tab;
+  const missing = missingFoodQuery(hash, known);
+  if (missing) { S.q = missing; S.cat = null; S.extGroup = null; S.extPage = 0; setTimeout(() => toast(L("Bağlantıdaki besin bulunamadı; “{q}” aranıyor.", { q: missing })), 0); }
   if (r.tab === 'kesfet') {
     const same = r.sel && S.sel && refKey(r.sel) === refKey(S.sel);
     S.sel = r.sel;

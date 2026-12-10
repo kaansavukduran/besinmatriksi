@@ -138,3 +138,17 @@ test('B294 Ayar kartları daralt/aç, tümünü daralt, kalıcılık, arama ve b
   await expect(page.locator('.settings .card.folded')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+// B295: bilinmeyen besin bağlantısı sessizce kaybolmaz; ad aramaya konur ve bildirilir
+test('B295 bilinmeyen besin bağlantısı aramaya dönüşür', async ({ page }) => {
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/#/food/mercimek');
+  await expect(page.locator('#q')).toHaveValue('mercimek');
+  await expect(page.locator('.toast')).toContainText('mercimek');
+  await expect(page.locator('#foodlist [data-id="kirmizi_mercimek"]')).toBeVisible();
+  await page.locator('#foodlist [data-id="kirmizi_mercimek"]').click();
+  await expect(page).toHaveURL(/#\/food\/kirmizi_mercimek$/);
+  await page.goto('/#/food/nohut');
+  await expect(page.locator('#food-title')).toContainText('Nohut');
+  expect(errors).toEqual([]);
+});
