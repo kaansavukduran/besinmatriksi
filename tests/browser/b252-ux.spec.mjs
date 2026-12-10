@@ -79,16 +79,20 @@ test('B253 masaüstünde kaydırılmış listeden besin seçince başlık görü
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
+  const foods = page.locator('#foodlist [data-action="ex-pick"]');
+  // B296: liste parça parça çizilir; kaydırmadan önce ilk parçanın gelmesini bekle (yarış: telefonda ara sıra boş bölge)
+  await expect(foods.first()).toBeVisible();
+  await expect.poll(() => foods.count()).toBeGreaterThan(20);
   await page.evaluate(() => window.scrollTo(0, 700));
   const beforeY = await page.evaluate(() => window.scrollY);
   expect(beforeY).toBeGreaterThanOrEqual(500);
 
-  const foods = page.locator('#foodlist [data-action="ex-pick"]');
-  const index = await foods.evaluateAll(items => items.findIndex(item => {
+  const visibleIndex = () => foods.evaluateAll(items => items.findIndex(item => {
     const y = item.getBoundingClientRect().top;
     return y > 130 && y < 450;
   }));
-  expect(index).toBeGreaterThanOrEqual(0);
+  await expect.poll(visibleIndex).toBeGreaterThanOrEqual(0);
+  const index = await visibleIndex();
   await foods.nth(index).click();
   const headBox = await page.locator('.detail .dhead').boundingBox();
   expect(headBox).not.toBeNull();

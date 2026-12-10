@@ -6,7 +6,7 @@
   "last_forge_at": "2026-12-10",
   "last_completed_forge": "B296",
   "active_forge": null,
-  "next_recommended_forge": "beta.95 CI tarayıcı uyumu; iyot/ALA için yeni açık lisanslı kaynak (Ciqual/Frida tam tablo) gerekli; diyet sınıfı bilinmeyen 96 besin (etiket içerik listeleri); b252-ux:78 telefon kararsızlığı",
+  "next_recommended_forge": "beta.95 CI tarayıcı uyumu; iyot/ALA için yeni açık lisanslı kaynak (Ciqual/Frida tam tablo) gerekli; diyet sınıfı bilinmeyen 96 besin (etiket içerik listeleri)",
   "branch": "main",
   "pull_request": null,
   "validated_code_commit": "93f064c03c61b054e62508299f0ef6d671663ba9",
