@@ -4,10 +4,12 @@ export const GAP_EXCLUDE = new Set(['energy', 'energy_kj', 'carb_avail', 'sugars
 // B12 doğal bitkisel besinlerde güvenilir değildir; yalnız hayvansal ya da B12 eklenmiş (zenginleştirilmiş) bitkisel ürünler önerilir.
 // D vitamininde UV ışığına maruz mantarlar ve zenginleştirilmiş bitkisel içecekler geçerli kaynaklardır.
 export const NO_PLANT_SOURCE = new Set(['b12']);
-export const FORTIFIED_OR_MUSHROOM_NOTE = new Set(['b12', 'vitd']);
+export const FORTIFIED_OR_MUSHROOM_NOTE = new Set(['b12', 'vitd', 'iodine']);
 
 // Baharat ve taze otlar 100 g'da yüksek görünür ama bu miktarda yenmez; öneriye alınmaz.
 export const GAP_SKIP_CATS = new Set(['baharat', 'taze_ot']);
+// B297: tuz gram düzeyinde kullanılır; 100 g'a göre sıralamada iyot/sodyum için yanıltıcı biçimde öne çıkar (iyot notu iyotlu tuzu ayrıca anar).
+export const GAP_SKIP_IDS = new Set(['tuz']);
 
 const FORTIFIED_RE = /\b(eklenmiş|zenginleştirilmiş|fortified|added|b12|nutritional yeast|besin mayası)\b/i;
 const PLANT_DAIRY_RE = /\b(süt|sütü|milk|soymilk|yoğurt|yoğurdu|yogurt)\b/i;
@@ -47,7 +49,7 @@ export function recipeGaps(r, nutrients, foods, refFor, { count = 3, perGap = 3 
     const noPlant = NO_PLANT_SOURCE.has(g.n.key);
     const sourceNote = FORTIFIED_OR_MUSHROOM_NOTE.has(g.n.key) ? g.n.key : null;
     const best = foods
-      .filter((f) => !GAP_SKIP_CATS.has(f.cat))
+      .filter((f) => !GAP_SKIP_CATS.has(f.cat) && !GAP_SKIP_IDS.has(f.id))
       .map((f) => {
         let pick = null;
         for (let fi = 0; fi < (f.forms || []).length; fi++) {

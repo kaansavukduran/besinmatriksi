@@ -144,7 +144,9 @@ export function renderRecipeGaps(r, daily = false) {
     ? `<p class="hint">${L("Doğal bitkisel besinlerde güvenilir B12 kaynağı yoktur; zenginleştirilmiş ürünler veya takviye değerlendirilir.")}</p>`
     : g.sourceNote === 'vitd'
       ? `<p class="hint">${L("D vitamini için UV ışığına maruz kalmış mantarlar, zenginleştirilmiş ürünler veya takviye değerlendirilir.")}</p>`
-      : '';
+      : g.sourceNote === 'iodine'
+        ? `<p class="hint">${L("Bitkisel beslenmede iyot için iyotlu tuz (az miktarda) veya takviye değerlendirilir. Deniz yosunlarında iyot çok değişkendir ve aşırı yüksek olabilir.")}</p>`
+        : '';
   const rows = gaps.map((g) => `<li><div class="gap-h"><b>${esc(nutrientLabel(g.n))}</b> <span class="muted">${pctText(fmtNum(g.pct, 'low'))}${g.partial ? ' · ' + L("kısmi veri, gerçek değer daha yüksek olabilir") : ''}</span></div>
     ${noteFor(g)}
     ${!g.foods.length ? '' : `<div class="presets">${g.foods.map((x) => `<button class="pchip" data-action="gap-open" data-id="${esc(x.f.id)}" data-f="${x.fi ?? 0}">${esc(foodName(x.f))}${x.f.forms.length > 1 && x.fm?.label ? ` <span class="muted">(${esc(formName(x.fm.label))})</span>` : ''} <span class="muted">${fmtNum(x.v, 'low')} ${esc(g.n.unit)}/100 g</span></button>`).join('')}</div>`}</li>`).join('');

@@ -398,7 +398,7 @@ export const FOODS = [
   F('maya_ozu', 'Maya özü ezmesi', 'yeast extract spread', 'diger', [['macun', '43406', null]]),
   F('hardal', 'Hardal (hazır, sarı)', 'prepared mustard', 'diger', [['macun', '02046', null]], { allergens: ['hardal'] }),
   F('balzamik', 'Balzamik sirke', 'balsamic vinegar', 'diger', [['icecek', '02069', null]], { allergens: ['sulfit'] }),
-  F('tuz', 'Sofra tuzu', 'table salt', 'diger', [['toz', '02047', null]], { note: 'İyotlu tuzun iyot değeri USDA tablosunda yoktur; etiketten bak.' }),
+  F('tuz', 'Sofra tuzu', 'table salt', 'diger', [['toz', '02047', null]], { note: "İyot değeri USDA FDC Foundation'daki iyotlu sofra tuzu ölçümüdür (FDC 746775). İyotsuz tuzda iyot yoktur; iyotlu tuzda miktar ürüne göre değişir, etiketine bak." }),
 
   // ---------------- Hayvansal (kullanıcı kararı 2026-11-12; ayrı kategoriler, etiketli) ----------------
   F('inek_sutu', 'İnek sütü (tam yağlı)', 'whole cow milk', 'sut', [['icecek', '01211', null, 'Tam yağlı %3,25 (vitamin eklenmemiş)']], { allergens: ['sut'] }),

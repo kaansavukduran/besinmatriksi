@@ -1675,3 +1675,11 @@
 - B296 (veri değişikliği yok): 793 bitkisel biçimin 619'unda iyot, yağı 0,5 g üstü 423 biçimde ALA eksik. Yerel `CoFID_2021_SUBSET` yağ asidi içermez (ALA mümkün değil). İyot için 1.395 sayısal CoFID kaydı ad + hazırlama + su ±5 g + protein ±%25/±1 g kuralıyla tarandı; yaygın besinlerin çoğu zaten iyotlu. Kalan adaylar kuralı geçmedi: roka (protein 2,58/3,6), makarna (genel haşlanmış makarna 11-1129 ve spagetti Tr; yalnız fusilli 4 µg, genelleme yanıltıcı), nori/wakame (bizdeki taze, CoFID kurutulmuş), mercimek kuru (CoFID N). Sonraki iyot turu yeni açık lisanslı kaynak gerektirir (ör. Ciqual tam tablosu, Frida tam tablosu).
 - Test: `route.test.mjs` B295; `ux-flow.spec.mjs` B295. Kanıt: `npm test` 387/387; build + build:single; Playwright Chromium tam koşu 478 geçti, 1 atlandı, 1 kararsız (`b252-ux.spec.mjs:78` telefon; tek başına 3/3 geçti, değişen kodla ilgisiz).
 - B296 ek: `b252-ux.spec.mjs` B253 yarışı giderildi (kaydırmadan önce liste ilk parçasını ve görünür kartı bekler; doğrulanan davranış aynı). 8 tekrar × iki proje 48/48 geçti.
+
+## B297 · 2026-12-10 · İyot açığı önerisi ve sofra tuzu notu; 1.1.2-beta.96
+
+- Taban `96240c2` (beta.95). Dal CI'ı (Test + Tarayıcı uyumu) beta.94 `0c51a20`, beta.95 `7267fb1` ve `96240c2` için başarılı.
+- Bulgu: iyot açığında 100 g'a göre ilk öneri sofra tuzuydu (5.080 µg/100 g; FDC Foundation 746775 "Salt, table, iodized", kaynak etiketi F). Katalog notu ise "İyotlu tuzun iyot değeri USDA tablosunda yoktur" diyordu (eskimiş, değerle çelişkili).
+- `gaps.js`: `GAP_SKIP_IDS` (tuz) baharat/taze ot kuralıyla aynı gerekçeyle 100 g önerisinden çıkar; `FORTIFIED_OR_MUSHROOM_NOTE` iyotu da kapsar. `recipe.js` iyot notu (iyotlu tuz az miktarda veya takviye; yosunda değişken ve aşırı yüksek olabilir). Doz yazılmadı.
+- `data/catalog.mjs` tuz notu düzeltildi; `npm run data` farkı yalnız bu not. İngilizce karşılık `i18n-ui.js`.
+- Test: `gaps.test.mjs` B297 (gerçek katalog); `ux-flow.spec.mjs` B297 (Günlük, üç besin). Kanıt: `npm test` 388/388; build + build:single; Playwright Chromium tam koşu 479 geçti, 1 atlandı (yeni test ilk yazımda var olmayan bildirim balonunu bekliyordu; düzeltildi, 12/12).

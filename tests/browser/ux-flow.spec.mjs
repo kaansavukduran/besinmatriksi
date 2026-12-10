@@ -152,3 +152,18 @@ test('B295 bilinmeyen besin bağlantısı aramaya dönüşür', async ({ page })
   await expect(page.locator('#food-title')).toContainText('Nohut');
   expect(errors).toEqual([]);
 });
+
+// B297: iyot açığında 100 g'a göre tuz önerilmez; iyotlu tuz ve yosun uyarısı not olarak verilir
+test('B297 Günlük iyot açığı: tuz öneri değil, güvenli kaynak notu görünür', async ({ page }) => {
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+  for (const id of ['muz', 'elma', 'nohut']) { await page.goto('/#/food/' + id); await page.locator('[data-action="ex-add-day"]').click(); }
+  await page.goto('/#/diary');
+  const gaps = page.locator('.diary-gaps');
+  await gaps.locator('summary').click();
+  const iodine = gaps.locator('.gaps li').filter({ hasText: /İyot/ });
+  await expect(iodine).toHaveCount(1);
+  await expect(iodine).toContainText('iyotlu tuz');
+  await expect(iodine).toContainText('Deniz yosunlarında');
+  await expect(gaps.locator('[data-action="gap-open"][data-id="tuz"]')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

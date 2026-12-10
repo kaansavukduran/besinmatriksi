@@ -1,4 +1,9 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 95
+# 🫐 Besin Matriksi 1.1.2 Beta 96
+
+- **İyot önerisi düzeltildi.** "Bugün neyim eksik?" ve tarifteki en düşük besinler, iyot için artık "100 g tuz" önermiyor. Bunun yerine bitkisel beslenmede iyotlu tuz (az miktarda) veya takviyenin değerlendirileceği ve deniz yosunlarında iyotun çok değişken, aşırı yüksek olabileceği notu görünür.
+- **Sofra tuzu notu düzeltildi.** İyot değerinin USDA FDC Foundation'daki iyotlu tuz ölçümü olduğu ve iyotsuz tuzda iyot bulunmadığı açıkça yazar (önceki not değerin olmadığını söylüyordu).
+
+## Beta 95
 
 - **Bulunamayan besin bağlantısı aramaya dönüşür.** Eski ya da elle yazılmış bir bağlantı (ör. `#/food/mercimek`) artık sessizce ana sayfaya düşmez; ad Keşfet aramasına konur ve "Bağlantıdaki besin bulunamadı" bildirimi görünür.
 

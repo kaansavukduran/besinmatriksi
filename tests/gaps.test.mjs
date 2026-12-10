@@ -48,3 +48,16 @@ test('B12/D: rastgele bitkisel iz ölçümü B12 sayılmaz; zenginleştirilmiş 
   assert.deepEqual(gVegan.find((x) => x.n.key === 'b12').foods.map((x) => x.f.id), ['soya_sutu_z']);
   assert.deepEqual(gVegan.find((x) => x.n.key === 'vitd').foods.map((x) => x.f.id), ['portobello_uv', 'shiitake', 'soya_sutu_z']);
 });
+
+test('B297 iyot açığında tuz 100 g önerisine girmez; iyot notu eklenir; gerçek katalogda ilk öneri tuz değil', async () => {
+  const fs = await import('node:fs'); const { decodeDB } = await import('../src/foods-codec.js');
+  const db = decodeDB(JSON.parse(fs.readFileSync(new URL('../src/data/foods.json', import.meta.url))));
+  const r = { v: { iodine: 20 }, cov: { iodine: 1 }, n: 1 };
+  const [g] = recipeGaps(r, [{ key: 'iodine', unit: 'µg' }], db.foods, () => ({ value: 150 }), { count: 1, perGap: 5 });
+  assert.equal(g.sourceNote, 'iodine');
+  assert.ok(g.foods.length > 0);
+  assert.ok(g.foods.every((x) => x.f.id !== 'tuz'));
+  const salt = db.foods.find((f) => f.id === 'tuz');
+  assert.match(salt.note, /iyotlu sofra tuzu/); assert.doesNotMatch(salt.note, /tablosunda yoktur/);
+  assert.equal(salt.forms[0].s.iodine, 'F'); // FDC Foundation 746775 "Salt, table, iodized"
+});

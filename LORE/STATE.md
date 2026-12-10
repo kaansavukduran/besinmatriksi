@@ -2,6 +2,7 @@
 
 5 Aralık 2026 · `kaansavukduran/besinmatriksi` · `main`.
 
+- B297 ve `1.1.2-beta.96` açık önerilerinden tuzu çıkarır (`GAP_SKIP_IDS`), iyot için kaynak notu ekler ve sofra tuzu notunu FDC 746775 iyotlu tuz ölçümüyle düzeltir.
 - B295 ve `1.1.2-beta.95` bilinmeyen `#/food/<id>` bağlantısını Keşfet aramasına çevirir (`missingFoodQuery`). B296 veri denetimi: depodaki CoFID alt kümesi iyot için tükendi, ALA verisi yok; yeni değer eklenmedi.
 - B294 ve `1.1.2-beta.94` Ayar kartlarını daraltılabilir yapar (cihazda saklanan `bm.settingsFold.v1`; varsayılan hepsi açık, arama ve bölüm düğmesi içeriği gösterir). Hepsi daraltılınca telefonda 1.917 px.
 - B291–B292 ve `1.1.2-beta.93` Ayarlar kaydırıcılarını iki satıra, kısayolları ızgaraya indirir (telefonda 10.779 → 10.371 px) ve FNDDS girdisi tamamen bitkisel 9 tarif ile tek bileşenli 5 kaydı vegan filtresine alır (diyet sınıfı bilinmeyen 226 → 212; hayvansal olmayan 110 → 96).
