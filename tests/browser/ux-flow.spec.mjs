@@ -109,3 +109,32 @@ test('B291 Ayarlar kaydırıcıları ve kısayollar telefonda sıkı, taşmasız
   await page.locator('[data-action="setting-reset"][data-key="radius"]').click();
   await expect(page.locator('[data-setting-number="radius"]')).toHaveValue('6');
 });
+
+// B294: Ayar kartları daraltılabilir; tercih cihazda kalır; arama ve bölüm düğmesi içeriği gösterir
+test('B294 Ayar kartları daralt/aç, tümünü daralt, kalıcılık, arama ve bölüm düğmesi', async ({ page }) => {
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/#/settings');
+  const height = () => page.evaluate(() => document.documentElement.scrollHeight);
+  const open = await height();
+  const fold = page.locator('#set-4 > .card-fold');
+  await expect(fold).toHaveAttribute('aria-expanded', 'true');
+  await fold.click();
+  await expect(fold).toHaveAttribute('aria-expanded', 'false'); await expect(fold).toBeFocused();
+  await expect(page.locator('#set-4 .themes')).toBeHidden();
+  await page.locator('[data-action="settings-fold-all"]').click();
+  await expect(page.locator('.settings .card.folded')).toHaveCount(await page.locator('.settings .card[id^="set-"]').count());
+  expect(await height()).toBeLessThan(open * 0.5);
+  await page.reload();
+  await expect(page.locator('#set-4')).toHaveClass(/folded/);
+  await page.locator('#settings-q').fill('yedek');
+  await expect(page.locator('[data-action="imp-paste"]')).toBeVisible();
+  await page.locator('#settings-q').fill('');
+  await expect(page.locator('[data-action="imp-paste"]')).toBeHidden();
+  const chip = page.locator('.settings-toc [data-action="settings-jump"][data-id="set-4"]');
+  await chip.click();
+  await expect(page.locator('#set-4')).not.toHaveClass(/folded/); await expect(page.locator('#set-4 h2')).toBeFocused();
+  await page.locator('[data-action="settings-fold-all"]').click(); // bazıları açık → hepsini daralt
+  await page.locator('[data-action="settings-fold-all"]').click(); // hepsi kapalı → hepsini aç
+  await expect(page.locator('.settings .card.folded')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

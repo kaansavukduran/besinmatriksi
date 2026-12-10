@@ -1,4 +1,8 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 93
+# 🫐 Besin Matriksi 1.1.2 Beta 94
+
+- **Ayar bölümleri daraltılabilir.** Her kartın sağ üstündeki düğme bölümü daraltır veya açar; "Tüm bölümleri daralt" tek dokunuşla sayfayı başlıklara indirir (telefonda yaklaşık 10.400 px yerine 1.900 px). Tercih yalnız bu cihazda saklanır. Arama daraltılmış bölümlerin içinde de bulur, bölüm düğmesi hedef kartı açar.
+
+## Beta 93
 
 - **Vegan filtresinde 14 besin daha.** Falafel, tabule, zeytinyağlı sarma, mercimekli pilav, patlıcan ezmesi, zeytinyağlı taze fasulye, ıspanak yemeği, sebzeli suşi ve kombucha için USDA tarif girdileri tek tek okundu; hepsi bitkisel. Kuru maya, sade esmer pirinç patlağı, şekersiz hazır yeşil çay, matcha ve kreatin monohidrat da bitkisel/hayvansal olmayan olarak sınıflandı. Alerjen yokluğu iddia edilmez; et suyu, tereyağı, domuz yağı veya biçimi belirsiz D vitamini içerebilecek tarifler "bilinmiyor" kalır.
 - **Ayarlar telefonda kısaldı.** Kaydırıcılı ayarlar iki satırda (etiket ve sıfırlama üstte, kaydırıcı ve sayı altta); klavye kısayolları iki sütunda. Çok dar ekranda sıfırlama düğmesi alta iner.

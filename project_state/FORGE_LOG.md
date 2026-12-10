@@ -1659,3 +1659,12 @@
 - Test: `diet.test.mjs` B292 (14 bitkisel, girdilerde hayvansal terim yok, 11 şüpheli kayıt bilinmiyor); `ux-flow.spec.mjs` B291 (kaydırıcı ve sayı aynı satırda, sıfırla üstte, taşma yok, telefonda kısayollar yan yana, sayı ve sıfırla çalışır).
 - Kanıt: `npm test` 383/383; build + build:single; Playwright Chromium (masaüstü + telefon) tam koşu 475 geçti, 1 atlandı (yerel Playwright 1.65 tarayıcısı yerine kurulu Chromium 1243 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` ile). WebKit/Firefox yerelde koşmadı (NOT_RUN); CI "Tarayıcı uyumu" işi push sonrası.
 - Sıradaki: Ayar kartlarını açılır-kapanır yapmak; etiket ürünlerinin içerik listesiyle diyet sınıfı (96 kalan); iyot/ALA veri turu.
+
+## B294 · 2026-12-10 · Daraltılabilir Ayar kartları; 1.1.2-beta.94
+
+- Taban `f8f6cf5` (beta.93). Dal CI'ı (Test + Tarayıcı uyumu: Firefox, Safari/WebKit, iPhone, iPad) başarılı: run 47570173722. B291–B292 WebKit'te de doğrulandı.
+- `src/settings-fold.js`: cihazda saklanan daraltma kümesi (`bm.settingsFold.v1`, yalnız `set-N`; bozuk kayıt yok sayılır; yazma hatası false). Ayar dışa aktarımına girmez.
+- `withSettingsToc(html, folded)`: her karta `.card-fold` düğmesi (aria-expanded, "Daralt/Aç: başlık" etiketi) ve "Tüm bölümleri daralt/aç". Varsayılan hepsi açık; açık kartlara dayanan önceki testler değişmedi.
+- Yerinde daraltma (yeniden çizim yok, odak düğmede); bölüm düğmesi kapalı kartı açar; arama sırasında `.settings.searching` daraltmayı yok sayar.
+- Ölçüm (390 px telefon): hepsi açık 10.423 px, hepsi daraltılmış 1.917 px.
+- Test: `settings-fold.test.mjs`; `ux-flow.spec.mjs` B294. Kanıt: `npm test` 386/386; build + build:single; Playwright Chromium masaüstü + telefon 477 geçti, 1 atlandı.

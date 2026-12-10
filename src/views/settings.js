@@ -4,6 +4,7 @@ import { S } from '../state.js';
 import { esc, fmtNum } from '../util.js';
 import { getLanguage, L, t as tr } from '../i18n.js';
 import { withSettingsToc } from '../settings-toc.js';
+import { loadFolded } from '../settings-fold.js';
 import { renderAppearance, settingSlider } from '../appearance.js';
 import { THEMES, ACCENTS } from '../store.js';
 import { FONTS, fontStack } from '../fonts.js';
@@ -22,7 +23,7 @@ export function renderSettings() {
   const opt = (k, v, label) => `<button class="pchip ${s[k] === v ? 'on' : ''}" data-action="set" data-k="${k}" data-v="${esc(JSON.stringify(v))}">${label}</button>`;
   const tog = (k, label, help = '') => `<label class="toggle"><input type="checkbox" data-setbool="${k}" ${s[k] ? 'checked' : ''}><span class="sw"></span><span>${label}${help ? ` <span class="help" title="${esc(help)}">?</span>` : ''}</span></label>`;
   const step = (k, label, min, max, st, unit) => settingSlider(k, s[k], min, max, st, unit);
-  return withSettingsToc(`<div class="settings">
+  return withSettingsToc(`<div class="settings${S.settingsQ ? ' searching' : ''}">
     <div class="settings-search"><h1 class="settings-title">${tr('ayarlar')}</h1><label class="field"><span>🔎 ${L("Ayarlarda ara")}</span><input id="settings-q" type="search" value="${esc(S.settingsQ)}" placeholder="${L("ör. yazı, tema, Aion, yedek")}" autocomplete="off"></label>
       <p class="hint" id="settings-none" role="status" hidden>${L("Bu aramaya uyan ayar yok.")}</p></div>
     <section class="card lang-card" aria-label="${tr('language')}"><h2>🌐 ${tr('language')}</h2>
@@ -142,7 +143,7 @@ export function renderSettings() {
       <button class="btn" data-action="open-file" data-id="imp-file">${L("Dosyadan içe aktar")}</button><input type="file" accept="application/json,.json" id="imp-file" hidden>
       <button class="btn" data-action="imp-paste">${L("Yapıştırarak içe aktar")}</button></div>
     </section>
-  </div>`);
+  </div>`, loadFolded());
 }
 
 export function renderAbout() {

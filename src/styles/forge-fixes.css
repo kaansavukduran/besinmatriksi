@@ -367,3 +367,13 @@ table.cmp thead th:first-child { position: sticky; left: 0; z-index: 2; backgrou
 .diary-gaps { margin-top: .75rem; }
 .diary-gaps > summary { min-height: var(--tap); padding: .35rem 0; font-weight: 700; cursor: pointer; }
 .diary-gaps .recipe-gaps { margin-top: .5rem; }
+
+/* B294: daraltılabilir Ayar kartları. Daraltılmış kartta yalnız başlık; aramada içerik yine görünür. */
+.settings > .card[id^="set-"] { position: relative; }
+.settings > .card[id^="set-"] > h2 { padding-inline-end: calc(var(--tap) + .5rem); }
+.card-fold { position: absolute; inset-block-start: var(--pad, 14px); inset-inline-end: var(--pad, 14px); min-width: var(--tap); min-height: var(--tap); display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: calc(var(--radius) * .8); background: var(--card); color: var(--fg); font-size: 1.1rem; cursor: pointer; }
+.card-fold:hover { background: var(--card2); }
+.settings:not(.searching) > .card.folded > :not(h2):not(.card-fold) { display: none !important; }
+.settings:not(.searching) > .card.folded > h2 { margin-block-end: 0; }
+.settings-fold-all { margin-top: 8px; }
+@media print { .card-fold, .settings-fold-all { display: none; } }

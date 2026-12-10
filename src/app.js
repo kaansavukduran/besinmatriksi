@@ -36,6 +36,7 @@ import { FOOD_ICONS } from './food-icons.js';
 import { foodArt } from './food-art.js';
 import { morphHtml } from './morph.js';
 import { routeOf, parseRoute } from './route.js';
+import { loadFolded, saveFolded, toggleFolded } from './settings-fold.js';
 import { withSettingsToc } from './settings-toc.js';
 import { compareChart, compareAminoChart } from './compare-chart.js';
 import { brandMark } from './kitchen-art.js';
@@ -623,7 +624,9 @@ async function onClick(e) {
   if (Object.hasOwn(COLLECTION_ACTIONS, a)) return COLLECTION_ACTIONS[a](b); // B232: src/actions/collections.js
   if (Object.hasOwn(DAY_ACTIONS, a)) return DAY_ACTIONS[a](b); // B230: Günlük + Geçmiş eylemleri src/actions/day.js
   switch (a) {
-    case 'settings-jump': { const el = document.getElementById(b.dataset.id); if (el) { el.scrollIntoView({ block: 'start' }); el.querySelector('h2')?.focus({ preventScroll: true }); } break; }
+    case 'settings-jump': { const el = document.getElementById(b.dataset.id); if (el) { if (el.classList.contains('folded')) setCardFold(el.id, false); el.scrollIntoView({ block: 'start' }); el.querySelector('h2')?.focus({ preventScroll: true }); } break; }
+    case 'settings-fold': setCardFold(b.dataset.id, b.getAttribute('aria-expanded') === 'true'); break;
+    case 'settings-fold-all': { const fold = b.dataset.fold === 'true'; const ids = [...document.querySelectorAll('.settings .card[id^="set-"]')].map((el) => el.id); saveFolded(fold ? new Set(ids) : new Set()); render(); document.querySelector('[data-action="settings-fold-all"]')?.focus(); break; }
     case 'aion-demo': aionPlay(b.dataset.anim || 'celebrate'); aionSay(tr('aionHello'), 4000); break;
     case 'setting-reset': if (Object.hasOwn(DEFAULT_SETTINGS, b.dataset.key)) { setSetting(b.dataset.key, DEFAULT_SETTINGS[b.dataset.key]); render(); } break;
     case 'nav-more': S.moreNav = !S.moreNav; render(); break;
@@ -748,11 +751,24 @@ function applyRecipeFilter() {
   const none = document.getElementById('rc-none'); if (none) none.hidden = shown > 0 || !q;
 }
 
+// B294: kartı yerinde daralt/aç (yeniden çizmeden; odak düğmede kalır) ve tercihi cihazda sakla
+function setCardFold(id, fold) {
+  const card = document.getElementById(id); if (!card) return;
+  saveFolded(toggleFolded(loadFolded(), id, fold));
+  card.classList.toggle('folded', fold);
+  const btn = card.querySelector(':scope > .card-fold');
+  const title = (card.querySelector(':scope > h2')?.textContent || '').replace(/^[^\p{L}]+/u, '').trim();
+  if (btn) { btn.setAttribute('aria-expanded', String(!fold)); btn.setAttribute('aria-label', fold ? L("Aç: {t}", { t: title }) : L("Daralt: {t}", { t: title })); btn.firstElementChild.textContent = fold ? '▸' : '▾'; }
+  const all = document.querySelector('[data-action="settings-fold-all"]');
+  if (all) { const anyOpen = [...document.querySelectorAll('.settings .card[id^="set-"]')].some((el) => !el.classList.contains('folded')); all.dataset.fold = String(anyOpen); all.textContent = anyOpen ? L("Tüm bölümleri daralt") : L("Tüm bölümleri aç"); }
+}
+
 // Ayarlar araması: kartları başlık ve içerik metnine göre süzer (yeniden çizmeden, odak kaybolmaz)
 function applySettingsFilter() {
   const root = document.querySelector('.settings'); if (!root) return;
   const q = norm(S.settingsQ || '').trim();
   let shown = 0;
+  root.classList.toggle('searching', !!q);
   for (const el of root.children) {
     if (el.classList.contains('settings-search')) continue;
     const hit = !q || norm(el.textContent || '').includes(q);
