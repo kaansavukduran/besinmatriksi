@@ -1,4 +1,8 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 96
+# 🫐 Besin Matriksi 1.1.2 Beta 97
+
+- **Çok yoğun kaynaklar işaretlenir.** "Bugün neyim eksik?" ve tarif önerilerinde, referansı 30 g veya daha azıyla karşılayan besinlerin yanında "≈ N g referansı karşılar" yazar (ör. ciğerde B12, balık yağında D vitamini). Altındaki not büyük porsiyon gerekmediğini ve bazı besin öğelerinde fazlasının güvenli üst sınırı aşabileceğini söyler. Doz önerilmez.
+
+## Beta 96
 
 - **İyot önerisi düzeltildi.** "Bugün neyim eksik?" ve tarifteki en düşük besinler, iyot için artık "100 g tuz" önermiyor. Bunun yerine bitkisel beslenmede iyotlu tuz (az miktarda) veya takviyenin değerlendirileceği ve deniz yosunlarında iyotun çok değişken, aşırı yüksek olabileceği notu görünür.
 - **Sofra tuzu notu düzeltildi.** İyot değerinin USDA FDC Foundation'daki iyotlu tuz ölçümü olduğu ve iyotsuz tuzda iyot bulunmadığı açıkça yazar (önceki not değerin olmadığını söylüyordu).

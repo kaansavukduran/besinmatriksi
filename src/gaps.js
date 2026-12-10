@@ -42,7 +42,7 @@ export function recipeGaps(r, nutrients, foods, refFor, { count = 3, perGap = 3 
     if (!ref || !(ref.value > 0) || x == null) continue;
     const pct = (x / ref.value) * 100;
     if (pct >= 100) continue;
-    gaps.push({ n, pct, partial: (r.cov?.[n.key] || 0) < r.n });
+    gaps.push({ n, pct, ref: ref.value, partial: (r.cov?.[n.key] || 0) < r.n });
   }
   gaps.sort((a, b) => a.pct - b.pct);
   return gaps.slice(0, count).map((g) => {
@@ -65,4 +65,14 @@ export function recipeGaps(r, nutrients, foods, refFor, { count = 3, perGap = 3 
       .slice(0, perGap);
     return { ...g, foods: best, noPlant, sourceNote };
   });
+}
+
+// B298: çok yoğun kaynaklar (100 g referansın kat kat üstü) için referansı karşılayan yaklaşık gram.
+// Üst sınır verisi uygulamada yok; bu yüzden yalnız referansa göre "az miktar yeterli" denir, doz önerilmez.
+export const DENSE_SOURCE_MAX_G = 30;
+export function gramsForReference(value, ref) {
+  if (!(value > 0) || !(ref > 0)) return null;
+  const g = (ref / value) * 100;
+  if (g > DENSE_SOURCE_MAX_G) return null;
+  return g < 1 ? '<1' : String(Math.max(1, Math.round(g)));
 }

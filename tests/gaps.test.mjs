@@ -61,3 +61,16 @@ test('B297 iyot açığında tuz 100 g önerisine girmez; iyot notu eklenir; ger
   assert.match(salt.note, /iyotlu sofra tuzu/); assert.doesNotMatch(salt.note, /tablosunda yoktur/);
   assert.equal(salt.forms[0].s.iodine, 'F'); // FDC Foundation 746775 "Salt, table, iodized"
 });
+
+test('B298 yoğun kaynak: referansı 30 g veya daha azıyla karşılayan besine yaklaşık gram; sınırda ve verisizde yok', async () => {
+  const { gramsForReference } = await import('../src/gaps.js');
+  assert.equal(gramsForReference(1917, 70), '4');      // Brezilya cevizi, selenyum
+  assert.equal(gramsForReference(30000, 750), '3');    // morina karaciğeri yağı, A vitamini
+  assert.equal(gramsForReference(100000, 150), '<1');
+  assert.equal(gramsForReference(100, 30), '30');
+  assert.equal(gramsForReference(99, 30), null);       // 30,3 g > sınır
+  assert.equal(gramsForReference(0, 30), null); assert.equal(gramsForReference(5, 0), null); assert.equal(gramsForReference(null, 30), null);
+  const r = { v: { fe: 1 }, cov: { fe: 1 }, n: 1 };
+  const [g] = recipeGaps(r, [{ key: 'fe', unit: 'mg' }], foods, () => ({ value: 14 }), { count: 1 });
+  assert.equal(g.ref, 14);
+});

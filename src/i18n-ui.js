@@ -654,6 +654,8 @@ export const UI_EN = {
  "{n} malzemeli tarif oluşturuldu": "Recipe created with {n} ingredients",
  "{n} besin 1 kg sınırında kesildi": "{n} foods capped at 1 kg",
  "Ayarlarda ara": "Search settings",
+ "≈ {g} g referansı karşılar": "≈ {g} g meets the reference",
+ "İşaretli besinler çok yoğun kaynaktır: birkaç gram referansı karşılar, büyük porsiyon gerekmez. Bazı besin öğelerinde fazlası güvenli üst sınırı aşabilir.": "Marked foods are very concentrated sources: a few grams meet the reference and a large portion is not needed. For some nutrients, more can exceed the safe upper limit.",
  "Bağlantıdaki besin bulunamadı; “{q}” aranıyor.": "The linked food was not found; searching for “{q}”.",
  "Aç: {t}": "Expand: {t}",
  "Daralt: {t}": "Collapse: {t}",

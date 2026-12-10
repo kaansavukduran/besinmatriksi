@@ -1683,3 +1683,11 @@
 - `gaps.js`: `GAP_SKIP_IDS` (tuz) baharat/taze ot kuralıyla aynı gerekçeyle 100 g önerisinden çıkar; `FORTIFIED_OR_MUSHROOM_NOTE` iyotu da kapsar. `recipe.js` iyot notu (iyotlu tuz az miktarda veya takviye; yosunda değişken ve aşırı yüksek olabilir). Doz yazılmadı.
 - `data/catalog.mjs` tuz notu düzeltildi; `npm run data` farkı yalnız bu not. İngilizce karşılık `i18n-ui.js`.
 - Test: `gaps.test.mjs` B297 (gerçek katalog); `ux-flow.spec.mjs` B297 (Günlük, üç besin). Kanıt: `npm test` 388/388; build + build:single; Playwright Chromium tam koşu 479 geçti, 1 atlandı (yeni test ilk yazımda var olmayan bildirim balonunu bekliyordu; düzeltildi, 12/12).
+
+## B298 · 2026-12-10 · Yoğun kaynak işareti; 1.1.2-beta.97
+
+- Taban `a3b0a1c` (beta.96). Bütün bileşenlerin açık önerileri tarandı: Brezilya cevizi (selenyum 1.917 µg/100 g), morina karaciğeri yağı (A vitamini 30.000, D 250 µg/100 g), ciğerler (A, B12) gibi 100 g'ı güvenli üst sınırın kat kat üstünde olabilecek kaynaklar "100 g" sunumuyla öne çıkıyordu.
+- Uygulamada UL verisi yok. EFSA UL özeti (www.efsa.europa.eu) bu ortamdan erişilemedi (alt ajan: ENOTFOUND); web aramasında yalnız selenyum 255 µg/gün (EFSA 2023) doğrulandı. Ezberden UL eklenmedi.
+- Bunun yerine `gramsForReference(value, ref)`: referansı ≤30 g ile karşılayan öneriye "≈ N g referansı karşılar" ve ortak not (büyük porsiyon gerekmez; bazı besin öğelerinde fazlası üst sınırı aşabilir). `recipeGaps` sonucu `ref` taşır.
+- Test: `gaps.test.mjs` B298; `ux-flow.spec.mjs` B298. Kanıt: `npm test` 389/389; build + build:single; Playwright Chromium tam koşu 483 geçti, 1 atlandı.
+- Sonraki: www.efsa.europa.eu erişimiyle kaynaklı UL tablosu ve öneride UL uyarısı.

@@ -6,7 +6,7 @@ import { combineRecipes } from '../recipe-total.js';
 import { renderRecipeTotal } from '../recipe-total-view.js';
 import { renderMatrix, basicCard } from '../matrix.js';
 import { renderRecipeSources } from '../recipe-sources.js';
-import { recipeGaps } from '../gaps.js';
+import { recipeGaps, gramsForReference } from '../gaps.js';
 import { referenceFor } from '../settings.js';
 import { esc, fmtExactAmount, fmtNum, norm, pctText } from '../util.js';
 import { L, getLanguage } from '../i18n.js';
@@ -147,9 +147,10 @@ export function renderRecipeGaps(r, daily = false) {
       : g.sourceNote === 'iodine'
         ? `<p class="hint">${L("Bitkisel beslenmede iyot için iyotlu tuz (az miktarda) veya takviye değerlendirilir. Deniz yosunlarında iyot çok değişkendir ve aşırı yüksek olabilir.")}</p>`
         : '';
+  const denseLabel = (g, x) => { const gr = gramsForReference(x.v, g.ref); return gr ? ` <span class="dense-g">· ${L("≈ {g} g referansı karşılar", { g: gr })}</span>` : ''; };
   const rows = gaps.map((g) => `<li><div class="gap-h"><b>${esc(nutrientLabel(g.n))}</b> <span class="muted">${pctText(fmtNum(g.pct, 'low'))}${g.partial ? ' · ' + L("kısmi veri, gerçek değer daha yüksek olabilir") : ''}</span></div>
     ${noteFor(g)}
-    ${!g.foods.length ? '' : `<div class="presets">${g.foods.map((x) => `<button class="pchip" data-action="gap-open" data-id="${esc(x.f.id)}" data-f="${x.fi ?? 0}">${esc(foodName(x.f))}${x.f.forms.length > 1 && x.fm?.label ? ` <span class="muted">(${esc(formName(x.fm.label))})</span>` : ''} <span class="muted">${fmtNum(x.v, 'low')} ${esc(g.n.unit)}/100 g</span></button>`).join('')}</div>`}</li>`).join('');
+    ${!g.foods.length ? '' : `<div class="presets">${g.foods.map((x) => `<button class="pchip" data-action="gap-open" data-id="${esc(x.f.id)}" data-f="${x.fi ?? 0}">${esc(foodName(x.f))}${x.f.forms.length > 1 && x.fm?.label ? ` <span class="muted">(${esc(formName(x.fm.label))})</span>` : ''} <span class="muted">${fmtNum(x.v, 'low')} ${esc(g.n.unit)}/100 g</span>${denseLabel(g, x)}</button>`).join('')}</div>${g.foods.some((x) => gramsForReference(x.v, g.ref)) ? `<p class="hint dense-hint">${L("İşaretli besinler çok yoğun kaynaktır: birkaç gram referansı karşılar, büyük porsiyon gerekmez. Bazı besin öğelerinde fazlası güvenli üst sınırı aşabilir.")}</p>` : ''}`}</li>`).join('');
   return `<section class="card recipe-gaps" aria-label="${L("En düşük kalan besinler")}">
     <h3>${L("En düşük kalan besinler")}</h3>
     <p class="hint">${L("Referansa göre en düşük yüzdeler ve bunları 100 g'da en çok veren besinler. Kişisel ihtiyaç veya emilim değildir; veri olmayan bileşenler burada sayılmaz.")}</p>

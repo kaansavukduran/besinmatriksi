@@ -167,3 +167,15 @@ test('B297 Günlük iyot açığı: tuz öneri değil, güvenli kaynak notu gör
   await expect(gaps.locator('[data-action="gap-open"][data-id="tuz"]')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+// B298: çok yoğun kaynaklarda referansı karşılayan yaklaşık gram ve açıklama
+test('B298 Günlük açıkları: yoğun kaynakta yaklaşık gram ve açıklama görünür', async ({ page }) => {
+  for (const id of ['muz', 'elma', 'nohut']) { await page.goto('/#/food/' + id); await page.locator('[data-action="ex-add-day"]').click(); }
+  await page.goto('/#/diary');
+  const gaps = page.locator('.diary-gaps');
+  await gaps.locator('summary').click();
+  const b12 = gaps.locator('.gaps li').filter({ hasText: 'B12' });
+  await expect(b12.locator('.dense-g').first()).toContainText(/≈ \d+ g referansı karşılar/);
+  await expect(b12.locator('.dense-hint')).toContainText('büyük porsiyon gerekmez');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});
