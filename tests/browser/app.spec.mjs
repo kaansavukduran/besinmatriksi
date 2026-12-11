@@ -697,7 +697,8 @@ test('besin kartları ve ayrıntı kendi çizimini gösterir; sebzeler farklı (
   const [d, b, p] = [await art('domates'), await art('brokoli'), await art('patlican')];
   expect(new Set([d, b, p]).size).toBe(3);
   await page.locator('#foodlist [data-id="misir"]').click();
-  await expect(page.locator('#food-title svg.fart')).toBeVisible();
+  await expect(page.locator('#food-title')).toContainText('Mısır');
+  await expect(page.locator('.food-detail .portion-art svg.fart')).toBeVisible();
 });
 
 test('geniş katalogda hayvansal USDA grupları; gizlenince aramadan da çıkar (B082)', async ({ page }) => {
@@ -1051,7 +1052,10 @@ test('kapsam: deniz ürünleri, mantarlar, Türkiye besinleri, protein tozları 
   await expect(page.locator('#matrix [data-basic="energy"]')).not.toContainText('veri yok');
   if (await page.locator('[data-action="ex-back"]').isVisible()) await page.locator('[data-action="ex-back"]').click();
   await page.locator('#q').fill('patates kızartması'); await page.locator('#foodlist [data-id="patates_kizartmasi"]').click();
-  await expect(page.locator('.fchip, [data-action="ex-form"]').filter({ hasText: 'Tavada' })).toHaveCount(1);
+  const pan = page.locator('#explore-form option').filter({ hasText: 'Tavada' });
+  await expect(pan).toHaveCount(1);
+  await page.locator('#explore-form').selectOption(await pan.getAttribute('value'));
+  await expect(page.locator('.overview-basis')).toContainText('Tavada');
 });
 
 test('Lifler kutusu temel kart ve hesaplanan göstergelerin altında; malzeme ✕ düğmesi sağ üstte sabit (B120)', async ({ page }) => {

@@ -1656,3 +1656,4 @@
 - `kaansavukduran/besinmatriksi` · `main` · kod `608a69b`. Keşfet’te miktar, enerji, makrolar ve günlük katkı kayıt alanlarından önce. Gramla ölçülen biçimleri kıyaslama, günlükte plan ve tüketim seçimi, son eklemeyi geri alma.
 - 384 birim testi geçti. Veri üretiminde katalog farkı yok. Lisanslar, PWA ve tek dosya derlemesi, ilk yük 487,8 KB gzip. 52 Chromium ve 32 Firefox/WebKit testi geçti. Firefox yerel test profili ve WebKit WPE çalıştırıcısı kullanıldı. Telefon tarayıcı benzetimi, fiziksel cihaz sınanmadı.
 - Sonraki kontrol iki canlı adreste güncelleme ve çevrimdışı açılış.
+- Cloudflare Pages üzerinde beta.93 doğrulandı. 150 g haşlanmış nohut, %129 folat, biçim kıyası ve çevrimdışı günlük testi geçti. GitHub Pages yayın kuyruğunda. Yeni başlık çizimi ve üç biçimli ürün seçimini kullanan eski testler güncellendi. Chromium’da ek 26 senaryo ve dört tarayıcı yapılandırmasında iki arayüz senaryosu geçti.
