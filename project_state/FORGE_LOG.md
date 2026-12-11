@@ -1650,3 +1650,9 @@
 - Düzeltme: `h1` arama bloğunun içine alındı (ilk çocuk eskisi gibi; arama sırasında başlık görünür kalır).
 - Test: `ux-flow.spec.mjs` B290 (ilk çocuk arama bloğu, başlık içinde, arama sırasında başlık ve eşleşen kart görünür).
 - Kanıt: `npm test` 382/382; build + build:single; Playwright Chromium tam koşu 473/473; masaüstü ve telefon ekran görüntüsü. WebKit doğrulaması push sonrası CI'da. macOS/iOS paketleri WebKit kullandığından beta.92 yeniden yayınlanır.
+
+## B291 · 2026-12-11 · Porsiyon ve biçim kıyası · 1.1.2-beta.93
+
+- `kaansavukduran/besinmatriksi` · `main` · kod `608a69b`. Keşfet’te miktar, enerji, makrolar ve günlük katkı kayıt alanlarından önce. Gramla ölçülen biçimleri kıyaslama, günlükte plan ve tüketim seçimi, son eklemeyi geri alma.
+- 384 birim testi geçti. Veri üretiminde katalog farkı yok. Lisanslar, PWA ve tek dosya derlemesi, ilk yük 487,8 KB gzip. 52 Chromium ve 32 Firefox/WebKit testi geçti. Firefox yerel test profili ve WebKit WPE çalıştırıcısı kullanıldı. Telefon tarayıcı benzetimi, fiziksel cihaz sınanmadı.
+- Sonraki kontrol iki canlı adreste güncelleme ve çevrimdışı açılış.

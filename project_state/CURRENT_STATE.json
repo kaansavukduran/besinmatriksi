@@ -1,17 +1,22 @@
 {
   "schema_version": "1",
   "project": "Besin Matriksi",
-  "product_version": "1.1.2-beta.90",
+  "product_version": "1.1.2-beta.93",
   "development_state": "WEB_PUBLICATION_REQUESTED",
-  "last_forge_at": "2026-12-04",
-  "last_completed_forge": "B290",
+  "last_forge_at": "2026-12-11",
+  "last_completed_forge": "B291",
   "active_forge": null,
-  "next_recommended_forge": "beta.91 paket yayını doğrulaması; Ayarlar kartlarını kısaltma; diyet sınıfı bilinmeyen 110 besin ve iyot/ALA veri turu; iPhone/iPad kararsız testler",
+  "next_recommended_forge": "Ayarlar kartlarını kısaltma; diyet sınıfı bilinmeyen 110 besin ve iyot/ALA veri turu; iPhone/iPad kararsız testler",
   "branch": "main",
   "pull_request": null,
-  "validated_code_commit": "93f064c03c61b054e62508299f0ef6d671663ba9",
+  "validated_code_commit": "608a69b7c8e80c82316367e5b62319da1f6bb3f4",
   "package_source_commit": "c7164871f2e94c939459f82359a7190b3c71c808",
   "verified_gates": [
+    {
+      "id": "b291-portion",
+      "result": "PASS 384 unit tests, PWA and single-file builds, deterministic data and gzip budget, 52 Chromium and 32 Firefox/WebKit browser cases for selection, portion, records, navigation and offline use. No physical devices tested.",
+      "level": "RUNTIME_TESTED"
+    },
     {
       "id": "b284-source-forms",
       "result": "PASS 382 unit tests, 17 source-specific forms, 430 new values and preservation of all 1079 existing form records. PWA gzip budget passed.",
