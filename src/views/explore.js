@@ -7,6 +7,7 @@ import { renderDietFilter, renderDietNote } from '../diet-view.js';
 import { collectionRefs, collectionTree, hasRef } from '../collections.js';
 import { similarFoods } from '../similar.js';
 import { renderMatrix } from '../matrix.js';
+import { formComparison, portionMicros, chickpeaBowl } from './portion.js';
 import { scaleItem } from '../calc.js';
 import { esc, fmtExactAmount, fmtNum, norm } from '../util.js';
 import { L, t as tr, getLanguage } from '../i18n.js';
@@ -37,12 +38,15 @@ const listingForm = food => food.forms[food.browseForm ?? 0];
 const listingName = food => food.browseNames?.[getLanguage() === 'en' ? 1 : 0] ?? foodName(food);
 
 export function foodButton(f, action, extra = '') {
-  const index = f.browseForm ?? 0;
-  const form = listingForm(f);
+  const selected = action === 'ex-pick' && !S.multi && S.sel?.id === f.id;
+  const sameListing = selected && (S.sel.f === (f.browseForm ?? 0) || (!f.browseForm && juiceListing(f)?.browseForm !== S.sel.f));
+  // Önerilen görünümde seçilen biçimi izle. Sıralı listede sıralamanın dayandığı biçimi koru.
+  const index = sameListing && S.sort === 'default' ? S.sel.f : f.browseForm ?? 0;
+  const form = f.forms[index];
   const volume = form.volumeMeasurement;
   const multi = S.multi && action === 'ex-pick', on = multi && S.picked.some(ref => ref.id === f.id && ref.f === index);
   if (multi) { action = 'multi-pick'; extra += ` aria-pressed="${on}"`; }
-  return `<button class="food ${on ? 'picked' : S.sel?.id === f.id && S.sel.f === index ? 'selected' : ''}" data-action="${action}" data-id="${esc(f.id)}" data-f="${index}" ${extra}>
+  return `<button class="food ${on ? 'picked' : selected && S.sel.f === index ? 'selected' : ''}" data-action="${action}" data-id="${esc(f.id)}" data-f="${index}" ${extra}>
     <span class="fi" aria-hidden="true">${on ? '✓' : foodIcon(f)}</span>
     <span class="fn">${esc(listingName(f))}${f.animal ? ` <span class="tag-animal">${L("Hayvansal")}</span>` : ''}</span>
     <span class="ff">${formLabel(form)}${S.settings.cardFacts ? ` · ${volume ? `${fmtNum(volume.ml)} mL` : '100 g'}${quickFacts(volume?.values ?? form.v)}` : ''}</span>
@@ -156,7 +160,7 @@ export function recentRow(prefix) {
   if (prefix !== 'ex' || S.multi || !S.settings.showRecent) return '';
   const items = S.recent.map((r) => ({ r, f: FOODS.find((x) => x.id === r.id) })).filter((x) => x.f && eligibleRef(x.r));
   if (!items.length) return '';
-  return `<div class="recent-row"><h3 class="grp">🕘 ${L("Son bakılanlar")}</h3><button class="btn ghost" data-action="recent-clear" aria-label="${L("Son bakılanları temizle")}">${L("Temizle")}</button></div>
+  return `<div class="recent-row"><h3 class="grp">${L("Son bakılanlar")}</h3><button class="btn ghost" data-action="recent-clear" aria-label="${L("Son bakılanları temizle")}">${L("Temizle")}</button></div>
     <div class="presets recent">${items.map(({ r, f }) => `<button class="pchip" data-action="ex-pick-ref" data-ref='${esc(JSON.stringify(r))}'>${S.settings.emoji ? foodIcon(f) + ' ' : ''}${esc(foodName(f))}${f.forms.length > 1 ? ` <span class="muted">${esc(formName(f.forms[r.f].label))}</span>` : ''}</button>`).join('')}</div>`;
 }
 
@@ -239,6 +243,9 @@ export function formChips(prefix, ref) {
   if (ref.t !== 'c') return '';
   const food = FOODS.find((f) => f.id === ref.id);
   if (food.forms.length < 2) return `<div class="forms"><span class="pchip on static">${formLabel(food.forms[0])}</span></div>`;
+  if (prefix === 'ex' && food.forms.length > 2) {
+    return `<div class="forms"><select id="explore-form" aria-label="${L("Tüketim biçimi")}">${food.forms.map((fm, i) => `<option data-f="${i}" value="${i}" ${i === ref.f ? 'selected' : ''}>${esc(formName(fm.label))}</option>`).join('')}</select></div>`;
+  }
   return `<div class="forms" role="group" aria-label="${L("Tüketim biçimi")}">${food.forms.map((fm, i) => `<button aria-pressed="${i === ref.f}" class="pchip ${i === ref.f ? 'on' : ''}" data-action="${prefix}-form" data-f="${i}">${formLabel(fm)}</button>`).join('')}</div>`;
 }
 
@@ -255,29 +262,17 @@ export function renderExplore() {
   const item = S.sel ? resolve(S.sel) : null;
   const juice = item?.food && juiceListing(item.food);
   const categoryFood = juice?.browseForm === S.sel?.f ? juice : item?.food;
-  const inCollection = !!item && S.collections.some(c => hasRef(c, S.sel));
+  const art = S.settings.emoji && item?.food ? (item.food.id === 'nohut' && item.form.key === 'haslanmis' ? chickpeaBowl : foodIcon(item.food, 74)) : '';
   const detail = item
     ? `<section class="detail food-detail" aria-labelledby="food-title">
       <div class="dhead">
         <button class="back" data-action="ex-back">← ${L("Listeye dön")}</button>
-        <div class="dtitle"><h1 id="food-title" tabindex="-1">${S.settings.emoji && item.food ? foodIcon(item.food, 32) + ' ' : ''}${esc(item.name)}</h1>
+        <div class="dtitle"><h1 id="food-title" tabindex="-1">${esc(item.name)}</h1>
           <div class="dsub">${item.animal ? `<span class="tag-animal">${L("Hayvansal")}</span> ` : ''}${esc(categoryFood ? foodCategoryPath(categoryFood) : catName(item.cat))}${item.sci ? ` · <i>${esc(item.sci)}</i>` : ''}</div></div>
+        ${art ? `<div class="portion-art" aria-hidden="true">${art}</div>` : ''}
       </div>
       ${formChips('ex', S.sel)}
-      ${amountControls('ex', S.amount, item.portions, { density: item.density, customLiquid: item.customLiquid })}
-      ${renderRecordActions()}
-      ${item.food && (item.study || item.labelRecord || !Object.keys(item.v || {}).length) ? `<div class="unavail"><p>${esc(item.note || '')}</p><button class="btn" data-action="cu-new" data-name="${esc(item.name)}">＋ ${L("Etiketten kendi besinim olarak ekle")}</button></div>` : ''}
-      <details class="food-tools" data-ux-details="food-tools" ${S.uxDetails['food-tools'] ? 'open' : ''}>
-        <summary>${L("Besin işlemleri")}</summary>
-        <div class="presets">
-          <button class="btn" data-action="ex-add-compare">${tr('addCompare')}</button>
-          <button class="btn" data-action="col-pick">${inCollection ? L("Koleksiyonda") : L("Koleksiyona ekle")}</button>
-          ${item.custom ? `<button class="btn" data-action="cu-edit">${L("Düzenle")}</button>` : ''}
-          <button class="btn" data-action="csv">${L("CSV indir")}</button>
-          <button class="btn" data-action="print">${L("Yazdır")}</button>
-          ${location.protocol.startsWith('http') && !item.custom ? `<button class="btn" data-action="copy-link">${L("Bağlantıyı kopyala")}</button>` : ''}
-        </div>
-      </details>
+      ${amountControls('ex', S.amount, item.portions, { comparison: comparisonForExplore(item), density: item.density, customLiquid: item.customLiquid })}
       <div id="matrix" class="matrix">${matrixForExplore(item)}</div>
       ${similarRow(item)}
     </section>` : '';
@@ -296,6 +291,28 @@ export function renderExplore() {
   </div>`;
 }
 
+function portionActions(item) {
+  const inCollection = S.collections.some(c => hasRef(c, S.sel));
+  return `<div data-preserve-on-amount>${renderRecordActions()}
+      ${item.food && (item.study || item.labelRecord || !Object.keys(item.v || {}).length) ? `<div class="unavail"><p>${esc(item.note || '')}</p><button class="btn" data-action="cu-new" data-name="${esc(item.name)}">＋ ${L("Etiketten kendi besinim olarak ekle")}</button></div>` : ''}
+      <details class="food-tools" data-ux-details="food-tools" ${S.uxDetails['food-tools'] ? 'open' : ''}>
+        <summary>${L("Besin işlemleri")}</summary>
+        <div class="presets">
+          <button class="btn" data-action="ex-add-compare">${tr('addCompare')}</button>
+          <button class="btn" data-action="col-pick">${inCollection ? L("Koleksiyonda") : L("Koleksiyona ekle")}</button>
+          ${item.custom ? `<button class="btn" data-action="cu-edit">${L("Düzenle")}</button>` : ''}
+          <button class="btn" data-action="csv">${L("CSV indir")}</button>
+          <button class="btn" data-action="print">${L("Yazdır")}</button>
+          ${location.protocol.startsWith('http') && !item.custom ? `<button class="btn" data-action="copy-link">${L("Bağlantıyı kopyala")}</button>` : ''}
+        </div>
+      </details></div>`;
+}
+
+export function diaryPlanText() {
+  if (S.exConsumed) return L("Tüketildi olarak eklenir");
+  return S.personalDay === localDay() ? L("Bugün · Plan olarak eklenir") : L("Plan olarak eklenir");
+}
+
 function renderRecordActions() {
   const recipe = activeRecipe();
   const day = S.personalDay;
@@ -304,12 +321,16 @@ function renderRecordActions() {
     <div class="food-record-target">
       <span>${L("Günlük tarihi")}</span>
       <details class="food-record-date" data-ux-details="food-record-date" ${S.uxDetails['food-record-date'] ? 'open' : ''}>
-        <summary id="explore-day-toggle"><time id="explore-day-date" datetime="${esc(day)}">${esc(dateText(day))}</time></summary>
+        <summary id="explore-day-toggle" data-today="${day === localDay()}"><span class="short-day">${L("Bugün")}</span><time id="explore-day-date" datetime="${esc(day)}">${esc(dateText(day))}</time></summary>
         <label class="sr" for="explore-diary-day">${L("Günlük tarihi")}</label>
         <input id="explore-diary-day" type="date" value="${esc(day)}" aria-describedby="explore-day-plan explore-day-error" required>
         <p id="explore-day-error" hidden>${tr('dateInvalid')}</p>
       </details>
-      <span id="explore-day-plan" class="hint">${day === localDay() ? L("Bugün · Plan olarak eklenir") : L("Plan olarak eklenir")}</span>
+      <span id="explore-day-plan" class="sr">${diaryPlanText()}</span>
+      <select id="explore-entry-type" aria-label="${L("Kayıt türü")}">
+        <option value="plan" ${!S.exConsumed ? 'selected' : ''}>${L("Planladım")}</option>
+        <option value="consumed" ${S.exConsumed ? 'selected' : ''}>${L("Yedim")}</option>
+      </select>
       <button type="button" class="btn primary" data-action="ex-add-day" aria-describedby="explore-day-date explore-day-plan">${tr('addDay')}</button>
     </div>
     <div class="food-record-target">
@@ -341,7 +362,10 @@ function renderRecipeFeedback() {
 function renderDayFeedback() {
   const feedback = S.dayFeedback;
   if (!feedback || feedback.key !== refKey(S.sel)) return '';
-  return `<p role="status">${esc(diaryAddedText(feedback, resolve))}</p>
+  const entry = S.personal.entries.find(e => e.id === feedback.id);
+  if (!entry) return '';
+  return `<p role="status">${esc(diaryAddedText(entry, resolve))} · ${entry.consumed ? L("Yedim") : L("Planladım")}</p>
+    ${S.personalUndo?.type === 'add' && S.personalUndo.id === entry.id ? `<button class="linkish" data-action="personal-undo">${L("Günlüğe eklemeyi geri al")}</button>` : ''}
     <button class="linkish" data-action="personal-show-added">${L("Günlüğü aç")}</button>`;
 }
 
@@ -360,10 +384,17 @@ export function catalogHeading(cat, q, count) {
   return `<div class="catalog-heading ${['meyve','sebze','baklagil','icecek'].includes(cat)?'grouped-heading':''}">${title ? `<h2>${esc(title)}</h2>` : ''}<span class="hint">${L("{n} besin", { n: count })}</span></div>`;
 }
 
+export function comparisonForExplore(item) {
+  return formComparison(item, S.amount, S.settings);
+}
+
 export function matrixForExplore(item) {
   const r = scaleItem(item, S.amount);
   const basis = [item?.formLabel, `${fmtExactAmount(S.amount)} ${item?.customLiquid ? 'mL' : 'g'}`].filter(Boolean).join(' · ');
-  return renderMatrix(r, S.settings, { item, basis, overview: true, overviewOpen: S.uxDetails['food-reference'], closed: S.closed, aminoProfile: S.personal.profile, persona: persona() });
+  const actions = portionActions(item);
+  if (item.volumeMeasurement) return renderMatrix(r, S.settings, { item }) + actions;
+  const afterOverview = portionMicros(r, S.settings) + actions;
+  return renderMatrix(r, S.settings, { item, basis, afterOverview, overview: true, overviewOpen: S.uxDetails['food-reference'], closed: S.closed, aminoProfile: S.personal.profile, persona: persona() });
 }
 
 // ---------------------------------------------------------------- TARİF

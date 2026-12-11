@@ -19,7 +19,7 @@ test('B205 adres çubuğu: sekme ve besin bağlantısı, Geri/İleri, doğrudan 
   // paylaşılan bağlantıyla doğrudan açılış (biçim dahil), bilinmeyen bağlantı Keşfet'e düşer
   await page.goto('/#/food/nohut/1');
   await expect(page.locator('#food-title')).toContainText('Nohut');
-  await expect(page.locator('.forms [aria-pressed="true"]')).toHaveText(/Haşlanmış/);
+  await expect(page.locator('#explore-form option:checked')).toHaveText(/Haşlanmış/);
   await page.goto('/#/settings');
   await expect(page.locator('.settings')).toBeVisible();
   await page.goto('/#/food/boyle-bir-sey-yok');

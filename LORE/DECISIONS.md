@@ -19,3 +19,7 @@ Kabul edildi. Kullanıcının isteğiyle zamanlanmış Forge kapalıdır. Forge 
 ## DEC-20261205-varsayilan-tema
 
 Kabul edildi. Yeni kurulum cihazın açık/koyu tercihini izler (`theme: 'system'`); B141'deki sabit açık varsayılanın yerini alır. Gerekçe: koyu tema kullanan cihazda açılış ekranı koyu, uygulama açık geliyordu. Kayıtlı tema seçimi (açık dahil) değişmez; Ayarlar'da "Cihaz teması" düğmesi vardır. Kaan 5 Aralık 2026 planında onayladı. [Ayarlar](../src/settings.js)
+
+## 11 Aralık 2026 · B291 · Keşfet
+
+Onaylanan birleşik akışta miktar ve değerler kayıttan önce gelir. Günlüğe eklemede varsayılan plan korunur. Tarih ve hedef tarif kayıt anında görünür. Biçimler aynı gramda karşılaştırılır. Hacimden ağırlık tahmin edilmez. Önceki davranış için taban `26d3083`, tarayıcı testi [portion.spec.mjs](../tests/browser/portion.spec.mjs).

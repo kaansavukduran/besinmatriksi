@@ -22,8 +22,8 @@ test('B284 shows distinct seabream forms and keeps salep on its retail volume ba
   const seabream = page.locator('#foodlist [data-id="cipura"]');
   await expect(seabream).toContainText('129 kcal');
   await seabream.click();
-  await expect(page.locator('.forms [data-f="0"]')).toHaveAttribute('aria-pressed', 'true');
-  await page.locator('.forms [data-f="1"]').click();
+  await expect(page.locator('#explore-form')).toHaveValue('0');
+  await page.locator('#explore-form').selectOption('1');
   await expect(page.locator('#food-title')).toContainText('Çipura');
   await expect(page.locator('.overview-basis')).toContainText('Yabani, çiğ');
   await page.locator('[data-action="ex-add-recipe"]').click();

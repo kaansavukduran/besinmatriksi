@@ -20,9 +20,9 @@ export function bindDayActions(deps) {
   ({ render, persistPersonal, uiDialog, selectFood, setSetting } = deps);
 }
 
-export function addDiaryFood(ref, g, day) {
+export function addDiaryFood(ref, g, day, consumed = false) {
   if (!validDay(day) || !resolve(ref)) return false;
-  const entry = { id: uid(), day, ref: { ...ref }, g, consumed: false };
+  const entry = { id: uid(), day, ref: { ...ref }, g, consumed };
   S.personal.entries.push(entry);
   S.personal.milestones.food = true;
   if (!persistPersonal()) return false;
@@ -76,7 +76,7 @@ export const DAY_ACTIONS = {
       input.focus();
       return;
     }
-    if (addDiaryFood(S.sel, S.amount, day)) {
+    if (addDiaryFood(S.sel, S.amount, day, S.exConsumed)) {
       S.personalDay = day;
       S.personalDayAuto = day === localDay();
       input.closest('details').open = false;

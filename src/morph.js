@@ -16,6 +16,8 @@ export function morphChildren(target, source) {
     if (!x) { target.appendChild(y); changed++; continue; }
     if (!sameShape(x, y)) { target.replaceChild(y, x); changed++; continue; }
     if (x.nodeType === 3 || x.nodeType === 8) { if (x.nodeValue !== y.nodeValue) { x.nodeValue = y.nodeValue; changed++; } continue; }
+    // Miktar güncellenirken tarih taslağı ve doğrulama uyarısı kullanıcıya aittir.
+    if (x.hasAttribute('data-preserve-on-amount') && y.hasAttribute('data-preserve-on-amount')) continue;
     patchAttrs(x, y);
     changed += morphChildren(x, y);
   }

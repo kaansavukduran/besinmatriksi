@@ -46,7 +46,7 @@ import { PRESETS, MAX_G, amountUnitText, amountControls, perServing, miniAmount 
 import { renderCompare } from './views/compare.js';
 import { setRenderer, toast, requestExtCatalog, catalogPending, activeRecipe, persistRecipes, servingKcal } from './views/ui.js';
 import { renderSettings, renderAbout, RELEASES_URL } from './views/settings.js';
-import { browseControls, knownFood, listLimit, foodList, formChips, renderExplore, matrixForExplore } from './views/explore.js';
+import { browseControls, knownFood, listLimit, foodList, formChips, renderExplore, diaryPlanText, comparisonForExplore, matrixForExplore } from './views/explore.js';
 import { recipeResult, recipeTotalModel, selectedRecipeResult, renderRecipe, renderRecipeSummary, renderRecipeGaps } from './views/recipe.js';
 import { DAY_ACTIONS, bindDayActions } from './actions/day.js';
 import { EXPLORE_ACTIONS, bindExploreActions } from './actions/explore.js';
@@ -381,7 +381,7 @@ function applyRoute(hash) {
   if (r.tab === 'kesfet') {
     const same = r.sel && S.sel && refKey(r.sel) === refKey(S.sel);
     S.sel = r.sel;
-    if (r.sel && !same) S.amount = S.settings.defaultAmount;
+    if (r.sel && !same) { S.amount = S.settings.defaultAmount; S.exConsumed = false; }
     if (r.sel?.t === 'x') requestExtCatalog();
   }
 }
@@ -394,8 +394,12 @@ function syncRoute() {
 function refreshMatrix() {
   const m = $('#matrix');
   if (!m) return render();
-  if (S.tab === 'kesfet' && S.sel) morphHtml(m, matrixForExplore(resolve(S.sel)));
-  else if (S.tab === 'tarif') {
+  if (S.tab === 'kesfet' && S.sel) {
+    const item = resolve(S.sel);
+    morphHtml(m, matrixForExplore(item));
+    const compare = $('.portion-compare');
+    if (compare) morphHtml(compare, comparisonForExplore(item));
+  } else if (S.tab === 'tarif') {
     if (S.recipeDaily) return render();
     const rc = activeRecipe();
     const { r, basisLabel, factor } = recipeResult(rc);
@@ -446,7 +450,11 @@ function setAmount(target, g, { fromSlider = false, fromInput = false } = {}) {
     const sl = box.querySelector('.slider');
     if (sl && !fromSlider) sl.value = String(gramsToSlider(g, MAX_G));
     if (sl) { sl.style.setProperty('--fill', gramsToSlider(g, MAX_G) / SLIDER_STEPS * 100 + '%'); sl.setAttribute('aria-valuetext', `${fmtNum(g)} ${customLiquid ? 'mL' : 'g'}`); }
-    box.querySelectorAll('.pchip').forEach((b) => b.classList.toggle('on', Math.abs(Number(b.dataset.val) - g) < 0.01));
+    box.querySelectorAll('.pchip').forEach((b) => {
+      const selected = Math.abs(Number(b.dataset.val) - g) < 0.01;
+      b.classList.toggle('on', selected);
+      if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', selected);
+    });
     const ps = box.querySelector('.per-serv') || box.parentElement?.querySelector('.per-serv');
     if (ps) ps.textContent = L("porsiyon başı {g} g", { g: fmtNum(g / Number(ps.dataset.perserv)) });
   }
@@ -501,7 +509,7 @@ function selectFood(prefix, ref) {
   if (prefix === 'ex' && ref?.t === 'c') { S.recent = pushRecent(S.recent, ref, knownFood); saveRecent(S.recent); }
   if (prefix === 'ex') {
     if (!S.sel) { S.browseScrollY = window.scrollY; S.browseOpener = focusSelector(document.activeElement); }
-    S.dayFeedback = null; S.sel = ref; S.amount = S.settings.defaultAmount; render();
+    S.dayFeedback = null; S.exConsumed = false; S.sel = ref; S.amount = S.settings.defaultAmount; render();
     const d = $('.detail'); if (d) d.scrollTop = 0;
     window.scrollTo(0, 0); $('#food-title')?.focus({ preventScroll: true });
   } else {
@@ -878,9 +886,19 @@ function onChange(e) {
     S.personalDay = t.value;
     S.personalDayAuto = t.value === localDay();
     const day = $('#explore-day-date');
+    $('#explore-day-toggle').dataset.today = S.personalDayAuto;
     day.dateTime = t.value;
     day.textContent = dateText(t.value);
-    $('#explore-day-plan').textContent = S.personalDayAuto ? L("Bugün · Plan olarak eklenir") : L("Plan olarak eklenir");
+    $('#explore-day-plan').textContent = diaryPlanText();
+    return;
+  }
+  if (t.id === 'explore-entry-type') {
+    S.exConsumed = t.value === 'consumed';
+    $('#explore-day-plan').textContent = diaryPlanText();
+    return;
+  }
+  if (t.id === 'explore-form') {
+    EXPLORE_ACTIONS['ex-form'](t.selectedOptions[0]);
     return;
   }
   if (t.id === 'explore-recipe-target') {

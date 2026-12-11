@@ -20,7 +20,7 @@ export const S = {
   extError: false,
   q: '',
   sel: null, // ref
-  amount: 100,
+  amount: 100, exConsumed: false,
   closed: new Set(['micro', ...MATRIX_SECTIONS.map(section => section.id).filter(id => id !== 'protein')]),
   settings: loadSettings(),
   recipes: loadRecipes(),

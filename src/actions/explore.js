@@ -65,6 +65,11 @@ export const EXPLORE_ACTIONS = {
       if (!saveCustom(list)) { toast(L("Kaydedilemedi: cihaz depolaması kullanılamıyor")); return; }
       setCustomFoods(list); S.customEdit = null; if (S.sel?.t === 'u') S.sel = null; render(); return;
     },
+  'portion-form': async (b) => {
+    const index = b.dataset.f;
+    await EXPLORE_ACTIONS['ex-form'](b);
+    $(`[data-action="portion-form"][data-f="${index}"]`)?.focus();
+  },
   'ex-form': async (b) => { S.sel = { ...S.sel, f: +b.dataset.f }; render(); return; },
   'ex-back': async () => {
     const previous = S.browseOpener;

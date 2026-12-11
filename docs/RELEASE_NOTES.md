@@ -1,4 +1,11 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 92
+# 🫐 Besin Matriksi 1.1.2 Beta 93
+
+- Keşfet’te porsiyonu seçince enerji, makrolar ve verisi bulunan folat, demir, magnezyum ve potasyum değerleri kayıt alanlarından önce görünür. Yüzdeler ayarlardaki referansa bağlıdır.
+- 50, 100, 150 ve 200 gram düğmeleri ile 25 gramlık adımlar eklendi. Hassas giriş, kaydırıcı ve diğer miktarlar korunuyor.
+- Birden fazla biçimi olan besinlerde “Biçimleri karşılaştır” aynı ağırlıktaki değerleri yan yana gösterir. Sütun başlığına dokununca seçimin değişir.
+- Günlüğe “Planladım” veya “Yedim” olarak ekleyebilir, son eklemeyi aynı ekranda geri alabilirsin.
+
+## Beta 92
 
 - **Düzeltme (Safari, iPhone, iPad, macOS):** Ayarlar'da arama yapınca eşleşen kartlar da kayboluyordu. Beta 91'de eklenen başlığın sütun düzenindeki yeri düzeltildi.
 
