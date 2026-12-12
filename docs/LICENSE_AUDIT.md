@@ -103,3 +103,7 @@ eşleme kuralları ve ayıklanan (tahmini/geçici) satırlar `data/raw/USDA_SPEC
 içindedir. Yalnız analitik satırlar alınır; değerler yalnız boş hücreleri doldurur,
 SR28 ölçümü asla değiştirilmez. Atıf metinleri THIRD_PARTY_NOTICES'e gömülüdür.
 Purin veri tabanı Release 3 (2026, kamu malı; Tablo 2 yayımlanmış çalışmalardan derlenmiştir) B132'de alındı: 53 ad eşlemesi tek tek incelendi (`data/raw/USDA_PURINE_R3_NAME_MATCHES.csv`), yalnız tam ve tekil eşleşen 40 kayıt kullanıldı.
+
+## B293 · 12 Aralık 2026
+
+[Health Canada CNF 2015](../data/raw/CNF_2015_SUBSET.json) için [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada), [Japonya MEXT tabloları](../data/raw/MEXT_2023_SUBSET.json) için [MEXT kullanım koşulları](https://www.mext.go.jp/en/other/title01/detail01/1375290.htm) uygulandı. Veri seçimi, birim dönüşümü ve profil ölçeklemesi bildirimde belirtildi. USDA tarif bileşenleri CC0, BLS 4.0 CC BY 4.0 kapsamında.

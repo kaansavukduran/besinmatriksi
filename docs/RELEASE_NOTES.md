@@ -1,4 +1,10 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 94
+# 🫐 Besin Matriksi 1.1.2 Beta 95
+
+- 479 besinin 586 tüketim biçimine 2.340 değer, Tam Katalog’daki 2.969 kayda 5.453 değer eklendi. Önceden kayıtlı miktarlar ve kaynaklar korundu.
+- Pepperoni pizza, kudret narı ve somonlu suşi gibi besinlerde amino asitleri porsiyona göre görebilirsin. USDA tariflerinden hesaplanan 16 profil tahmin olarak işaretli.
+- Aynı kaynaktan üç karotenoid değeri bilindiğinde beta-karoten eşdeğeri hesaplanır. Kaynaklar arasında Health Canada CNF 2015 ve Japonya MEXT 2023 de var.
+
+## Beta 94
 
 - Siyah mercimeğin 18 amino asidi artık karşılaştırmada ve tarifte görünür. 17 değer çimlendirilmemiş beluga örneğinin dağılımından, triptofan genel kuru mercimek oranından tahmin edilir.
 - 183 besinin 209 tüketim biçimine 1.849 değer eklendi. 739 değer BLS kayıtlarından, 1.110 değer hesap veya tahminlerden gelir. Önceden kayıtlı miktarlar ve kaynaklar korundu.

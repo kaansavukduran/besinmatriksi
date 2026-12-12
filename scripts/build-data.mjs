@@ -1,3 +1,4 @@
+import { supplement } from './nutrient-supplements.mjs';
 import { fillBls, fillBeluga, fillFridaAmino } from './composition-fill.mjs';
 import { curatedDietProfile } from '../data/diet-profiles.mjs';
 // Ham kaynaklardan (data/raw) uygulamanın çevrimdışı veri dosyalarını üretir.
@@ -129,6 +130,23 @@ function recipeAllPlant(food) {
 }
 // ---------- USDA FNDDS 2021-2023 (CC0): SR28'de kaydı olmayan hazır içecekler (Türk kahvesi, bitkisel sütlü latte...) ----------
 const fndds = new Map(JSON.parse(gunzipSync(fs.readFileSync(path.join(root, 'data/raw/USDA_FNDDS_2021-2023_SUBSET.json.gz'))).toString('utf8')).map((f) => [f.code, f]));
+const surveyInputs = JSON.parse(raw('USDA_FNDDS_AMINO_INPUTS.json')).records;
+
+// FNDDS ingredient weights are for the whole recipe. Use only unheated, fully linked
+// formulations, with SR28 amino acids for every protein contributor.
+function surveyAmino(code, v, s) {
+  const input = surveyInputs[code];
+  if (!input || !v.protein || AA_KEYS.some(k => v[k] != null)) return;
+  const parts = input.map(([ndb, g]) => ({ g, row: usdaValues(ndb) }));
+  if (parts.some(({ g, row }) => !(g > 0) || row.protein == null)) throw Error(code);
+  const sum = k => parts.reduce((a, { row, g }) => a + (row.protein > 0 ? g * row[k] : 0), 0);
+  const protein = sum('protein');
+  if (!protein || Math.abs(protein / parts.reduce((a, p) => a + p.g, 0) - v.protein) > 0.1 * v.protein) return;
+  const mg = AA_KEYS.map(k => sum(k) * v.protein / protein);
+  if (!mg.every(x => x > 0) || mg.reduce((a, x) => a + x, 0) > 1200 * v.protein) return;
+  AA_KEYS.forEach((k, i) => { v[k] = round(mg[i]); s[k] = 'N'; });
+  return input;
+}
 function fnddsForm(code) {
   const f = fndds.get(code);
   if (!f) throw new Error('FNDDS kodu yok: ' + code);
@@ -142,8 +160,9 @@ function fnddsForm(code) {
     v[key] = u === unitOf.get(key) ? amount : Number((amount * unitFactor(u, unitOf.get(key))).toPrecision(8));
     s[key] = 'N';
   }
+  const aminoInputs = surveyAmino(code, v, s);
   const base = f.p.filter(([d, g]) => d && g > 0 && g <= 1000 && !/not specified/i.test(d)).map(([d, g]) => ({ g, label: trPortion(d), en: d }));
-  return { v, s, portions: [...turkishMeasures(base), ...base], usda: { fndds: code, fdc: f.fdcId, desc: f.desc, ingredients: f.in } };
+  return { v, s, portions: [...turkishMeasures(base), ...base], usda: { fndds: code, fdc: f.fdcId, desc: f.desc, ingredients: f.in, ...(aminoInputs ? { aminoInputs } : {}) } };
 }
 
 // ---------- USDA özel veri tabanları (kamu malı / CC0): SR Legacy 2018, İyot 4.0, Kolin 2, Proantosiyanidin 2.1 ----------
@@ -614,6 +633,7 @@ for (const food of FOODS) {
     if (bls) f.bls = bls;
     const fridaAmino = fillFridaAmino(f, AA_KEYS);
     if (fridaAmino) f.fridaAmino = fridaAmino;
+    if (f.usda?.ndb) Object.assign(f, supplement(f.usda.ndb, f.v, f.s, food.drop?.[f.key]));
     if (food.id === 'siyah_mercimek' && f.key === 'kuru') fillBeluga(f, usdaValues('16069'), AA_KEYS);
     // Ham USDA ortalamasında aykırı numune (ör. kuru nohutta 329 mg Mn içeren tek örnek) → katalogda açıkça belirtilen bileşen gösterilmez
     for (const k of food.drop?.[f.key] || []) { if (f.v) delete f.v[k]; if (f.s) delete f.s[k]; }
@@ -704,8 +724,9 @@ for (const [ndb, d] of des) {
   fillFromFoundation(ndb, v, fsTags);
   fillFromExtra(ndb, v, fsTags);
   sanitize(v, fsTags);
+  const extra = supplement(ndb, v, fsTags);
   const diet = dietOf(d.grp, name, branded, v);
-  ext.push({ n: ndb, g: d.grp, en: name, sci: d.sci || null, r: d.refuse, rd: d.refDesc || null, p: usdaPortions(ndb), v,
+  ext.push({ ...extra, n: ndb, g: d.grp, en: name, sci: d.sci || null, r: d.refuse, rd: d.refDesc || null, p: usdaPortions(ndb), v,
     diet, ...(Object.keys(fsTags).length ? { fs: fsTags } : {}), ...(diet === 'animal' ? { a: 1 } : {}), ...(branded ? { branded: true } : {}) });
 }
 ext.sort((a, b) => a.en.localeCompare(b.en, 'en'));
@@ -729,8 +750,8 @@ for (const fm of allForms) {
   if (fm.usda?.fndds) fnddsForms++;
 }
 const meta = {
-  sources: 'USDA SR28 (2015) tam ASCII; USDA FoodData Central Foundation Foods (2026); USDA Flavonoid 3.3 (2018); USDA İzoflavon 2.1 (2015); USDA SR Legacy (2018); USDA İyot 4.0 (2024); USDA Kolin 2 (2008); USDA Proantosiyanidin 2.1 (2018); USDA Pürin 3 (2026); UK CoFID 2021 (boşluk doldurma); Matvaretabellen, Anses–Ciqual 2025, DTU Frida 5.5 ve BLS 4.0 (CC BY 4.0)',
-  sourcesEn: 'USDA SR28 (2015) full ASCII; USDA FoodData Central Foundation Foods (2026); USDA Flavonoid 3.3 (2018); USDA Isoflavone 2.1 (2015); USDA SR Legacy (2018); USDA Iodine 4.0 (2024); USDA Choline 2 (2008); USDA Proanthocyanidin 2.1 (2018); USDA Purine 3 (2026); UK CoFID 2021 (gap filling); Matvaretabellen, Anses–Ciqual 2025, DTU Frida 5.5 and BLS 4.0 (CC BY 4.0)',
+  sources: 'USDA SR28 (2015) tam ASCII; USDA FoodData Central Foundation Foods (2026); USDA Flavonoid 3.3 (2018); USDA İzoflavon 2.1 (2015); USDA SR Legacy (2018); USDA İyot 4.0 (2024); USDA Kolin 2 (2008); USDA Proantosiyanidin 2.1 (2018); USDA Pürin 3 (2026); UK CoFID 2021 (boşluk doldurma); Matvaretabellen, Anses–Ciqual 2025, DTU Frida 5.5 ve BLS 4.0 (CC BY 4.0); Health Canada CNF 2015, MEXT 2023',
+  sourcesEn: 'USDA SR28 (2015) full ASCII; USDA FoodData Central Foundation Foods (2026); USDA Flavonoid 3.3 (2018); USDA Isoflavone 2.1 (2015); USDA SR Legacy (2018); USDA Iodine 4.0 (2024); USDA Choline 2 (2008); USDA Proanthocyanidin 2.1 (2018); USDA Purine 3 (2026); UK CoFID 2021 (gap filling); Matvaretabellen, Anses–Ciqual 2025, DTU Frida 5.5 and BLS 4.0 (CC BY 4.0); Health Canada CNF 2015, MEXT 2023',
   dataPolicy: 'USDA public domain / CC0; IFCT ve IFCT tabanlı tahminler dağıtıma dahil değil',
   unavailableForms: allForms.filter((f) => f.unavailable).length,
   volumeOnlyForms: allForms.filter((f) => f.volumeMeasurement).length,

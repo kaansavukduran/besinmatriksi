@@ -1,7 +1,7 @@
 // node scripts/report-data-gaps.mjs [--summary] [--extended]
 import fs from 'node:fs';
 import { decodeDB, decodeExt } from '../src/foods-codec.js';
-import { scaleItem } from '../src/calc.js';
+import { isEstimate, scaleItem } from '../src/calc.js';
 import { NUTRIENTS } from '../src/nutrients.js';
 
 const args = new Set(process.argv.slice(2));
@@ -28,7 +28,7 @@ if (args.has('--summary')) {
         counts.available++;
         const source = app.s[nutrient.key];
         if (source === 'z') counts.assumedZero++;
-        if (['r', 'e', 'N', 'E', 'R', 'J', 'Q', 'W'].includes(source)) counts.estimated++;
+        if (isEstimate(app, nutrient.key)) counts.estimated++;
         if (source === 'd') counts.calculated++;
       }
     }

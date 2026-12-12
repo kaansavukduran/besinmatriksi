@@ -1,3 +1,4 @@
+import { compatible } from './nutrient-supplements.mjs';
 import frida from '../data/raw/FRIDA_55_AMINO.json' with { type: 'json' };
 import bls from '../data/raw/BLS_4_SUBSET.json' with { type: 'json' };
 import beluga from '../data/raw/BELUGA_AA.json' with { type: 'json' };
@@ -7,11 +8,11 @@ import { unitFactor } from '../data/usda-nutrients.mjs';
 const records = new Map(bls.records.map(row => [row.ndb, row]));
 if (records.size !== bls.records.length) throw Error('BLS eşlemesi yineleniyor');
 const published = new Set(['Analyse', 'Literatur', 'Nährstoffdatenbank', 'Aggregation']);
-const estimates = new Set(['Rezeptberechnung', 'Formelberechnung', 'Musterberechnung', 'Reskalierung']);
+const estimates = new Set(['Rezeptberechnung', 'Formelberechnung', 'Übernommener Wert', 'Musterberechnung', 'Reskalierung']);
 const units = {
   'µg': 'biotin cr mo fluoride vitk k2 b12 d3 d2 folate bcarotene cu mn',
   mg: 'chloride b6 vitc panto vite toc_b toc_g toc_d t3_a niacin thiamin riboflavin zn ca fe mg p k na',
-  g: 'citric malic tartaric starch glucose fructose galactose maltose sucrose sugars fiber_sol fiber_insol la ala_fa',
+  g: 'fiber fiber_hmw fiber_lmw n3 n6 epa dpa dha aa_fa f20d2 f20d3 citric malic tartaric starch glucose fructose galactose maltose sucrose sugars fiber_sol fiber_insol la ala_fa',
 };
 const from = Object.fromEntries(Object.entries(units).flatMap(([unit, keys]) => keys.split(' ').map(k => [k, unit])));
 const positive = n => Number.isFinite(n) && n > 0;
@@ -40,6 +41,8 @@ export function fillBls(form, aa, aminoOnly = false) {
     limit(v.f18d3_t, ['ala_fa']);
     limit(v.pufa, ['la', 'ala_fa', 'f20d2', 'f20d3', 'aa_fa', 'epa', 'dpa', 'dha', 'f22d2'], 1000);
     for (const [k, value] of Object.entries(added)) {
+      // An assumed zero for total D does not refute a separately reported D2 result.
+      if (!(k === 'd2' && s.vitd === 'z') && !compatible(v, { [k]: value })) continue;
       v[k] = value;
       s[k] = estimates.has(row.values[k][1]) ? 'R' : 'G';
     }

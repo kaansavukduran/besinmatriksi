@@ -1,6 +1,6 @@
 // Miktar ölçekleme, tarif toplamı ve hesaplanan göstergeler
 
-const estimates = new Set(['R', 'J', 'Q', 'W', 'E', 'r', 'e', 'N']);
+const estimates = new Set(['R', 'J', 'Q', 'W', 'K', 'X', 'E', 'r', 'e', 'N']);
 export const isEstimate = (r, key) => estimates.has(r.s?.[key]) || !!r.mixedEstimates?.[key];
 
 export function scaleItem(item, grams) {
@@ -15,11 +15,22 @@ export function scaleItem(item, grams) {
     const basis = s.lys === 'i' && alt.protein != null ? alt.protein : v.protein;
     v._aaProtein = basis;
   }
-  return { v, s, alt, sd, grams, n: 1, name: item.name };
+  const mixedEstimates = {};
+  if (s.carb_avail === 'd' && (estimates.has(s.fiber) || estimates.has(s.carb))) mixedEstimates.carb_avail = true;
+  if (s.salt === 'd' && estimates.has(s.na)) mixedEstimates.salt = true;
+  if (s.energy_kj === 'd' && estimates.has(s.energy)) mixedEstimates.energy_kj = true;
+  return { v, s, alt, sd, grams, n: 1, name: item.name, mixedEstimates };
 }
 
 function addDerived(v, s) {
-  if (v.na != null) { v.salt = (v.na * 2.5) / 1000; s.salt = 'd'; }
+  // CARTBEQ. Keep the three carotenoids on one common basis and reject assumed zeros.
+  if (v.bcar_eq == null && v.bcarotene != null && v.acarotene != null && v.bcrypto != null &&
+      s.bcarotene === s.acarotene && s.bcarotene === s.bcrypto &&
+      s.bcarotene !== 'z' && !estimates.has(s.bcarotene)) {
+    const eq = v.bcarotene + (v.acarotene + v.bcrypto) / 2;
+    if (eq > 0) { v.bcar_eq = eq; s.bcar_eq = 'd'; }
+  }
+  if (v.na != null && v.salt == null) { v.salt = (v.na * 2.5) / 1000; s.salt = 'd'; }
   if (v.energy_kj == null && v.energy != null) { v.energy_kj = v.energy * 4.184; s.energy_kj = 'd'; }
   if (v.carb_avail == null && v.carb != null && v.fiber != null) { v.carb_avail = Math.max(0, v.carb - v.fiber); s.carb_avail = 'd'; }
 }

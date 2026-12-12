@@ -318,6 +318,10 @@ export const ALLERGENS = {
 };
 
 export const SOURCES = {
+  H: { short: 'CNF 2015', long: 'Health Canada, Canadian Nutrient File 2015' },
+  K: { short: 'CNF tahmini', long: 'Health Canada, Canadian Nutrient File 2015 tablosunda hesaplanan değer.' },
+  V: { short: 'MEXT 2023', long: 'MEXT, Standard Tables of Food Composition in Japan, 2023' },
+  X: { short: 'MEXT tahmini', long: 'MEXT 2023 tahmini veya protein miktarına göre ölçeklenen amino asit profili.' },
   G: { short: 'BLS 4.0', long: 'Max Rubner-Institut, Bundeslebensmittelschlüssel 4.0 (2025, CC BY 4.0)' },
   R: { short: 'BLS tahmini', long: 'BLS 4.0 hesabı veya protein miktarına göre ölçeklenen amino asit profili' },
   J: { short: 'Frida tahmini', long: 'Frida 5.5 amino asit profili protein miktarına göre ölçeklendi.' },

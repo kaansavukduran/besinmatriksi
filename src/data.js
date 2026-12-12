@@ -82,6 +82,7 @@ export function resolve(ref) {
       study: form.study || null,
       labelRecord: form.labelRecord || null,
       volumeMeasurement: form.volumeMeasurement || null,
+      cnf: form.cnf, mext: form.mext,
       bls: form.bls || null, fridaAmino: form.fridaAmino || null,
       frida: form.frida || null,
     };
@@ -97,7 +98,7 @@ export function resolve(ref) {
     for (const k of Object.keys(f.v)) s[k] = f.fs?.[k] || 'u';
     const liquid = f.g === '1400' || f.g === '0400';
     return {
-      ref, ext: f, animal: !!f.a, name: f.en, formLabel: L('USDA tanımı'), cat: 'ext:' + f.g,
+      ref, ext: f, cnf: f.cnf, mext: f.mext, animal: !!f.a, name: f.en, formLabel: L('USDA tanımı'), cat: 'ext:' + f.g,
       liquid,
       density: liquid ? volumeDensity(f.p) : null,
       customLiquid: false,

@@ -14,11 +14,11 @@ const MEASURED_ZERO_SRC = new Set(['u', 'i', 'k', 'f', 'F', 'N', 'y', 'L', 'I', 
 
 const nl = nutrientLabel;
 
-const SRC_LABEL = { r: 'Tahmin (tarif)', u: 'USDA', N: 'USDA FNDDS', F: 'USDA FDC', f: 'USDA Flavonoid', y: 'USDA İzoflavon', L: 'USDA SR Legacy', I: 'USDA İyot', C: 'USDA Kolin', P: 'USDA Proantosiyanidin', U: 'USDA Pürin', B: 'UK CoFID 2021', G: SOURCES.G.short, R: SOURCES.R.short, J: SOURCES.J.short, Q: SOURCES.Q.short, W: SOURCES.W.short, M: SOURCES.M.short, A: SOURCES.A.short, D: SOURCES.D.short, S: SOURCES.S.short, E: SOURCES.E.short, T: SOURCES.T.short, z: 'Varsayılan 0', i: 'IFCT', e: 'Tahmin', d: 'Hesap', m: 'Karma', k: 'Etiket' };
+const SRC_LABEL = { r: 'Tahmin (tarif)', u: 'USDA', N: 'USDA FNDDS', F: 'USDA FDC', f: 'USDA Flavonoid', y: 'USDA İzoflavon', L: 'USDA SR Legacy', I: 'USDA İyot', C: 'USDA Kolin', P: 'USDA Proantosiyanidin', U: 'USDA Pürin', B: 'UK CoFID 2021', H: SOURCES.H.short, K: SOURCES.K.short, V: SOURCES.V.short, X: SOURCES.X.short, G: SOURCES.G.short, R: SOURCES.R.short, J: SOURCES.J.short, Q: SOURCES.Q.short, W: SOURCES.W.short, M: SOURCES.M.short, A: SOURCES.A.short, D: SOURCES.D.short, S: SOURCES.S.short, E: SOURCES.E.short, T: SOURCES.T.short, z: 'Varsayılan 0', i: 'IFCT', e: 'Tahmin', d: 'Hesap', m: 'Karma', k: 'Etiket' };
 const SRC_TITLE = {
   r: SOURCES.r.long, u: SOURCES.u.long, N: SOURCES.N.long, F: SOURCES.F.long, f: SOURCES.f.long, y: SOURCES.y.long, L: SOURCES.L.long, I: SOURCES.I.long, C: SOURCES.C.long, P: SOURCES.P.long, B: SOURCES.B.long, U: SOURCES.U.long, z: SOURCES.z.long, i: SOURCES.i.long, e: SOURCES.e.long,
   d: 'Diğer ölçülmüş değerlerden hesaplandı (ör. tuz = sodyum × 2,5)', m: 'Tarifteki malzemeler farklı kaynaklardan', k: 'Kullanıcının ürün etiketinden girdiği değer',
-  G: SOURCES.G.long, R: SOURCES.R.long, J: SOURCES.J.long, Q: SOURCES.Q.long, W: SOURCES.W.long, M: SOURCES.M.long, A: SOURCES.A.long, D: SOURCES.D.long, S: SOURCES.S.long, E: SOURCES.E.long, T: SOURCES.T.long,
+  H: SOURCES.H.long, K: SOURCES.K.long, V: SOURCES.V.long, X: SOURCES.X.long, G: SOURCES.G.long, R: SOURCES.R.long, J: SOURCES.J.long, Q: SOURCES.Q.long, W: SOURCES.W.long, M: SOURCES.M.long, A: SOURCES.A.long, D: SOURCES.D.long, S: SOURCES.S.long, E: SOURCES.E.long, T: SOURCES.T.long,
 };
 
 export function estimateNote(results) {
@@ -41,6 +41,8 @@ export function sourceRecordId(s, item) {
   if (s === 'B' && item.cofid) return `CoFID ${item.cofid}`;
   if (s === 'M' && item.matvaretabellen) return `Matvaretabellen ${item.matvaretabellen.id}`;
   if (s === 'A' && item.ciqual) return `Ciqual ${item.ciqual.id}`;
+  if ((s === 'H' || s === 'K') && item.cnf) return 'CNF ' + item.cnf;
+  if ((s === 'V' || s === 'X') && item.mext) return 'MEXT ' + item.mext;
   if ((s === 'G' || s === 'R') && item.bls) return 'BLS ' + item.bls.code;
   if (s === 'J' && item.fridaAmino) return 'Frida ' + item.fridaAmino;
   if (s === 'Q') return '10.3389/fpls.2021.754287 · 06.256 · NDB 16069';
@@ -295,6 +297,9 @@ function identityCard(item, r, cfg, ctx) {
       const detail = item.usda ? ` · ${onlyChloride ? L('Klorür kaynağı') : L("yalnız USDA'da eksik ölçümler için")}` : '';
       rows.push([SOURCES.A.short, `<span lang="en">${esc(row.name)}</span> · ${esc(row.id)}${detail}`]);
     }
+    if (item.usda?.aminoInputs) rows.push([L('Amino asit tahmini'), L('USDA tarifindeki malzemelerin amino asit dağılımı, toplam proteine göre ölçeklendi.') + ' ' + item.usda.aminoInputs.map(([ndb, g]) => 'NDB ' + esc(ndb) + ' · ' + fmtNum(g, 'high') + ' g').join(', ')]);
+    if (item.cnf) rows.push(['CNF 2015', 'Health Canada · ' + esc(item.cnf)]);
+    if (item.mext) rows.push(['MEXT 2023', '<a href="https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html" target="_blank" rel="noopener">MEXT · ' + esc(item.mext) + '</a>']);
     if (item.bls) rows.push(['BLS 4.0', `<a href="https://doi.org/10.25826/Data20251217-134202-0" target="_blank" rel="noopener" lang="en">${esc(item.bls.name)}</a> · ${esc(item.bls.code)}`]);
     if (item.fridaAmino) rows.push([SOURCES.J.short, `<a href="https://frida.fooddata.dk/food/${item.fridaAmino}?lang=en" target="_blank" rel="noopener">Frida ${item.fridaAmino}</a>`]);
     if (item.s?.his === 'Q') rows.push([SOURCES.Q.short, '<a href="https://doi.org/10.3389/fpls.2021.754287" target="_blank" rel="noopener">Bautista-Expósito et al. (2021) · BL, 0 h</a> · NDB 16069 · 06.256. ' + L("Hidroliz sonrası aspartik asit asparajini, glutamik asit glutamini de içerir. Kükürtlü amino asitlerde ölçüm kaybı skoru etkileyebilir.")]);
