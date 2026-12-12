@@ -1,5 +1,5 @@
 Besin Matriksi
-Version: 1.1.2-beta.93
+Version: 1.1.2-beta.94
 License: MIT
 
 MIT License
@@ -1150,13 +1150,29 @@ Adapted subset with selected positive numerical values and app nutrient keys. Se
 
 ========================================
 
+Bundeslebensmittelschlüssel 4.0
+Version: 2025
+License: CC BY 4.0
+
+Max Rubner-Institut (2025). https://doi.org/10.25826/Data20251217-134202-0. Selected values matched to USDA foods. Units converted, amino acid profiles scaled by protein, some ingredients used in recipe estimates. https://creativecommons.org/licenses/by/4.0/
+
+========================================
+
+Beluga lentil amino acid distribution
+Version: 2021
+License: CC BY 4.0
+
+Bautista-Expósito et al. (2021). https://doi.org/10.3389/fpls.2021.754287. Table 2 (BL, 0 h), normalised and scaled using Matvaretabellen 06.256 and USDA SR28 16069. Tryptophan estimated separately. https://creativecommons.org/licenses/by/4.0/
+
+========================================
+
 Danish Food Composition Database Frida 5.5
 Version: 5.5 (November 2025)
 License: CC BY 4.0
 
 Langwagen M., Jacobsen J., Christensen T. and Poulsen A. DTU National Food Institute. https://doi.org/10.11583/DTU.29500682
 Licence: https://creativecommons.org/licenses/by/4.0/
-Adapted subset of numerical results, filtered and rounded by the application. See data/raw/FRIDA_55_SUBSET.json.
+Adapted subset of numerical results, filtered and rounded by the application. Selected amino acids scaled by protein. See data/raw/FRIDA_55_SUBSET.json and FRIDA_55_AMINO.json.
 
 ========================================
 

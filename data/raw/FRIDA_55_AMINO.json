@@ -1,0 +1,110 @@
+{
+  "source": "DTU National Food Institute, Frida 5.5",
+  "doi": "https://doi.org/10.11583/DTU.29500682",
+  "license": "CC BY 4.0",
+  "basis": "Data_Normalised ResVal per 100 g edible portion. Protein in g, amino acids in mg. Positive values only.",
+  "records": [
+    {
+      "ndb": "09016",
+      "id": 194,
+      "name": "Apple juice, canned or bottled",
+      "protein": 0.0625,
+      "amino": {
+        "his": 1,
+        "ile": 2,
+        "leu": 3.2,
+        "lys": 3,
+        "met": 0.6,
+        "phe": 1.6,
+        "thr": 1.8,
+        "trp": 0.6,
+        "val": 2.4,
+        "cys": 0.2,
+        "tyr": 1,
+        "arg": 1.4,
+        "gly": 1.8,
+        "pro": 1.9,
+        "ala": 2.6,
+        "asp": 18.2,
+        "glu": 5.2,
+        "ser": 2.6
+      }
+    },
+    {
+      "ndb": "19120",
+      "id": 675,
+      "name": "Chocolate, milk",
+      "protein": 7.1,
+      "amino": {
+        "his": 170.4,
+        "ile": 352.16,
+        "leu": 647.52,
+        "lys": 556.64,
+        "met": 159.04,
+        "phe": 340.8,
+        "thr": 204.48,
+        "trp": 72.704,
+        "val": 477.12,
+        "cys": 31.808,
+        "tyr": 227.2,
+        "arg": 238.56,
+        "gly": 170.4,
+        "pro": 681.6,
+        "ala": 227.2,
+        "asp": 568,
+        "glu": 1295.04,
+        "ser": 386.24
+      }
+    },
+    {
+      "ndb": "14215",
+      "id": 117,
+      "name": "Coffee, instant, prepared with water",
+      "protein": 0.0848,
+      "amino": {
+        "his": 1.76,
+        "ile": 1.76,
+        "leu": 4.16,
+        "lys": 0.848,
+        "phe": 2.56,
+        "thr": 0.848,
+        "val": 2.56,
+        "cys": 1.76,
+        "tyr": 1.76,
+        "arg": 0.848,
+        "gly": 3.36,
+        "pro": 3.36,
+        "ala": 2.56,
+        "asp": 4.16,
+        "glu": 16.96,
+        "ser": 0.848
+      }
+    },
+    {
+      "ndb": "19270",
+      "id": 1921,
+      "name": "Chocolate ice cream",
+      "protein": 4.2108,
+      "amino": {
+        "his": 75.35,
+        "ile": 139,
+        "leu": 280,
+        "lys": 224,
+        "met": 72,
+        "phe": 150.5,
+        "thr": 137.5,
+        "trp": 33.2,
+        "val": 184,
+        "cys": 34,
+        "tyr": 103,
+        "arg": 117.5,
+        "gly": 87.75,
+        "pro": 255,
+        "ala": 123,
+        "asp": 271,
+        "glu": 625,
+        "ser": 175.5
+      }
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 // Yaygın vitamin/mineraller: ayrıntılı matriksin yerine geçmeyen kısa okuma yüzeyi.
+import { isEstimate } from './calc.js';
 import { NUTRIENT_BY_KEY, SOURCES } from './nutrients.js';
 import { normalizeSettings, referenceFor } from './settings.js';
 import { referenceLabel } from './references.js';
@@ -35,7 +36,7 @@ export function micronutrientSummary(result, settings = {}) {
       const candidatePercent = cfg.showNrv && hasValue && coverageKnown && referenceValue != null ? raw / referenceValue * 100 : null;
       const percent = Number.isFinite(candidatePercent) ? candidatePercent : null;
       return {
-        key, nutrient, value: hasValue ? raw : null, source: hasValue ? r.s?.[key] || null : null,
+        key, nutrient, estimated: hasValue && isEstimate(r, key), value: hasValue ? raw : null, source: hasValue ? r.s?.[key] || null : null,
         contributors, count, coverageKnown, partial, status, reportedZero: hasValue && raw === 0,
         reference, referenceValue, percent, barPercent: percent == null ? null : Math.min(100, percent),
       };
@@ -70,6 +71,7 @@ function renderRow(row, cfg, baseSource, contributions) {
   const lowerBound = row.partial ? '≥ ' : '';
   const value = missing ? L('veri yok') : `${lowerBound}${amount.n} ${esc(amount.u)}`;
   const meta = [];
+  if (row.estimated && (!cfg.showSource || row.source === 'm' || row.source === baseSource)) meta.push(L('Tahmin'));
   if (row.partial) meta.push(L('Kısmi toplam · {a}/{b} malzemede veri', { a: row.contributors, b: row.count }));
   else if (row.status === 'unverified') meta.push(L('Malzeme kapsamı bilinmiyor'));
   if (row.reportedZero) meta.push(row.source === 'z' ? L('Varsayılan 0') : L('Kayıtlı değer 0'));

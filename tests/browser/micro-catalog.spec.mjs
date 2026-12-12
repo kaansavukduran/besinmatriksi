@@ -8,10 +8,10 @@ test('B280 fresh and dried okara retain distinct measurements and recipe sources
   await seedSettings(page, { language: 'en', showSource: true });
   await page.goto('/');
   await pick(page, 'okara', 'okara');
-  await page.getByRole('button', { name: 'Fresh (Japan)', exact: true }).click();
+  await page.locator('#explore-form').selectOption({ label: 'Fresh (Japan)' });
   await expect(page.locator('[data-overview="fiber"]')).toContainText('11.5');
   await page.locator('[data-action="ex-add-recipe"]').click();
-  await page.getByRole('button', { name: 'Dried (Japan)', exact: true }).click();
+  await page.locator('#explore-form').selectOption({ label: 'Dried (Japan)' });
   await expect(page.locator('[data-overview="fiber"]')).toContainText('43.6');
   await page.locator('[data-action="ex-add-recipe"]').click();
   await tab(page, 'tarif');
@@ -26,7 +26,7 @@ test('B279 kaynak tahmini tarif katkısı ve CSV içinde ölçümden ayırt edil
   await seedSettings(page, { language: 'en', showSource: true });
   await page.goto('/');
   await pick(page, 'tempeh', 'tempeh');
-  await page.getByRole('button', { name: 'Japanese food composition table', exact: true }).click();
+  await page.locator('#explore-form').selectOption({ label: 'Japanese food composition table' });
   await expect(page.locator('#matrix [data-basic="fiber"] b')).toContainText('10.2');
   await expect(page.locator('#matrix .idcard')).toContainText('MEXT-04063');
   await page.locator('[data-action="ex-add-recipe"]').click();

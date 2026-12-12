@@ -1,0 +1,14 @@
+{
+  "author": "Bautista-Expósito et al.",
+  "year": 2021,
+  "title": "Lentil and Fava Bean With Contrasting Germination Kinetics: A Focus on Digestion of Proteins and Bioactivity of Resistant Peptides",
+  "url": "https://doi.org/10.3389/fpls.2021.754287",
+  "license": "CC BY 4.0",
+  "basis": "Table 2, BL, GT 0 h. Percentage of total hydrolysed amino acids, not percentage of protein. Asp includes Asn and Glu includes Gln. No tryptophan reported.",
+  "percent": {
+    "arg": 5.25, "thr": 3.21, "his": 2.76, "lys": 8.62, "phe": 5.99,
+    "leu": 6.37, "met": 0.31, "ile": 2.62, "val": 3.90, "cys": 0.78,
+    "tyr": 1.78, "pro": 4.51, "ala": 5.85, "gly": 6.21, "ser": 7.15,
+    "glu": 20.40, "asp": 14.31
+  }
+}

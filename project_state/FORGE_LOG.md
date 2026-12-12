@@ -1657,3 +1657,9 @@
 - 384 birim testi geçti. Veri üretiminde katalog farkı yok. Lisanslar, PWA ve tek dosya derlemesi, ilk yük 487,8 KB gzip. 52 Chromium ve 32 Firefox/WebKit testi geçti. Firefox yerel test profili ve WebKit WPE çalıştırıcısı kullanıldı. Telefon tarayıcı benzetimi, fiziksel cihaz sınanmadı.
 - Sonraki kontrol iki canlı adreste güncelleme ve çevrimdışı açılış.
 - Cloudflare Pages üzerinde beta.93 doğrulandı. 150 g haşlanmış nohut, %129 folat, biçim kıyası ve çevrimdışı günlük testi geçti. GitHub Pages yayın kuyruğunda. Yeni başlık çizimi ve üç biçimli ürün seçimini kullanan eski testler güncellendi. Chromium’da ek 26 senaryo ve dört tarayıcı yapılandırmasında iki arayüz senaryosu geçti.
+
+## B292 · 2026-12-12 · 1.1.2-beta.94
+
+- `kaansavukduran/besinmatriksi`, main, taban `e33879e`. Beluga için 17 dağılım tahmini ve ayrı triptofan tahmini eklendi. BLS, Frida ve tarifler dahil 183 besinde 1.849 yeni değer var.
+- RUNTIME_TESTED. 386 birim testi, Chromium masaüstü ve telefon görünümünde 54 senaryo, Firefox ve WebKit’te 10 senaryo geçti. 100 g ve 50 g karşılaştırması ile tarif kaynağı Türkçe ve İngilizce denendi. Fiziksel cihazlar denenmedi.
+- Sıradaki iş eksik amino asitleri ve enerji ölçümlerini, ürün ve hazırlama yöntemine uygun kaynaklarla tamamlamak. 465 gram temelli biçimde 18 amino asidin en az biri eksik.

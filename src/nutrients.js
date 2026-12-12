@@ -318,6 +318,11 @@ export const ALLERGENS = {
 };
 
 export const SOURCES = {
+  G: { short: 'BLS 4.0', long: 'Max Rubner-Institut, Bundeslebensmittelschlüssel 4.0 (2025, CC BY 4.0)' },
+  R: { short: 'BLS tahmini', long: 'BLS 4.0 hesabı veya protein miktarına göre ölçeklenen amino asit profili' },
+  J: { short: 'Frida tahmini', long: 'Frida 5.5 amino asit profili protein miktarına göre ölçeklendi.' },
+  Q: { short: 'Beluga tahmini', long: 'Beluga çalışmasındaki dağılım, protein ve kuru mercimek verileriyle miligrama çevrildi.' },
+  W: { short: 'Mercimek tahmini', long: 'Triptofan, genel kuru mercimeğin triptofan ve protein oranından tahmin edildi.' },
   u: { short: 'USDA SR28', long: 'USDA ARS, National Nutrient Database for Standard Reference, Release 28 (2015, kamu malı)' },
   i: { short: 'IFCT 2017', long: 'Longvah T. ve ark., Indian Food Composition Tables 2017, NIN-ICMR (Hindistan örnekleri; @ifct2017/compositions paketi)' },
   f: { short: 'USDA Flavonoid', long: 'USDA ARS, Database for the Flavonoid Content of Selected Foods, Release 3.3 (2018, CC0)' },

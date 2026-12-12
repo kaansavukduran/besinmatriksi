@@ -1,4 +1,10 @@
-# 🫐 Besin Matriksi 1.1.2 Beta 93
+# 🫐 Besin Matriksi 1.1.2 Beta 94
+
+- Siyah mercimeğin 18 amino asidi artık karşılaştırmada ve tarifte görünür. 17 değer çimlendirilmemiş beluga örneğinin dağılımından, triptofan genel kuru mercimek oranından tahmin edilir.
+- 183 besinin 209 tüketim biçimine 1.849 değer eklendi. 739 değer BLS kayıtlarından, 1.110 değer hesap veya tahminlerden gelir. Önceden kayıtlı miktarlar ve kaynaklar korundu.
+- Yaklaşık değerler ayrıntılı matrikste ve karşılaştırma tablosunda ≈ ile işaretlenir. Karışık tariflerde tahmin bilgisi toplam ve CSV içinde korunur.
+
+## Beta 93
 
 - Keşfet’te porsiyonu seçince enerji, makrolar ve verisi bulunan folat, demir, magnezyum ve potasyum değerleri kayıt alanlarından önce görünür. Yüzdeler ayarlardaki referansa bağlıdır.
 - 50, 100, 150 ve 200 gram düğmeleri ile 25 gramlık adımlar eklendi. Hassas giriş, kaydırıcı ve diğer miktarlar korunuyor.

@@ -1,8 +1,8 @@
 import { S } from '../state.js';
 import { resolve, formName } from '../data.js';
 import { NUTRIENTS, NUTRIENT_BY_KEY, SECTIONS } from '../nutrients.js';
-import { scaleItem, assessAmino } from '../calc.js';
-import { BASIC_KEYS, macroPie } from '../matrix.js';
+import { scaleItem, assessAmino, isEstimate } from '../calc.js';
+import { BASIC_KEYS, macroPie, estimateNote } from '../matrix.js';
 import { esc, fmtNum, fmtAmount, fmtPct } from '../util.js';
 import { L, t } from '../i18n.js';
 import { nutrientLabel } from '../i18n-nutrients.js';
@@ -60,10 +60,10 @@ export function renderCompare() {
       const max = Math.max(...vals.filter((x) => x != null));
       const refs = basic && S.settings.showNrv ? dailyRefs(n.key, { ...pr, custom: S.settings.referenceMode === 'custom' ? S.settings.targets : null }) : [];
       const pcts = (x) => refs.length ? `<small class="cpct">${refs.map((ref) => `${refs.length > 1 ? L(ref.who === 'female' ? "K" : "E") + ' ' : ''}${fmtPct((x / ref.value) * 100)}`).join(' · ')}</small>` : '';
-      return `<tr><th scope="row">${esc(nutrientLabel(n))} <span class="unit">${esc(n.unit)}</span></th>${vals.map((x) => {
+      return `<tr data-component="${n.key}"><th scope="row">${esc(nutrientLabel(n))} <span class="unit">${esc(n.unit)}</span></th>${vals.map((x, col) => {
         if (x == null) return `<td class="miss">${L("veri yok")}</td>`;
         const w = max > 0 ? (x / max) * 100 : 0;
-        return `<td class="${x === max && items.length > 1 && max > 0 ? 'best' : ''}"><span class="cbar"><i style="width:${w.toFixed(1)}%"></i></span>${fmtAmount(x, n.unit, S.settings.precision).n}${fmtAmount(x, n.unit).u !== n.unit ? ' ' + fmtAmount(x, n.unit).u : ''}${pcts(x)}</td>`;
+        return `<td class="${x === max && items.length > 1 && max > 0 ? 'best' : ''}"><span class="cbar"><i style="width:${w.toFixed(1)}%"></i></span>${isEstimate(rs[col], n.key) ? "≈" : ""}${fmtAmount(x, n.unit, S.settings.precision).n}${fmtAmount(x, n.unit).u !== n.unit ? ' ' + fmtAmount(x, n.unit).u : ''}${pcts(x)}</td>`;
       }).join('')}</tr>`;
     };
     const basicRows = [`<tr class="secrow basic"><th colspan="${items.length + 1}">${L("Temel besin değerleri")}${S.settings.showNrv ? ` <small class="muted">${pr.sex || S.settings.referenceMode === 'custom' ? L("% günlük referans") : L("% günlük referans · K: ortalama kadın, E: ortalama erkek")}</small>` : ''}</th></tr>`];
@@ -89,6 +89,7 @@ export function renderCompare() {
     const aminoChart = compareAminoChart(items.map(({ item }, j) => ({ name: item.name, amino: assessAmino(rs[j]) })), (x) => fmtPct(x), (x) => L(x), S.cmpAminoOpen ?? !isPhone());
     table += `
       ${matchAmounts(items)}
+      ${rs.some(r => Object.keys(r.s).some(k => isEstimate(r, k))) ? estimateNote(rs) : ''}
       ${nutrientTable(items, basicRows, { basic: true })}
       <details class="compare-details" data-ux-details="compare-details" ${S.uxDetails?.['compare-details'] ? 'open' : ''}>
         <summary id="compare-details-toggle">${L("Ayrıntılı besin değerleri")}</summary>

@@ -2,7 +2,7 @@
   {
     "id": "app",
     "name": "Besin Matriksi",
-    "version": "1.1.2-beta.93",
+    "version": "1.1.2-beta.94",
     "license": "MIT",
     "text": "MIT License\n\nCopyright (c) 2026 Kaan Savukduran\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
   },
@@ -189,11 +189,25 @@
     "text": "Anses. Du Chaffaut, L., Oseredczuk, M. and Gauvreau-Béziat, J. Table de composition nutritionnelle des aliments Ciqual 2025. https://doi.org/10.57745/RDMHWY\nEnglish workbook: https://doi.org/10.5281/zenodo.17550133\nLicence: https://creativecommons.org/licenses/by/4.0/\nAdapted subset with selected positive numerical values and app nutrient keys. See data/raw/CIQUAL_2025_SUBSET.json."
   },
   {
+    "id": "bls-4",
+    "name": "Bundeslebensmittelschlüssel 4.0",
+    "version": "2025",
+    "license": "CC BY 4.0",
+    "text": "Max Rubner-Institut (2025). https://doi.org/10.25826/Data20251217-134202-0. Selected values matched to USDA foods. Units converted, amino acid profiles scaled by protein, some ingredients used in recipe estimates. https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "beluga-aa",
+    "name": "Beluga lentil amino acid distribution",
+    "version": "2021",
+    "license": "CC BY 4.0",
+    "text": "Bautista-Expósito et al. (2021). https://doi.org/10.3389/fpls.2021.754287. Table 2 (BL, 0 h), normalised and scaled using Matvaretabellen 06.256 and USDA SR28 16069. Tryptophan estimated separately. https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
     "id": "dtu-frida",
     "name": "Danish Food Composition Database Frida 5.5",
     "version": "5.5 (November 2025)",
     "license": "CC BY 4.0",
-    "text": "Langwagen M., Jacobsen J., Christensen T. and Poulsen A. DTU National Food Institute. https://doi.org/10.11583/DTU.29500682\nLicence: https://creativecommons.org/licenses/by/4.0/\nAdapted subset of numerical results, filtered and rounded by the application. See data/raw/FRIDA_55_SUBSET.json."
+    "text": "Langwagen M., Jacobsen J., Christensen T. and Poulsen A. DTU National Food Institute. https://doi.org/10.11583/DTU.29500682\nLicence: https://creativecommons.org/licenses/by/4.0/\nAdapted subset of numerical results, filtered and rounded by the application. Selected amino acids scaled by protein. See data/raw/FRIDA_55_SUBSET.json and FRIDA_55_AMINO.json."
   },
   {
     "id": "study-pt8",

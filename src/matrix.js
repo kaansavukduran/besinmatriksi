@@ -1,6 +1,6 @@
 // Besin matriksi görünümü (HTML üretimi)
 import { NUTRIENTS, NUTRIENT_BY_KEY, SECTIONS, SOURCES, ALLERGENS } from './nutrients.js';
-import { derive, assessAmino } from './calc.js';
+import { derive, assessAmino, isEstimate } from './calc.js';
 import { esc, fmtNum, fmtAmount, fmtPct, pctText } from './util.js';
 import { normalizeSettings, referenceFor } from './settings.js';
 import { referenceLabel } from './references.js';
@@ -14,12 +14,17 @@ const MEASURED_ZERO_SRC = new Set(['u', 'i', 'k', 'f', 'F', 'N', 'y', 'L', 'I', 
 
 const nl = nutrientLabel;
 
-const SRC_LABEL = { r: 'Tahmin (tarif)', u: 'USDA', N: 'USDA FNDDS', F: 'USDA FDC', f: 'USDA Flavonoid', y: 'USDA İzoflavon', L: 'USDA SR Legacy', I: 'USDA İyot', C: 'USDA Kolin', P: 'USDA Proantosiyanidin', U: 'USDA Pürin', B: 'UK CoFID 2021', M: SOURCES.M.short, A: SOURCES.A.short, D: SOURCES.D.short, S: SOURCES.S.short, E: SOURCES.E.short, T: SOURCES.T.short, z: 'Varsayılan 0', i: 'IFCT', e: 'Tahmin', d: 'Hesap', m: 'Karma', k: 'Etiket' };
+const SRC_LABEL = { r: 'Tahmin (tarif)', u: 'USDA', N: 'USDA FNDDS', F: 'USDA FDC', f: 'USDA Flavonoid', y: 'USDA İzoflavon', L: 'USDA SR Legacy', I: 'USDA İyot', C: 'USDA Kolin', P: 'USDA Proantosiyanidin', U: 'USDA Pürin', B: 'UK CoFID 2021', G: SOURCES.G.short, R: SOURCES.R.short, J: SOURCES.J.short, Q: SOURCES.Q.short, W: SOURCES.W.short, M: SOURCES.M.short, A: SOURCES.A.short, D: SOURCES.D.short, S: SOURCES.S.short, E: SOURCES.E.short, T: SOURCES.T.short, z: 'Varsayılan 0', i: 'IFCT', e: 'Tahmin', d: 'Hesap', m: 'Karma', k: 'Etiket' };
 const SRC_TITLE = {
   r: SOURCES.r.long, u: SOURCES.u.long, N: SOURCES.N.long, F: SOURCES.F.long, f: SOURCES.f.long, y: SOURCES.y.long, L: SOURCES.L.long, I: SOURCES.I.long, C: SOURCES.C.long, P: SOURCES.P.long, B: SOURCES.B.long, U: SOURCES.U.long, z: SOURCES.z.long, i: SOURCES.i.long, e: SOURCES.e.long,
   d: 'Diğer ölçülmüş değerlerden hesaplandı (ör. tuz = sodyum × 2,5)', m: 'Tarifteki malzemeler farklı kaynaklardan', k: 'Kullanıcının ürün etiketinden girdiği değer',
-  M: SOURCES.M.long, A: SOURCES.A.long, D: SOURCES.D.long, S: SOURCES.S.long, E: SOURCES.E.long, T: SOURCES.T.long,
+  G: SOURCES.G.long, R: SOURCES.R.long, J: SOURCES.J.long, Q: SOURCES.Q.long, W: SOURCES.W.long, M: SOURCES.M.long, A: SOURCES.A.long, D: SOURCES.D.long, S: SOURCES.S.long, E: SOURCES.E.long, T: SOURCES.T.long,
 };
+
+export function estimateNote(results) {
+  const beluga = results.some(r => r.s.trp === 'W' || r.s.his === 'Q');
+  return `<p class="hint estimate-note">${L("≈ Tahmini değer.")} ${beluga ? L("Beluga için 17 amino asidin dağılımı çimlendirilmemiş tohum çalışmasından alındı. Miktarlar protein ve genel kuru mercimek verileriyle hesaplandı. Triptofan yalnızca genel mercimek oranına dayanır.") : ''}</p>`;
+}
 
 export function dominantSource(sources) {
   const counts = {}; let total = 0;
@@ -36,6 +41,10 @@ export function sourceRecordId(s, item) {
   if (s === 'B' && item.cofid) return `CoFID ${item.cofid}`;
   if (s === 'M' && item.matvaretabellen) return `Matvaretabellen ${item.matvaretabellen.id}`;
   if (s === 'A' && item.ciqual) return `Ciqual ${item.ciqual.id}`;
+  if ((s === 'G' || s === 'R') && item.bls) return 'BLS ' + item.bls.code;
+  if (s === 'J' && item.fridaAmino) return 'Frida ' + item.fridaAmino;
+  if (s === 'Q') return '10.3389/fpls.2021.754287 · 06.256 · NDB 16069';
+  if (s === 'W') return 'NDB 16069 · 06.256';
   if (s === 'D' && item.frida) return `Frida ${item.frida.id}`;
   if ((s === 'S' || s === 'E') && item.study) return `${L(item.study.author)} (${item.study.year}) · ${item.study.id}`;
   if (s === 'T' && item.labelRecord) return `${item.labelRecord.brand} · ${item.labelRecord.id}`;
@@ -89,7 +98,7 @@ function row(n, r, cfg) {
     missing: false,
     html: `<div class="row" role="row" data-nutrient="${n.key}">
       <span class="lbl" role="cell">${esc(nl(n))}</span>
-      <span class="val" role="cell">${valueCell(n, x, cfg)}</span>
+      <span class="val" role="cell">${isEstimate(r, n.key) ? '<span title="' + esc(L("Tahmin")) + '">≈</span>' : ''}${valueCell(n, x, cfg)}</span>
       ${pct ? `<span class="pctc" role="cell">${pct}</span>` : '<span class="pctc" role="cell"></span>'}
       <span class="meta" role="cell">${cfg.showSource && s !== cfg.baseSrc ? srcChip(s, cfg.sourceItem) : ''}${extra.join('')}</span>
     </div>`,
@@ -195,7 +204,7 @@ function derivedCard(r, cfg, open) {
     const a = d.aas || assessAmino(r);
     const score = a.raw == null ? L("Amino asit skoru hesaplanamıyor") : L("Amino asit skoru: {s}", { s: (a.complete ? '' : '≥') + pctText(fmtNum(a.raw)) });
     const reason = !a.proteinComplete ? L("Toplam protein ölçümü eksik; amino asit/protein oranı hesaplanamaz.") : a.basis === 0 ? L("Toplam protein 0; amino asit/protein oranı tanımsız.") : !a.complete ? L("Ölçümler kısmi. ≥ bilinen toplamın alt sınırıdır; eksik ölçüm, besin yetersizliği demek değildir.") : '';
-    aas = `<div class="aas" data-aa-status="${a.complete ? 'complete' : a.raw == null ? 'unknown' : 'partial'}"><div class="aas-head"><b>${score}</b>
+    aas = `<div class="aas" data-aa-status="${a.complete ? 'complete' : a.raw == null ? 'unknown' : 'partial'}"><div class="aas-head"><b>${score}${a.estimated && a.raw != null ? ' · ' + L("Tahmin") : ''}</b>
       ${a.complete ? `<span class="chip ${a.raw >= 100 ? 'ok' : a.raw >= 75 ? 'warn' : 'bad'}">${L("Sınırlayıcı: {a}", { a: esc(L(a.limiting)) })}</span>` : `<span class="chip">${L("Sınırlayıcı amino asit belirlenemiyor")}</span>`}
       <span class="help" title="${L("WHO/FAO/UNU 2007 yetişkin referans örüntüsüne göre (mg/g protein). Sindirilebilirlik düzeltmesi YOK; PDCAAS/DIAAS değildir.")}${a.complete ? '' : ' ' + L("Bazı amino asitler ölçülmemiş.")}">?</span></div>
       ${reason ? `<p class="hint aa-reason">${reason}</p>` : ''}
@@ -286,6 +295,9 @@ function identityCard(item, r, cfg, ctx) {
       const detail = item.usda ? ` · ${onlyChloride ? L('Klorür kaynağı') : L("yalnız USDA'da eksik ölçümler için")}` : '';
       rows.push([SOURCES.A.short, `<span lang="en">${esc(row.name)}</span> · ${esc(row.id)}${detail}`]);
     }
+    if (item.bls) rows.push(['BLS 4.0', `<a href="https://doi.org/10.25826/Data20251217-134202-0" target="_blank" rel="noopener" lang="en">${esc(item.bls.name)}</a> · ${esc(item.bls.code)}`]);
+    if (item.fridaAmino) rows.push([SOURCES.J.short, `<a href="https://frida.fooddata.dk/food/${item.fridaAmino}?lang=en" target="_blank" rel="noopener">Frida ${item.fridaAmino}</a>`]);
+    if (item.s?.his === 'Q') rows.push([SOURCES.Q.short, '<a href="https://doi.org/10.3389/fpls.2021.754287" target="_blank" rel="noopener">Bautista-Expósito et al. (2021) · BL, 0 h</a> · NDB 16069 · 06.256. ' + L("Hidroliz sonrası aspartik asit asparajini, glutamik asit glutamini de içerir. Kükürtlü amino asitlerde ölçüm kaybı skoru etkileyebilir.")]);
     if (item.frida) {
       const { name, id } = item.frida;
       rows.push([SOURCES.D.short, `<a href="https://frida.fooddata.dk/food/${esc(id)}?lang=en" target="_blank" rel="noopener" lang="en">${esc(name)}</a> · ${esc(id)}`]);
@@ -298,7 +310,7 @@ function identityCard(item, r, cfg, ctx) {
       const { id, brand, url } = item.labelRecord;
       rows.push([SOURCES.T.short, `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(brand)}</a> · ${esc(id)}`]);
     }
-    if (item.recipeOf) rows.push(['Tahmin (tarif)', L("Ölçüm değil; USDA malzemelerinden şu oranla hesaplandı:") + ' ' + item.recipeOf.map((x) => `${pctText(fmtNum(x.pct))} ${esc(x.desc)}`).join(' + ')]);
+    if (item.recipeOf) rows.push(['Tahmin (tarif)', L("Ölçüm değil; USDA malzemelerinden şu oranla hesaplandı:") + ' ' + item.recipeOf.map((x) => `${pctText(fmtNum(x.pct))} ${esc(x.desc)}${x.bls ? " (BLS " + esc(x.bls) + ")" : ""}`).join(' + ')]);
     if (item.recipeYield) rows.push([L('Pişme verimi'), L("Pişmiş ağırlık / çiğ malzeme ağırlığı: %{n}; kayıp su sayıldı. Vitaminler, şeker türleri, amino asitler ve yağ asidi ayrıntısı ısıyla değiştiği için hesaplanmadı (veri yok).", { n: fmtNum(item.recipeYield) })]);
     if (item.ifct) rows.push(['IFCT kaydı', `${esc(item.ifct.name)} <span class="muted">· ${esc(item.ifct.code)}${item.ifct.regions ? ' · ' + L("{n} bölge örneği", { n: item.ifct.regions }) : ''}</span>`]);
     if (item.estFrom) rows.push(['Tahmin', L("Amino asit ve yağ asidi profilleri aynı besinin çiğ/kuru IFCT ölçümünden bu formun protein/yağ değerine oranlandı (“Tahmin” etiketi).")]);
@@ -399,6 +411,7 @@ export function renderMatrix(r, cfg, ctx = {}) {
   // Hesaplanan göstergeler temel değer + pasta kartının hemen altında (gizlenmediyse)
   const hesapFirst = cfg.sectionOrder.includes('hesap') && !cfg.hiddenSections.includes('hesap');
   if (hesapFirst) d.push(derivedCard(r, cfg, open('hesap')));
+  if (Object.keys(r.s).some(k => isEstimate(r, k))) d.push(estimateNote([r]));
   d.push(renderMicronutrients(r, cfg, { open: r.n > 0 && open('micro'), contributions: ctx.recipe ? 'recipe' : null }));
   if (cfg.showSource && cfg.baseSrc) {
     const recId = sourceRecordId(cfg.baseSrc, item);

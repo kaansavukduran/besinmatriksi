@@ -20,7 +20,7 @@ export function portionMicros(result, settings) {
     ${rows.map(row => {
       const value = fmtAmount(row.value, row.nutrient.unit, settings.precision);
       return `<div data-portion-micro="${row.key}"><span>${L(highlights[row.key])}</span>
-        <span>${value.n} ${esc(value.u)}</span>
+        <span>${row.estimated ? '≈' : ''}${value.n} ${esc(value.u)}</span>
         ${row.percent == null ? '' : `<span class="portion-track" aria-hidden="true"><i style="width:${row.barPercent}%"></i></span>
         <b title="${esc(row.reference.title)}">${fmtPct(row.percent)}</b>`}</div>`;
     }).join('')}

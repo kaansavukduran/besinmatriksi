@@ -1,10 +1,10 @@
 {
   "schema_version": "1",
   "project": "Besin Matriksi",
-  "product_version": "1.1.2-beta.93",
+  "product_version": "1.1.2-beta.94",
   "development_state": "WEB_PUBLICATION_REQUESTED",
-  "last_forge_at": "2026-12-11",
-  "last_completed_forge": "B291",
+  "last_forge_at": "2026-12-12",
+  "last_completed_forge": "B292",
   "active_forge": null,
   "next_recommended_forge": "Ayarlar kartlarını kısaltma; diyet sınıfı bilinmeyen 110 besin ve iyot/ALA veri turu; iPhone/iPad kararsız testler",
   "branch": "main",
@@ -12,6 +12,11 @@
   "validated_code_commit": "608a69b7c8e80c82316367e5b62319da1f6bb3f4",
   "package_source_commit": "c7164871f2e94c939459f82359a7190b3c71c808",
   "verified_gates": [
+    {
+      "id": "b292-composition",
+      "result": "PASS 386 unit tests, 54 Chromium and 10 Firefox/WebKit cases. 1,849 additions in 209 forms, no changes to existing values or sources.",
+      "level": "RUNTIME_TESTED"
+    },
     {
       "id": "b291-portion",
       "result": "PASS 384 unit tests, PWA and single-file builds, deterministic data and gzip budget, 52 Chromium and 32 Firefox/WebKit browser cases for selection, portion, records, navigation and offline use. No physical devices tested.",

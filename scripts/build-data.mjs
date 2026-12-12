@@ -1,3 +1,4 @@
+import { fillBls, fillBeluga, fillFridaAmino } from './composition-fill.mjs';
 import { curatedDietProfile } from '../data/diet-profiles.mjs';
 // Ham kaynaklardan (data/raw) uygulamanın çevrimdışı veri dosyalarını üretir.
 //   src/data/foods.json      küratörlü Türkçe katalog (USDA SR28 tam bileşim)
@@ -560,7 +561,8 @@ for (const food of FOODS) {
         }
         const d = des.get(code); if (!d) throw new Error('Tarif malzemesi yok: ' + code);
         const pv = usdaValues(code); const fl = flavValues.get(code); if (fl) Object.assign(pv, fl.v); fillFromFoundation(code, pv, null); fillFromExtra(code, pv, null);
-        return { code, g, inert: !!inert, v: pv, desc: d.long };
+        const bls = fillBls({ usda: { ndb: code }, v: pv, s: {} }, AA_KEYS, true);
+        return { code, g, inert: !!inert, v: pv, desc: d.long, bls };
       });
       const total = parts.reduce((a, x) => a + x.g, 0);
       if (food.recipePortion != null && (!Number.isFinite(food.recipePortion) || food.recipePortion <= 0 || food.recipePortion > 1000)) throw new Error('Geçersiz tarif porsiyonu: ' + food.id);
@@ -579,7 +581,7 @@ for (const food of FOODS) {
         v[n.key] = round(val); s[n.key] = 'r';
       }
       return { key, label: custom || FORM_LABELS[key], usda: null, ifct: null, estFrom: null,
-        recipeOf: parts.map((x) => ({ ...(x.fdc ? { fdc: x.fdc } : { ndb: x.code }), desc: x.desc, pct: Math.round((x.g / total) * 1000) / 10 })), ...(yld < 1 ? { recipeYield: food.recipeYield } : {}),
+        recipeOf: parts.map((x) => ({ ...(x.fdc ? { fdc: x.fdc } : { ndb: x.code }), ...(x.bls && AA_KEYS.some(k => v[k] != null) ? { bls: x.bls.code } : {}), desc: x.desc, pct: Math.round((x.g / total) * 1000) / 10 })), ...(yld < 1 ? { recipeYield: food.recipeYield } : {}),
         portions: food.recipePortion ? [{ g: food.recipePortion, label: '1 fincan (tarif)', en: '1 cup (recipe)', r: 1 }] : key === 'icecek' ? [{ g: 200, label: '1 su bardağı (≈200 g)', en: '1 glass (≈200 g)' }] : [], v, s };
     }
     if (!ndb && food.fixed) {
@@ -608,6 +610,11 @@ for (const food of FOODS) {
   });
   for (const f of forms) {
     if (f.v && f.s) sanitize(f.v, f.s, f.s && Object.values(f.s)[0] === 'r' ? 'r' : 'u');
+    const bls = fillBls(f, AA_KEYS);
+    if (bls) f.bls = bls;
+    const fridaAmino = fillFridaAmino(f, AA_KEYS);
+    if (fridaAmino) f.fridaAmino = fridaAmino;
+    if (food.id === 'siyah_mercimek' && f.key === 'kuru') fillBeluga(f, usdaValues('16069'), AA_KEYS);
     // Ham USDA ortalamasında aykırı numune (ör. kuru nohutta 329 mg Mn içeren tek örnek) → katalogda açıkça belirtilen bileşen gösterilmez
     for (const k of food.drop?.[f.key] || []) { if (f.v) delete f.v[k]; if (f.s) delete f.s[k]; }
   }

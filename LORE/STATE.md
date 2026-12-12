@@ -1,7 +1,8 @@
 # Güncel durum
 
-11 Aralık 2026 · `kaansavukduran/besinmatriksi` · `main`.
+12 Aralık 2026 · `kaansavukduran/besinmatriksi` · `main`.
 
+- B292 ve `1.1.2-beta.94` 183 besinde 1.849 değer ekler. Beluga amino asitleri tahmindir. 1.097 gram temelli biçimin 632’sinde 18 amino asit de var.
 - B291 ve `1.1.2-beta.93` Keşfet’te porsiyonu ve günlük katkıyı önce gösterir. Biçim kıyası aynı gramı, günlük ve tarif seçili biçimi kullanır. Katalog ve kayıt şeması değişmedi.
 - B290 ve `1.1.2-beta.92` Ayarlar aramasının WebKit'te kartları gizlemesini düzeltir.
 - B286–B289 ve `1.1.2-beta.91` CI'ı kıran filtre notu/temizleme erişimini onarır, yeni kurulumda cihaz temasını izler, Ayarlar'a başlık ve Günlük'e "Bugün neyim eksik?" ekler.

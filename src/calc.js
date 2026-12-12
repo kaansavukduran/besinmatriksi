@@ -1,6 +1,8 @@
 // Miktar ölçekleme, tarif toplamı ve hesaplanan göstergeler
 
-// Tek besin, g gram için. Döner: { v, s, alt, sd, cov } (cov: tek besinde hep 1/1)
+const estimates = new Set(['R', 'J', 'Q', 'W', 'E', 'r', 'e', 'N']);
+export const isEstimate = (r, key) => estimates.has(r.s?.[key]) || !!r.mixedEstimates?.[key];
+
 export function scaleItem(item, grams) {
   const f = grams / 100;
   const v = {}, s = {}, alt = {}, sd = {};
@@ -24,7 +26,7 @@ function addDerived(v, s) {
 
 // Tarif: malzemelerin toplamı. Her bileşen için kaç malzemede veri olduğu (cov) tutulur.
 export function aggregate(scaledItems) {
-  const v = {}, s = {}, cov = {};
+  const v = {}, s = {}, cov = {}, mixedEstimates = {};
   let grams = 0, aaProt = 0, aaHas = false;
   for (const it of scaledItems) {
     grams += it.grams;
@@ -33,6 +35,7 @@ export function aggregate(scaledItems) {
       v[k] = (v[k] || 0) + x;
       cov[k] = (cov[k] || 0) + 1;
       const src = it.s[k];
+      if (isEstimate(it, k)) mixedEstimates[k] = true;
       s[k] = s[k] == null ? src : s[k] === src ? src : 'm';
     }
     if (it.v._aaProtein != null) { aaProt += it.v._aaProtein; aaHas = true; }
@@ -42,7 +45,7 @@ export function aggregate(scaledItems) {
     const keys = ['protein', ...new Set(AA_REF.flatMap(row => row[2]))].filter(k => it.v[k] == null);
     return keys.length ? [{ name: it.name, index: index + 1, keys }] : [];
   });
-  return { v, s, alt: {}, sd: {}, cov, grams, n: scaledItems.length, aaGaps };
+  return { v, s, alt: {}, sd: {}, cov, grams, n: scaledItems.length, aaGaps, mixedEstimates };
 }
 
 export function scaleAggregate(agg, factor) {
@@ -77,13 +80,13 @@ export function assessAmino(r) {
     const amount = known.length ? known.reduce((sum, k) => sum + r.v[k], 0) : null;
     const complete = keys.every(covered);
     const mgPerG = amount != null && basis > 0 ? amount / basis : null;
-    return { id, label, ref, amount, complete, mgPerG, ratio: mgPerG == null ? null : mgPerG / ref };
+    return { id, label, ref, amount, complete, estimated: known.some(k => isEstimate(r, k)), mgPerG, ratio: mgPerG == null ? null : mgPerG / ref };
   });
   const valid = rows.filter(row => row.ratio != null);
   const weakest = valid.length ? valid.reduce((a, b) => a.ratio <= b.ratio ? a : b) : null;
   const complete = allAA && basis > 0;
   const raw = valid.length === rows.length ? weakest.ratio * 100 : null;
-  return { rows, basis, proteinComplete, complete, raw, score: raw == null ? null : Math.min(100, raw),
+  return { rows, basis, proteinComplete, complete, estimated: rows.some(row => row.estimated), raw, score: raw == null ? null : Math.min(100, raw),
     limiting: complete ? weakest.label : null, observedWeakest: weakest?.label, gaps: r.aaGaps || [] };
 }
 

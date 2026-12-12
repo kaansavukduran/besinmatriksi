@@ -5,6 +5,17 @@ import { FORGE_EN } from './i18n-forge.js';
 // Eski ekranların merkezi İngilizce sözlüğü. Anahtar = Türkçe kaynak metin.
 // Yeni metin eklerken L() içine Türkçe metni yaz ve buraya İngilizcesini yaz; tests/i18n.test.mjs eksikleri yakalar.
 export const UI_EN = {
+ "Hidroliz sonrası aspartik asit asparajini, glutamik asit glutamini de içerir. Kükürtlü amino asitlerde ölçüm kaybı skoru etkileyebilir.": "After hydrolysis, aspartic acid includes asparagine and glutamic acid includes glutamine. Loss of sulfur amino acids during analysis may affect the score.",
+ "≈ Tahmini değer.": "≈ Estimated value.",
+ "Beluga için 17 amino asidin dağılımı çimlendirilmemiş tohum çalışmasından alındı. Miktarlar protein ve genel kuru mercimek verileriyle hesaplandı. Triptofan yalnızca genel mercimek oranına dayanır.": "The distribution of 17 amino acids comes from a study of ungerminated beluga seeds. Amounts were estimated from protein and generic dry lentil data. Tryptophan uses only the generic lentil ratio.",
+ "BLS tahmini": "BLS estimate",
+ "Frida tahmini": "Frida estimate",
+ "Beluga tahmini": "Beluga estimate",
+ "Mercimek tahmini": "Lentil estimate",
+ "BLS 4.0 hesabı veya protein miktarına göre ölçeklenen amino asit profili": "BLS 4.0 calculation or amino acid profile scaled to protein content",
+ "Frida 5.5 amino asit profili protein miktarına göre ölçeklendi.": "Frida 5.5 amino acid profile scaled to protein content.",
+ "Beluga çalışmasındaki dağılım, protein ve kuru mercimek verileriyle miligrama çevrildi.": "Beluga study distribution converted to milligrams using protein and dry lentil data.",
+ "Triptofan, genel kuru mercimeğin triptofan ve protein oranından tahmin edildi.": "Tryptophan estimated from the tryptophan to protein ratio of generic dry lentils.",
  "25 gram azalt": "Decrease by 25 grams",
  "25 gram artır": "Increase by 25 grams",
  "25 mL azalt": "Decrease by 25 mL",

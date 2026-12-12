@@ -31,7 +31,7 @@ export function compareAminoChart(foods, fmtPct = (x) => `${Math.round(x)}%`, la
   const body = foods[0].amino.rows.map((row, k) => `<div class="cc-row" data-cc-aa="${row.id}"><div class="cc-label">${esc(labelOf(row.label))}</div><div class="cc-bars">${foods.map((f, i) => {
     const r = f.amino?.rows[k];
     if (!r || r.ratio == null) return `<div class="cc-bar miss" title="${esc(f.name + ': ' + L("veri yok"))}"><span class="cc-v">${L("veri yok")}</span></div>`;
-    const pct = r.ratio * 100, txt = `${r.complete ? '' : '≥'}${fmtPct(pct)}`;
+    const pct = r.ratio * 100, txt = `${r.estimated ? '≈' : ''}${r.complete ? '' : '≥'}${fmtPct(pct)}`;
     return `<div class="cc-bar${pct < 100 ? ' under' : ''}" title="${esc(f.name + ': ' + txt)}"><span class="cc-track ref" style="--ref:${refPos.toFixed(1)}%"><i class="s${i + 1}" style="width:${Math.max(1.5, (pct / top) * 100).toFixed(1)}%"></i><b class="cc-ref" aria-hidden="true"></b></span><span class="cc-v">${esc(txt)}</span></div>`;
   }).join('')}</div></div>`).join('');
   return `<details class="cmp-chart cmp-amino" aria-label="${L("Amino asit profili")}"${open ? ' open' : ''}><summary>${L("Amino asit profili (% referans)")}</summary>${legend}<div class="cc-body">${body}</div><p class="hint">${L("Çizgi = referans (%100), mg/g protein, WHO/FAO/UNU 2007. Sindirilebilirlik düzeltmesi yok; ≥ = bazı ölçümler eksik, alt sınır.")}</p></details>`;

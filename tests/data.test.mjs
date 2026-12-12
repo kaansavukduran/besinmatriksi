@@ -23,7 +23,7 @@ test('her formun doğrulanmış değerleri veya açık kaynak boşluğu var', ()
       else if (fm.study) assert.ok(Object.keys(fm.v).length > 0 && Object.values(fm.s).every(source => source === 'S' || source === 'E'), `${f.id}/${fm.key}`);
       else assert.ok(fm.v.energy != null && fm.v.protein != null, `${f.id}/${fm.key}`);
       for (const k of Object.keys(fm.v)) assert.ok(keys.has(k), `bilinmeyen anahtar ${k}`);
-      for (const [k, s] of Object.entries(fm.s)) assert.ok(['u', 'f', 'y', 'F', 'N', 'd', 'r', 'L', 'I', 'C', 'P', 'U', 'z', 'B', 'M', 'A', 'D', 'S', 'E', 'T'].includes(s), `${f.id} ${k} ${s}`);
+      for (const [k, s] of Object.entries(fm.s)) assert.ok(['u', 'f', 'y', 'F', 'N', 'd', 'r', 'L', 'I', 'C', 'P', 'U', 'z', 'B', 'M', 'A', 'D', 'S', 'E', 'T', 'G', 'R', 'J', 'Q', 'W'].includes(s), `${f.id} ${k} ${s}`);
     }
   }
 });
@@ -57,8 +57,9 @@ test('B266 ilk Matvaretabellen profilleri kendi kaynak kodunu, değerini ve eksi
     const [f] = DB.foods.find(food => food.id === id).forms;
     assert.equal(f.matvaretabellen.id, code);
     assert.equal(f.unavailable, undefined);
-    assert.ok(Object.values(f.s).every(source => source === 'M'));
-    assert.deepEqual(f.v, Object.fromEntries(Object.entries(records.find(row => row.id === code).values).map(([key, entry]) => [key, entry.amount])));
+    const original = Object.fromEntries(Object.entries(f.v).filter(([k]) => f.s[k] === 'M'));
+    assert.equal(Object.keys(f.v).length - Object.keys(original).length, id === 'siyah_mercimek' ? 18 : 0);
+    assert.deepEqual(original, Object.fromEntries(Object.entries(records.find(row => row.id === code).values).map(([key, entry]) => [key, entry.amount])));
     assert.equal(f.v.biotin, undefined);
   }
   assert.equal(form('siyah_mercimek').v.protein, 22.5);
