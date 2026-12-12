@@ -19,7 +19,7 @@ test('B206 klavye: / aramaya, ↓/↑ sonuçlarda, Enter açar, Esc kapatır ve 
   const id = await first.getAttribute('data-id');
   await page.keyboard.press('Enter');
   await expect(page.locator('#matrix')).toBeVisible();
-  await page.locator('.detail h2').click();
+  await page.locator('#food-title').click();
   await page.keyboard.press('Escape');
   await expect(page.locator('#matrix')).toHaveCount(0);
   await expect(page.locator(`#foodlist [data-id="${id}"]`)).toBeFocused();

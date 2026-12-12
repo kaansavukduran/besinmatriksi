@@ -11,15 +11,17 @@ async function scan(page) {
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   await page.waitForTimeout(200);
   return page.evaluate((KEYS) => {
-    const KS = new Set(KEYS), out = [], tr = /[ğşıçöüİĞŞÇÖÜ]/;
+    // The official German source name contains ü. Keep checking the surrounding text.
+    const KS = new Set(KEYS), out = [];
+    const hasTurkish = text => /[ğşıçöüİĞŞÇÖÜ]/.test(text.replace('Bundeslebensmittelschlüssel 4.0', 'BLS')) || KS.has(text);
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
     while ((n = w.nextNode())) {
-      const s = n.textContent.trim(); if (!s || !(tr.test(s) || KS.has(s))) continue;
+      const s = n.textContent.trim(); if (!s || !hasTurkish(s)) continue;
       const el = n.parentElement; if (el.closest('script,style,.fn,.food,.fname,[lang="tr"],option')) continue;
       const st = getComputedStyle(el); if (st.display === 'none' || st.visibility === 'hidden') continue;
       out.push(s.slice(0, 120));
     }
-    for (const e of document.querySelectorAll('[aria-label],[title],[placeholder]')) for (const a of ['aria-label', 'title', 'placeholder']) { const v = e.getAttribute(a); if (v && (tr.test(v) || KS.has(v))) out.push(`${a}: ${v.slice(0, 100)}`); }
+    for (const e of document.querySelectorAll('[aria-label],[title],[placeholder]')) for (const a of ['aria-label', 'title', 'placeholder']) { const v = e.getAttribute(a); if (v && hasTurkish(v)) out.push(`${a}: ${v.slice(0, 100)}`); }
     return out;
   }, KEYS);
 }

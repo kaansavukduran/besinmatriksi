@@ -337,7 +337,7 @@ test('İngilizce modda eski ekranlarda Türkçe arayüz metni kalmaz (B051)', as
     const re = /[çğışöüÇĞİŞÖÜ]/, out = [];
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (w.nextNode()) { const t = w.currentNode.textContent.trim(); if (t && re.test(t) && !w.currentNode.parentElement.closest('script,style,pre,.notice,option,.fontbtn,.theme-preview,.rname,#rc-name,.profile-bar,[lang="tr"],span[data-product-brand][translate="no"]')) out.push(t); }
-    for (const el of document.querySelectorAll('[aria-label],[title],[placeholder]')) for (const a of ['aria-label', 'title', 'placeholder']) { const v = el.getAttribute(a); if (v && re.test(v) && !el.closest('.notice,.rname')) out.push(a + ': ' + v); }
+    for (const el of document.querySelectorAll('[aria-label],[title],[placeholder]')) for (const a of ['aria-label', 'title', 'placeholder']) { const v = el.getAttribute(a); if (v && re.test(v.replace('Bundeslebensmittelschlüssel 4.0', 'BLS')) && !el.closest('.notice,.rname')) out.push(a + ': ' + v); }
     return out;
   });
   await expect(page.locator('[data-action="tab"][data-tab="kesfet"]')).toContainText('Explore');

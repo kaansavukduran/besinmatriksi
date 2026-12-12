@@ -12,7 +12,7 @@ test('B264 laktozsuz süt filtrelenir ve her yağ biçimi kendi bileşimini gös
   await expect(page.locator('#foodlist [data-id="inek_sutu"]')).toHaveCount(0);
   await page.locator('#foodlist [data-id="inek_sutu_laktozsuz"]').click();
   await expect(page.locator('[data-overview="energy"]')).toContainText('61');
-  await page.getByRole('group', { name: 'Tüketim biçimi' }).getByRole('button', { name: 'Yağsız', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Tüketim biçimi' }).selectOption({ label: 'Yağsız' });
   await expect(page.locator('[data-overview="energy"]')).toContainText('34');
 });
 for(const language of ['tr','en']){
