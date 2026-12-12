@@ -1,6 +1,7 @@
 # Veri ve hesaplar
 
 - [Katalog](../data/catalog.mjs) besin kimliğini ve tüketim biçimini tutar. Kayıtlı tarif ve günlük için kimliği ve biçim sırasını koru. [Derleyici](../scripts/build-data.mjs) yerel kaynaklardan `src/data/` çıktısını üretir.
+- `limits` alanı üst sınır veya eser bildirimini tutar. Sayısal toplama katılmaz. `declaredZero` açık etiket beyanı gerektirir. `aminoCoverage` tarif proteininin kapsanan yüzdesidir. [B294 yöntemleri](../docs/DATA_RESEARCH.md)
 - Ölçülmeyen alan «veri yok» görünür. Kaynaklı sıfır ve varsayılan sıfır ayrı etiketlenir. Kaynakta ölçülen birimi, hazırlamayı ve yenebilir kısmı koru. Hesaplanmış tarifleri tahmin olarak işaretle. Pişirme sırasında değişen bileşenler için çiğ profil kopyalanmaz. [Hesap](../src/calc.js)
 - Çalışma veya resmî veri tabanı tarafından açıkça tahmin edilen değerler `estimated` dizisinde işaretlenir. Derleyici bu değerlerin kaynak etiketini `E` olarak korur. Tahminin kaynak kaydına besin ve tarif üzerinden ulaşılır. [Çalışma kayıtları](../data/raw/FOOD_STUDIES_2026.json)
 - [CNF ve MEXT](../scripts/nutrient-supplements.mjs) için H ve V tablo değerini, K ve X tahmini gösterir. FNDDS tariflerinin protein katkıları tam biliniyorsa amino asitler N etiketiyle hesaplanır. `node scripts/report-data-gaps.mjs --summary` ana kataloğu, `--extended` ek kayıtları tarar. CSV için `--summary` seçeneğini kaldır.

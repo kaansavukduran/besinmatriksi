@@ -364,3 +364,20 @@ Son üç sütun eklenen hücreleri kaynak türüne göre sayar. Hesapta tahmin k
 - MEXT tablosundaki CARTBEQ tanımı için beta-karoten ile alfa-karoten ve beta-kriptoksantin toplamının yarısı toplandı. Girdi kaynağı ortak olmalı. Varsayılan sıfır ve tahmin alınmadı. Retinol veya A vitamini yerine kullanılmaz.
 
 Tekrar üretim için `npm run data`, sonra `node scripts/report-data-gaps.mjs --summary` ve `node scripts/report-data-gaps.mjs --extended --summary`. Besin ve biçim listeleri aynı komutlarda `--summary` kaldırılarak alınır.
+
+## B294 · 12 Aralık 2026 · Ölçüm sınırları, tarifler ve eksik değerler
+
+B293 ile aynı besin ve biçim sırasındaki 9.126 kayıt karşılaştırıldı. Önceki sayısal değerler ve kaynak kodları korundu. 100 g temelinde ana katalogda 258 biçime (229 besin) 1.367, Tam Katalog ekinde üç kayda üç yeni değer geldi. Şalgamın 100 mL etiketinde ayrıca iki sıfır beyanı var. Beş hacim kaydı gram hesabının dışında kalır.
+
+- [Anses Ciqual 2025](https://doi.org/10.57745/RDMHWY), [İngilizce çalışma kitabı](https://doi.org/10.5281/zenodo.17550133), CC BY 4.0. Mevcut kimliklere 166 sayısal alan eklendi. Yağ asitleri gerektiğinde g → mg çevrildi. Yalnız doğrudan Ciqual kaydında 190 üst sınır ve 19 eser bildirim ayrı tutuldu. Miktarlar porsiyonla ölçeklenir. Üst sınır ve eser bildirimler yüzdelere, skora, sıralamaya ve toplamlara girmez.
+- [Max Rubner-Institut BLS 4.0](https://doi.org/10.25826/Data20251217-134202-0), CC BY 4.0. Aynı hazırlama biçimine eşlenen kayıtlarda 187 tablo değeri ve 85 kaynak tahmini. Cis izomerleri zincir toplamıyla iki kez toplanmaz. Toplamı aşan eklemeler reddedilir.
+- [MEXT](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html), 2023 eki, 02 ve 09 tabloları. CARTBEQ, F18D1CN9 ve yağ toplamları mevcut gıda numaralarıyla eşlendi. Tempeh 04063 için CHOCDF 15,4 g ve lif 10,2 g. Uygulama farktan 5,2 g lif hariç karbonhidrat hesaplar. Bu yöntem MEXT'in kendi kullanılabilir karbonhidrat hesabından bağımsızdır.
+- [Sumak çalışması](https://doi.org/10.3390/foods11040538), Tablo 3. Sicilya numunesinde 15 mineral ve iz element mg/kg biriminden 100 g temeline çevrildi. Ham lif diyet lifi sayılmadı. [Gün kurusu kayısı](https://doi.org/10.1155/ijfo/7273055) ve bu sumak örneğinde toplam karbonhidrat, ağırlıktan su, protein, yağ ve kül çıkarılarak tahmin edildi. Yalnız kayısıda protein, yağ ve karbonhidrat için USDA SR28 FOOD_DES 09032 özgül Atwater katsayıları (3,36 / 8,37 / 3,60 kcal/g) kullanıldı. Başka bir kayısının bileşimi aktarılmadı.
+- Ürün beyanları [etiket kayıtlarında](../data/raw/LABEL_PROFILES_2026.json). Kaynakta açıkça yazan 36 gram temelli alan ve iki hacim alanı sıfır olarak kaydedildi. Yuvarlama olasılığı var. Bildirilmeyen değerler boş kaldı.
+- 48 hazır tarifte 807 amino asit tahmini. Verim kaybı modellenen tarifler hariç. Her amino asit için bilinen miktarların ağırlıklı toplamı, bu değerin bilindiği malzemelerin protein toplamına bölünür ve tarif proteinine uygulanır. Protein kapsamının en az %95 olması proje eşiğidir. Bu oran bir doğruluk garantisi vermez. Tahminler ≈ ile gösterilir.
+
+### Kalan sayısal boşluklar
+
+Ana katalogdaki 1.097 gram temelli biçimde enerji 9, protein 7, yağ 13, kullanılabilir karbonhidrat 43, lif 56 kayıtta sayısal olarak eksik. Birleşimleri 63 biçim. 736 biçimde dokuz esansiyel, 704 biçimde 18 amino asidin tümü var. 8.024 ek kaydın 504'ünde lif veya kullanılabilir karbonhidrat eksik. 248 alanın tamamı tarandığında ana katalogda 183.627, ekte 1.433.139 sayısal boşluk var. Bu sayılar eser ve sınır bildirimlerini de içerir. Parti özelindeki ağır metal ölçümleri gibi alanlar tüm besinler için genellenemez.
+
+Yeniden üretmek için `node scripts/report-data-gaps.mjs --summary` ve `node scripts/report-data-gaps.mjs --extended --summary` çalıştırılır. `--summary` kaldırıldığında biçimlere göre CSV çıkar.

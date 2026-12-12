@@ -1,3 +1,4 @@
+import { reportedLimit } from '../limits.js';
 import { S } from '../state.js';
 import { resolve, formName } from '../data.js';
 import { NUTRIENTS, NUTRIENT_BY_KEY, SECTIONS } from '../nutrients.js';
@@ -61,7 +62,7 @@ export function renderCompare() {
       const refs = basic && S.settings.showNrv ? dailyRefs(n.key, { ...pr, custom: S.settings.referenceMode === 'custom' ? S.settings.targets : null }) : [];
       const pcts = (x) => refs.length ? `<small class="cpct">${refs.map((ref) => `${refs.length > 1 ? L(ref.who === 'female' ? "K" : "E") + ' ' : ''}${fmtPct((x / ref.value) * 100)}`).join(' · ')}</small>` : '';
       return `<tr data-component="${n.key}"><th scope="row">${esc(nutrientLabel(n))} <span class="unit">${esc(n.unit)}</span></th>${vals.map((x, col) => {
-        if (x == null) return `<td class="miss">${L("veri yok")}</td>`;
+        if (x == null) return `<td class="miss">${esc(reportedLimit(rs[col], n, false) || L("veri yok"))}</td>`;
         const w = max > 0 ? (x / max) * 100 : 0;
         return `<td class="${x === max && items.length > 1 && max > 0 ? 'best' : ''}"><span class="cbar"><i style="width:${w.toFixed(1)}%"></i></span>${isEstimate(rs[col], n.key) ? "≈" : ""}${fmtAmount(x, n.unit, S.settings.precision).n}${fmtAmount(x, n.unit).u !== n.unit ? ' ' + fmtAmount(x, n.unit).u : ''}${pcts(x)}</td>`;
       }).join('')}</tr>`;
@@ -79,7 +80,7 @@ export function renderCompare() {
       if (section !== 'all' && n.section !== section) continue;
       if (section === 'all' && BASIC_KEYS.includes(n.key)) continue;
       const vals = rs.map((r) => r.v[n.key]);
-      if (vals.every((x) => x == null)) continue;
+      if (vals.every((x) => x == null) && !rs.some(r => r.limits?.[n.key] != null)) continue;
       if (n.section !== lastSec) { lastSec = n.section; rows.push(`<tr class="secrow"><th colspan="${items.length + 1}">${esc(L(SECTIONS.find((s) => s.id === n.section).title))}</th></tr>`); }
       rows.push(cmpRow(n, vals));
     }

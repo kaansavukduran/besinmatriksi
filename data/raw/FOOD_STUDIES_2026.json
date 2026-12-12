@@ -26,8 +26,8 @@
     "url": "https://doi.org/10.3390/foods11040538",
     "licence": "CC BY 4.0",
     "title": "Chemical Characterization, Antibacterial Activity, and Embryo Acute Toxicity of Rhus coriaria L. Genotype from Sicily (Italy)",
-    "basis": "Table 1, dried and ground Rhus coriaria drupes from Messina, 100 g of sample. Crude fiber was excluded. Neither energy nor total carbohydrate was determined.",
-    "values": {"water":6.64,"protein":3.47,"fat":9.56,"ash":4.78}
+    "basis": "Table 1, dried and ground Rhus coriaria drupes from Messina, 100 g of sample. Crude fiber was excluded. Table 3 mineral values for this sample converted from mg/kg to mg or micrograms per 100 g. Neither energy nor total carbohydrate was determined.",
+    "values": {"water":6.64,"protein":3.47,"fat":9.56,"ash":4.78,"cr":4,"na":0.398,"mg":4.187,"k":26.691,"mn":0.041,"fe":0.295,"ni":2,"zn":0.036,"li":1,"co":0.1,"cu":0.012,"se":6.5,"mo":0.5,"p":3.97,"ca":21.553}
   },
   {
     "id": "EC-BR1-1",
@@ -267,7 +267,8 @@
       "pro",
       "ser",
       "n3",
-      "n6"
+      "n6",
+      "bcar_eq"
     ],
     "values": {
       "energy": 180,
@@ -330,7 +331,12 @@
       "la": 4000.0,
       "ala_fa": 720.0,
       "fiber_sol": 2.1,
-      "fiber_insol": 8.1
+      "fiber_insol": 8.1,
+      "carb": 15.4,
+      "bcar_eq": 1.0,
+      "sfa": 1.2,
+      "mufa": 1.61,
+      "pufa": 4.69
     }
   },
   {
@@ -355,7 +361,10 @@
       "f20d1_total",
       "la",
       "ala_fa",
-      "f20d2"
+      "f20d2",
+      "sfa",
+      "mufa",
+      "pufa"
     ],
     "values": {
       "energy": 88,
@@ -419,7 +428,10 @@
       "ala_fa": 280.0,
       "f20d2": 10.0,
       "fiber_sol": 0.4,
-      "fiber_insol": 11.1
+      "fiber_insol": 11.1,
+      "sfa": 0.51,
+      "mufa": 0.67,
+      "pufa": 2.03
     }
   },
   {
@@ -462,7 +474,10 @@
       "f20d1_total",
       "la",
       "ala_fa",
-      "f20d2"
+      "f20d2",
+      "sfa",
+      "mufa",
+      "pufa"
     ],
     "values": {
       "energy": 333,
@@ -526,7 +541,10 @@
       "ala_fa": 1100.0,
       "f20d2": 36.0,
       "fiber_sol": 1.5,
-      "fiber_insol": 42.1
+      "fiber_insol": 42.1,
+      "sfa": 1.94,
+      "mufa": 2.55,
+      "pufa": 7.68
     }
   },
   {
@@ -649,7 +667,10 @@
       "f16d0",
       "f18d0",
       "la",
-      "ala_fa"
+      "ala_fa",
+      "sfa",
+      "mufa",
+      "pufa"
     ],
     "values": {
       "energy": 310,
@@ -700,7 +721,10 @@
       "la": 61.0,
       "ala_fa": 59.0,
       "fiber_sol": 1.0,
-      "fiber_insol": 1.8
+      "fiber_insol": 1.8,
+      "sfa": 0.09,
+      "mufa": 0.11,
+      "pufa": 0.12
     }
   },
   {
@@ -717,7 +741,8 @@
       "energy_kj",
       "carb",
       "n3",
-      "n6"
+      "n6",
+      "bcar_eq"
     ],
     "values": {
       "energy": 237,
@@ -771,7 +796,11 @@
       "la": 810.0,
       "ala_fa": 1300.0,
       "fiber_sol": 6.6,
-      "fiber_insol": 31.9
+      "fiber_insol": 31.9,
+      "bcar_eq": 29000.0,
+      "sfa": 0.68,
+      "mufa": 0.34,
+      "pufa": 2.16
     }
   },
   {
@@ -845,7 +874,10 @@
       "f20d1_total": 2.0,
       "la": 870.0,
       "ala_fa": 93.0,
-      "fiber_insol": 4.2
+      "fiber_insol": 4.2,
+      "sfa": 0.41,
+      "mufa": 0.19,
+      "pufa": 0.96
     }
   },
   {
@@ -941,7 +973,10 @@
       "la": 1900.0,
       "ala_fa": 210.0,
       "fiber_sol": 0.5,
-      "fiber_insol": 5.1
+      "fiber_insol": 5.1,
+      "sfa": 0.72,
+      "mufa": 0.69,
+      "pufa": 2.07
     }
   }
 ]

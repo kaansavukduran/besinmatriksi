@@ -35,6 +35,8 @@ function formLabel(form) {
 
 
 const listingForm = food => food.forms[food.browseForm ?? 0];
+const listingValues = form => form.volumeMeasurement?.values ??
+  (form.study && form.v.energy == null ? scaleItem(form, 100).v : form.v);
 const listingName = food => food.browseNames?.[getLanguage() === 'en' ? 1 : 0] ?? foodName(food);
 
 export function foodButton(f, action, extra = '') {
@@ -44,26 +46,27 @@ export function foodButton(f, action, extra = '') {
   const index = sameListing && S.sort === 'default' ? S.sel.f : f.browseForm ?? 0;
   const form = f.forms[index];
   const volume = form.volumeMeasurement;
+  const values = listingValues(form);
   const multi = S.multi && action === 'ex-pick', on = multi && S.picked.some(ref => ref.id === f.id && ref.f === index);
   if (multi) { action = 'multi-pick'; extra += ` aria-pressed="${on}"`; }
   return `<button class="food ${on ? 'picked' : selected && S.sel.f === index ? 'selected' : ''}" data-action="${action}" data-id="${esc(f.id)}" data-f="${index}" ${extra}>
     <span class="fi" aria-hidden="true">${on ? '✓' : foodIcon(f)}</span>
     <span class="fn">${esc(listingName(f))}${f.animal ? ` <span class="tag-animal">${L("Hayvansal")}</span>` : ''}</span>
-    <span class="ff">${formLabel(form)}${S.settings.cardFacts ? ` · ${volume ? `${fmtNum(volume.ml)} mL` : '100 g'}${quickFacts(volume?.values ?? form.v)}` : ''}</span>
+    <span class="ff">${formLabel(form)}${S.settings.cardFacts ? ` · ${volume ? `${fmtNum(volume.ml)} mL` : '100 g'}${quickFacts(values, !volume && form.v.energy == null && values.energy != null)}` : ''}</span>
   </button>`;
 }
 // Kartta tek bakışta: 100 g ilk biçim için enerji, protein, lif (veri yoksa yazılmaz)
-export function quickFacts(v) {
+export function quickFacts(v, estimatedEnergy = false) {
   if (!S.settings.cardFacts) return '';
   const parts = [];
-  if (v.energy != null) parts.push(`${fmtNum(v.energy, 'low')} kcal`);
+  if (v.energy != null) parts.push(`${estimatedEnergy ? '≈' : ''}${fmtNum(v.energy, 'low')} kcal`);
   if (v.protein != null) parts.push(`${fmtNum(v.protein, 'low')} g ${L("prot.")}`);
   if (v.fiber != null) parts.push(`${fmtNum(v.fiber, 'low')} g ${L("lif")}`);
   // B208: hiç ölçüm yoksa boş bırakma; kart dürüstçe "ölçüm yok" der (0 değil)
   const missingEnergy = v.energy == null ? [L("Enerji verisi yok")] : [];
   return `<span class="facts${parts.length ? '' : ' nodata'}"> · ${parts.length ? [...missingEnergy, ...parts].join(' · ') : L("ölçüm yok")}</span>`;
 }
-const byNutrient = key => (a, b) => (listingForm(b).v[key] ?? -1) - (listingForm(a).v[key] ?? -1);
+const byNutrient = key => (a, b) => (listingValues(listingForm(b))[key] ?? -1) - (listingValues(listingForm(a))[key] ?? -1);
 export const SORTS = { default: () => 0, name: (a, b) => listingName(a).localeCompare(listingName(b), getLanguage() === 'en' ? 'en' : 'tr'),
   energy: byNutrient('energy'), protein: byNutrient('protein'), fiber: byNutrient('fiber') };
 export const sortFoods = (list) => (S.sort === 'default' ? list : list.slice().sort(SORTS[S.sort] || SORTS.default));

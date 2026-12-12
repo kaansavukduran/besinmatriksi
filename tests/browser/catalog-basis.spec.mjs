@@ -46,9 +46,10 @@ test('B282 cards identify the opening form and the same energy basis', async ({ 
     await page.locator('#q').fill(query);
     const card = page.locator(`#foodlist [data-id="${id}"]`);
     await expect(card).toContainText('100 g');
-    await expect(card).not.toContainText(/\d kcal/);
+    if (id === 'gun_kurusu_kayisi') await expect(card).toContainText('≈273 kcal');
+    else await expect(card).not.toContainText(/\d kcal/);
     await card.click();
-    await expect(page.locator('[data-overview="energy"]')).toContainText('veri yok');
+    await expect(page.locator('[data-overview="energy"]')).toContainText(id === 'gun_kurusu_kayisi' ? '≈273' : 'veri yok');
     await expect(page.locator('.overview-basis')).toContainText('100 g');
     await page.locator('[data-action="ex-back"]').click();
   }

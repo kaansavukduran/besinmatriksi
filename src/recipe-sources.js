@@ -1,3 +1,4 @@
+import { reportedLimit } from './limits.js';
 import { scaleItem } from './calc.js';
 import { NUTRIENTS, NUTRIENT_BY_KEY, SOURCES } from './nutrients.js';
 import { esc, fmtNum, fmtAmount } from './util.js';
@@ -19,13 +20,19 @@ export function recipeContributions(recipe, resolve, key, factor = 1) {
   return recipe.items.map((ingredient, index) => {
     const item = resolve(ingredient.ref);
     const scaled = item ? scaleItem(item, ingredient.g) : null;
-    const source = scaled?.s[key];
-    const calculation = source === 'd' ? CALCULATIONS[key] : null;
+    const bound = scaled?.limits?.[key];
+    const limit = bound == null ? '' : reportedLimit(scaleItem(item, ingredient.g * factor), NUTRIENT_BY_KEY[key]);
+    const source = scaled?.s[key] ?? (limit ? 'A' : undefined);
+    let calculation = source === 'd' ? CALCULATIONS[key] : null;
+    if (source === 'd' && scaled.mixedEstimates[key]) {
+      if (key === 'carb') calculation = { keys: ['water', 'protein', 'fat', 'ash'], label: 'Toplam karbonhidrat tahmini = ağırlık − su − protein − yağ − kül' };
+      if (key === 'energy') calculation = { keys: ['protein', 'fat', 'carb'], label: 'Enerji tahmini (kcal) = protein × 3,36 + yağ × 8,37 + toplam karbonhidrat × 3,60' };
+    }
     return {
       index, name: (ingredient.mealName ? ingredient.mealName + ' · ' : '') + (item?.name || L('Bulunamayan kayıt')), form: item?.formLabel || '',
       grams: ingredient.g, factor, missingRecord: !item,
       value: scaled?.v[key] == null ? null : scaled.v[key] * factor,
-      source, usda: item?.usda || null,
+      ...(limit && { limit }), source, usda: item?.usda || null,
       matvaretabellen: item?.matvaretabellen || null,
       ciqual: item?.ciqual || null,
       study: item?.study || null,
@@ -59,9 +66,9 @@ export function renderRecipeSourceRows(recipe, resolve, key, factor, precision) 
       const record = row.usda && (['u', 'N', 'F', 'f', 'y', 'L', 'I', 'C', 'P', 'U', 'z'].includes(row.source) || row.inputs.some(input => input.source === 'u'))
         ? ` · ${esc(usdaRecord(row.usda))} · ${esc(row.usda.desc)}`
         : supplementalId ? ` · ${esc(supplementalId)}` : '';
-      return `<li><div class="source-contribution"><b>${esc(row.name)}</b><strong>${amount(row.value, nutrient.unit, precision)}</strong></div>
+      return `<li><div class="source-contribution"><b>${esc(row.name)}</b><strong>${esc(row.limit || "") || amount(row.value, nutrient.unit, precision)}</strong></div>
         <p>${esc(row.form)} · ${fmtNum(row.grams)} g ${L('malzeme')}${factor !== 1 ? ` × ${fmtNum(factor, 'high')} ${L('hesap payı')}` : ''}</p>
-        <p>${row.value == null ? row.missingRecord ? L("Kayıt bulunamadı; katkı bilinmiyor.") : L("Bu malzemede bu bileşen için veri yok.") : `${esc(source)}${record}${row.value === 0 ? ' · ' + L("kaynak/hesap sonucu 0") : ''}`}</p>
+        <p>${row.limit ? esc(source) + record + " · " + L("Eser miktarlar ve üst sınırlar toplamlara ve yüzdelere katılmaz.") : row.value == null ? row.missingRecord ? L("Kayıt bulunamadı; katkı bilinmiyor.") : L("Bu malzemede bu bileşen için veri yok.") : `${esc(source)}${record}${row.value === 0 ? ' · ' + L("kaynak/hesap sonucu 0") : ''}`}</p>
         ${row.formula ? `<p>${esc(row.formula)}</p><ul>${row.inputs.map(input => {
           const n = NUTRIENT_BY_KEY[input.key];
           return `<li>${esc(n ? nutrientLabel(n) : input.key)}: ${amount(input.value, n?.unit || '', precision)} · ${esc(L(LABELS[input.source] || 'Kaynak belirtilmemiş'))}</li>`;

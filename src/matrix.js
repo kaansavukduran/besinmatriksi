@@ -1,3 +1,4 @@
+import { reportedLimit } from './limits.js';
 // Besin matriksi görünümü (HTML üretimi)
 import { NUTRIENTS, NUTRIENT_BY_KEY, SECTIONS, SOURCES, ALLERGENS } from './nutrients.js';
 import { derive, assessAmino, isEstimate } from './calc.js';
@@ -10,7 +11,7 @@ import { nutrientLabel } from './i18n-nutrients.js';
 import { renderMicronutrients } from './micronutrients.js';
 import { aminoReference, aminoNote } from './amino-daily.js';
 // B167: ölçüm kaynağı 0 bildirdiyse "kaynak 0" işareti (tüm ölçüm kaynakları; tahmin/hesap ve "Varsayılan 0" hariç)
-const MEASURED_ZERO_SRC = new Set(['u', 'i', 'k', 'f', 'F', 'N', 'y', 'L', 'I', 'C', 'P', 'U', 'B']);
+const MEASURED_ZERO_SRC = new Set(['u', 'i', 'k', 'f', 'F', 'N', 'y', 'L', 'I', 'C', 'P', 'U', 'B', 'A']);
 
 const nl = nutrientLabel;
 
@@ -76,7 +77,15 @@ function valueCell(n, x, cfg) {
 function row(n, r, cfg) {
   const x = r.v[n.key];
   const s = r.s[n.key];
-  if (x == null) return { missing: true, html: '' };
+  if (x == null) {
+    const limit = reportedLimit(r, n);
+    if (!limit) return { missing: true, html: '' };
+    return { missing: false, html: `<div class="row" role="row" data-nutrient="${n.key}">
+      <span class="lbl" role="cell">${esc(nl(n))}</span>
+      <span class="val" role="cell">${esc(limit)}</span>
+      <span class="pctc" role="cell"></span>
+      <span class="meta" role="cell">${cfg.showSource ? srcChip('A', cfg.sourceItem) : ''}</span></div>` };
+  }
   let pct = '';
   const aa = cfg.referenceMode !== 'custom' ? aminoReference(n.key, cfg.aminoProfile) : null;
   const ref = aa ? { value: aa.value, title: aa.title, label: L("Günlük ortalama ihtiyaç") } : referenceFor(n, cfg);
@@ -87,6 +96,7 @@ function row(n, r, cfg) {
       <span class="pct">${aa && r.cov && r.n > 1 && r.cov[n.key] < r.n ? '≥' : ''}${fmtPct(p)}${ref.type ? `<small class="ref-kind">${ref.type}</small>` : ''}</span></span>${aa?.joint ? `<small class="aa-joint">${esc(aa.joint)}</small>` : ''}`;
   }
   const extra = [];
+  if (x === 0 && s === 'T') extra.push(`<span class="flag" title="${L('Etiketteki sıfır yuvarlamadan kaynaklanabilir.')}">${L('Etikette 0')}</span>`);
   if (x === 0 && MEASURED_ZERO_SRC.has(s)) extra.push(`<span class="flag" title="${L("Kaynak bu değeri 0 olarak bildiriyor (tespit sınırının altında olabilir)")}">${L("kaynak 0")}</span>`);
   if (cfg.showSd && r.sd?.[n.key] != null) extra.push(`<span class="sd" title="${L("IFCT standart sapması")}">± ${fmtAmount(r.sd[n.key], n.unit, cfg.precision).n}</span>`);
   if (cfg.showAlt && r.alt?.[n.key] != null) {
@@ -123,7 +133,7 @@ function section(sec, r, cfg, open) {
       // "ikisi" (varsayılan): kcal + kJ birlikte (B163); kJ ölçülmemişse yalnız kcal
       const amount = cfg.energyUnit === 'kj' && kjTxt ? kjTxt : cfg.energyUnit === 'both' && kjTxt ? `${kcalTxt} <span class="kj-alt">· ${kjTxt}</span>` : kcalTxt;
       html += `<div class="row" role="row"><span class="lbl" role="cell">${L("Kalori")}</span>
-        <span class="val" role="cell"><span class="num">${amount}</span></span>
+        <span class="val" role="cell"><span class="num">${isEstimate(r, "energy") ? "≈" : ""}${amount}</span></span>
         <span class="pctc" role="cell">${cfg.showNrv && p != null ? `<span class="nrv" title="${esc(ref.title)}; ${ref.label} ${fmtNum(ref.value)} kcal"><span class="bar"><i style="width:${Math.min(100, p).toFixed(1)}%"></i></span><span class="pct">${fmtPct(p)}</span></span>` : ''}</span>
         <span class="meta" role="cell">${cfg.showSource && r.s.energy !== cfg.baseSrc ? srcChip(r.s.energy, cfg.sourceItem) : ''}${r.cov && r.cov.energy < r.n ? `<span class="flag partial">${L("kısmi {a}/{b}", { a: r.cov.energy, b: r.n })}</span>` : ''}</span></div>`;
       continue;
@@ -309,9 +319,13 @@ function identityCard(item, r, cfg, ctx) {
     }
     if (item.study) {
       const { id, author, year, url } = item.study;
+      if (id === 'KUus-tr') rows.push([L('Tahmin'), L('Enerji, kuru kayısı için USDA Atwater katsayılarıyla hesaplandı. Lif için ayrı ölçüm gerekiyor.')]);
       rows.push([SOURCES.S.short, `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(L(author))} (${year})</a> · ${esc(id)}`]);
     }
+    if (item.aminoCoverage) rows.push([L('Amino asit tahmini'), L('Bilinen amino asit profilleri tarifteki proteinin en az %{n} kadarını kapsıyor. Bu oranlar toplam proteine uygulandı.', { n: Math.min(...Object.values(item.aminoCoverage)) })]);
+    if (item.limits) rows.push([SOURCES.A.short, L('Eser miktarlar ve üst sınırlar toplamlara ve yüzdelere katılmaz.')]);
     if (item.labelRecord) {
+      if (item.labelRecord.declaredZero) rows.push([L('Etikette 0'), L('Etiketteki sıfır yuvarlamadan kaynaklanabilir.')]);
       const { id, brand, url } = item.labelRecord;
       rows.push([SOURCES.T.short, `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(brand)}</a> · ${esc(id)}`]);
     }
@@ -368,7 +382,8 @@ export function basicCard(r, cfg, title = null, opts = {}) {
     const partial = x != null && r.n > 1 && (r.cov?.[k] || 0) < r.n;
     const kj = k === 'energy' && cfg.energyUnit === 'kj' && r.v.energy_kj != null;
     const kjAlt = k === 'energy' && cfg.energyUnit === 'both' && x != null && r.v.energy_kj != null ? ` <span class="kj-alt">· ${fmtNum(r.v.energy_kj, cfg.precision)} kJ</span>` : '';
-    const val = x == null ? `<b class="miss">${L("veri yok")}</b>` : kj ? `<b>${partial ? '≥ ' : ''}${fmtNum(r.v.energy_kj, cfg.precision)} <span class="unit">kJ</span></b>` : `<b>${partial ? '≥ ' : ''}${fmtAmount(x, n.unit, cfg.precision).n} <span class="unit">${esc(fmtAmount(x, n.unit).u)}</span>${kjAlt}</b>`;
+    const prefix = (partial ? '≥ ' : '') + (isEstimate(r, k) ? '≈' : '');
+    const val = x == null ? `<b class="miss">${esc(reportedLimit(r, n) || L("veri yok"))}</b>` : kj ? `<b>${prefix}${fmtNum(r.v.energy_kj, cfg.precision)} <span class="unit">kJ</span></b>` : `<b>${prefix}${fmtAmount(x, n.unit, cfg.precision).n} <span class="unit">${esc(fmtAmount(x, n.unit).u)}</span>${kjAlt}</b>`;
     if (opts.overview && OVERVIEW_KEYS.has(k)) overview.push(`<div data-overview="${k}"><dt>${L(BASIC_SHORT[k])}</dt><dd>${val}</dd></div>`);
     const refs = x == null || !cfg.showNrv ? [] : dailyRefs(k, persona);
     const kind = refKind(k);

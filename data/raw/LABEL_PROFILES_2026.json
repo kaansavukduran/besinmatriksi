@@ -14,8 +14,18 @@
       "protein": 3.0,
       "ca": 70.0,
       "fe": 4.0,
-      "energy": 89.9
-    }
+      "energy": 89.9,
+      "sfa": 0,
+      "trans": 0,
+      "cholesterol": 0,
+      "fat": 0
+    },
+    "declaredZero": [
+      "sfa",
+      "trans",
+      "cholesterol",
+      "fat"
+    ]
   },
   {
     "id": "FDC-2400347",
@@ -33,8 +43,18 @@
       "ca": 50.1,
       "fe": 1.2,
       "k": 460,
-      "energy": 100
-    }
+      "energy": 100,
+      "sfa": 0,
+      "trans": 0,
+      "cholesterol": 0,
+      "na": 0
+    },
+    "declaredZero": [
+      "sfa",
+      "trans",
+      "cholesterol",
+      "na"
+    ]
   },
   {
     "id": "FDC-2605642",
@@ -52,8 +72,18 @@
       "ca": 140,
       "fe": 0.598,
       "k": 790,
-      "energy": 200
-    }
+      "energy": 200,
+      "sfa": 0,
+      "trans": 0,
+      "cholesterol": 0,
+      "na": 0
+    },
+    "declaredZero": [
+      "sfa",
+      "trans",
+      "cholesterol",
+      "na"
+    ]
   },
   {
     "id": "FDC-2164542",
@@ -65,8 +95,22 @@
     "amounts": {
       "energy": 110,
       "carb": 26.6,
-      "sugars": 26.4
-    }
+      "sugars": 26.4,
+      "sfa": 0,
+      "trans": 0,
+      "cholesterol": 0,
+      "fat": 0,
+      "fiber": 0,
+      "protein": 0
+    },
+    "declaredZero": [
+      "sfa",
+      "trans",
+      "cholesterol",
+      "fat",
+      "fiber",
+      "protein"
+    ]
   },
   {
     "id": "FDC-2412808",
@@ -81,8 +125,22 @@
       "protein": 24.0,
       "ca": 578,
       "k": 135,
-      "energy": 110
-    }
+      "energy": 110,
+      "sfa": 0,
+      "trans": 0,
+      "carb": 0,
+      "fat": 0,
+      "fiber": 0,
+      "sugars": 0
+    },
+    "declaredZero": [
+      "sfa",
+      "trans",
+      "carb",
+      "fat",
+      "fiber",
+      "sugars"
+    ]
   },
   {
     "id": "FDC-2671792",
@@ -116,8 +174,14 @@
       "sugars": 2.0,
       "protein": 5.0,
       "k": 275,
-      "energy": 40.0
-    }
+      "energy": 40.0,
+      "na": 0,
+      "fat": 0
+    },
+    "declaredZero": [
+      "na",
+      "fat"
+    ]
   },
   {
     "id": "DSLD-314493",
@@ -152,8 +216,12 @@
       "gly": 986,
       "pro": 1042,
       "ser": 1248,
-      "tyr": 895
-    }
+      "tyr": 895,
+      "cholesterol": 0
+    },
+    "declaredZero": [
+      "cholesterol"
+    ]
   },
   {
     "id": "DSLD-200183",
@@ -190,8 +258,14 @@
       "ca": 17,
       "fe": 3.4,
       "k": 356,
-      "mg": 177
-    }
+      "mg": 177,
+      "fat": 0,
+      "cholesterol": 0
+    },
+    "declaredZero": [
+      "fat",
+      "cholesterol"
+    ]
   },
   {
     "id": "DSLD-330334",
@@ -203,8 +277,16 @@
     "amounts": {
       "energy": 130,
       "na": 40,
-      "protein": 25
-    }
+      "protein": 25,
+      "fat": 0,
+      "cholesterol": 0,
+      "carb": 0
+    },
+    "declaredZero": [
+      "fat",
+      "cholesterol",
+      "carb"
+    ]
   },
   {
     "id": "DSLD-318681",
@@ -251,8 +333,12 @@
       "carb_avail": 65,
       "sugars": 4,
       "fiber": 15,
-      "protein": 12
-    }
+      "protein": 12,
+      "salt": 0
+    },
+    "declaredZero": [
+      "salt"
+    ]
   },
   {
     "id": "TR-SELEKOY-GEMLIK",
@@ -284,8 +370,12 @@
       "energy_kj": 1244,
       "carb_avail": 73,
       "sugars": 51,
-      "protein": 0.2
-    }
+      "protein": 0.2,
+      "fat": 0
+    },
+    "declaredZero": [
+      "fat"
+    ]
   },
   {
     "id": "TR-SPICELITH-ISOT",
@@ -316,8 +406,12 @@
       "sugars": 40,
       "fiber": 8.4,
       "protein": 2.6,
-      "k": 1519
-    }
+      "k": 1519,
+      "salt": 0
+    },
+    "declaredZero": [
+      "salt"
+    ]
   },
   {
     "id": "TR-KOSKA-UZUM",
@@ -398,8 +492,14 @@
       "carb_avail": 1,
       "sugars": 0.5,
       "protein": 0.5,
-      "salt": 1.5
-    }
+      "salt": 1.5,
+      "fat": 0,
+      "sfa": 0
+    },
+    "declaredZero": [
+      "fat",
+      "sfa"
+    ]
   },
   {
     "id": "TR-VEFA-BOZA",
@@ -447,8 +547,12 @@
       "carb_avail": 3.9,
       "sugars": 3.9,
       "protein": 8,
-      "ca": 280
-    }
+      "ca": 280,
+      "salt": 0
+    },
+    "declaredZero": [
+      "salt"
+    ]
   },
   {
     "id": "NOW-WHEY-ISOLATE",

@@ -1,3 +1,4 @@
+import { reportedLimit } from './limits.js';
 // Matriksi Türkçe Excel uyumlu CSV'ye çevirir (; ayraç, ondalık virgül, UTF-8 BOM)
 import { NUTRIENTS, NUTRIENT_BY_KEY, SECTIONS, SOURCES } from './nutrients.js';
 import { referenceFor, normalizeSettings } from './settings.js';
@@ -31,7 +32,7 @@ export function matrixCSV(r, title, settings = {}) {
       const x = r.v[n.key];
       const cov = r.cov && r.n > 1 ? `${r.cov[n.key] || 0}/${r.n}` : '';
       const ref = referenceFor(n, settings);
-      rows.push([L(sec.title), nutrientLabel(n), x == null ? L('veri yok') : num(x), n.unit, x != null && ref.value ? num((x / ref.value) * 100) : '', x == null ? '' : L(SRC[r.s[n.key]] || '') + (r.s[n.key] === 'm' && r.mixedEstimates?.[n.key] ? ' · ' + L('Tahmin') : ''), cov, ...(efsa ? [ref.type || '', ref.value == null ? '' : num(ref.value), ref.value == null ? '' : n.unit + '/' + L('gün'), ref.year || '', ref.title] : [])]);
+      rows.push([L(sec.title), nutrientLabel(n), x == null ? reportedLimit(r, n, false) || L('veri yok') : num(x), n.unit, x != null && ref.value ? num((x / ref.value) * 100) : '', x == null ? (r.limits?.[n.key] != null ? L(SRC.A) : '') : L(SRC[r.s[n.key]] || '') + (r.mixedEstimates?.[n.key] ? ' · ' + L('Tahmin') : ''), cov, ...(efsa ? [ref.type || '', ref.value == null ? '' : num(ref.value), ref.value == null ? '' : n.unit + '/' + L('gün'), ref.year || '', ref.title] : [])]);
     }
   }
   const d = derive(r);

@@ -1,5 +1,5 @@
 Besin Matriksi
-Version: 1.1.2-beta.95
+Version: 1.1.2-beta.96
 License: MIT
 
 MIT License
@@ -1218,7 +1218,7 @@ License: CC BY 4.0
 
 Lo Vecchio et al. (2022). https://doi.org/10.3390/foods11040538
 Licence: https://creativecommons.org/licenses/by/4.0/
-Table 1, dried and ground Rhus coriaria drupes from Messina, 100 g of sample. Crude fiber was excluded. Neither energy nor total carbohydrate was determined.
+Table 1, dried and ground Rhus coriaria drupes from Messina, 100 g of sample. Crude fiber was excluded. Table 3 mineral values for this sample converted from mg/kg to mg or micrograms per 100 g. Neither energy nor total carbohydrate was determined.
 
 ========================================
 

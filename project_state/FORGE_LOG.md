@@ -1669,3 +1669,9 @@
 - `kaansavukduran/besinmatriksi`, main, taban `532e85f`. CNF, MEXT, BLS ve FNDDS verileri ve beta-karoten eşdeğeriyle ana katalogda 2.340, ek katalogda 5.453 boşluk kapandı.
 - RUNTIME_TESTED. 390 birim testi, Chromium masaüstü ve telefon görünümünde 58 senaryo geçti. Mevcut değerler ve kaynakları korundu.
 - Kalan 435 eksik amino asit profili ile 10 enerji boşluğu için aynı tür ve hazırlama yönteminde doğrulanabilir kaynak gerekiyor.
+
+## B294 · 2026-12-12 · 1.1.2-beta.96
+
+- `main` tabanı `f93af36`. 1.370 gram temelli değer, iki hacim alanı, 209 üst sınır ve eser bildirimi. Önceki değerler ve kaynaklar korundu.
+- 397 birim testi ve 72 Chromium senaryosu geçti. Karşılaştırma, tarif, günlük, kayısı enerjisi ve etiket sıfırları denendi.
+- Sonraki araştırma, [veri denetimindeki](../docs/DATA_RESEARCH.md) 63 ana katalog biçimi ve 504 ek kayıt için aynı hazırlama biçiminde veri aramaya odaklanmalı.

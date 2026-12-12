@@ -10,9 +10,9 @@ if (records.size !== bls.records.length) throw Error('BLS eşlemesi yineleniyor'
 const published = new Set(['Analyse', 'Literatur', 'Nährstoffdatenbank', 'Aggregation']);
 const estimates = new Set(['Rezeptberechnung', 'Formelberechnung', 'Übernommener Wert', 'Musterberechnung', 'Reskalierung']);
 const units = {
-  'µg': 'biotin cr mo fluoride vitk k2 b12 d3 d2 folate bcarotene cu mn',
+  'µg': 'vita_rae biotin cr mo fluoride vitk k2 b12 d3 d2 folate bcarotene cu mn',
   mg: 'chloride b6 vitc panto vite toc_b toc_g toc_d t3_a niacin thiamin riboflavin zn ca fe mg p k na',
-  g: 'fiber fiber_hmw fiber_lmw n3 n6 epa dpa dha aa_fa f20d2 f20d3 citric malic tartaric starch glucose fructose galactose maltose sucrose sugars fiber_sol fiber_insol la ala_fa',
+  g: 'lactose sfa mufa pufa f4d0 f6d0 f8d0 f10d0 f12d0 f14d0 f15d0 f16d0 f18d0 f20d0 f22d0 f24d0 f14d1 f16d1 f18d1 f20d1 f22d1 fiber fiber_hmw fiber_lmw n3 n6 epa dpa dha aa_fa f20d2 f20d3 citric malic tartaric starch glucose fructose galactose maltose sucrose sugars fiber_sol fiber_insol la ala_fa',
 };
 const from = Object.fromEntries(Object.entries(units).flatMap(([unit, keys]) => keys.split(' ').map(k => [k, unit])));
 const positive = n => Number.isFinite(n) && n > 0;

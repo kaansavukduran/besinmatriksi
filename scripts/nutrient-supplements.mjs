@@ -35,6 +35,17 @@ const groups = [
 // Reject only the proposed supplement when samples disagree. Never alter an earlier source.
 export function compatible(v, additions) {
   const t = { ...v, ...additions };
+  // Cis subsets overlap chain totals. Count each chain once, including other known chains.
+  if (t.mufa != null && Object.keys(additions).some(k => /^f(14|16|18|20|22|24)d1$/.test(k))) {
+    let total = 0;
+    for (const length of [14, 16, 18, 20, 22, 24]) {
+      const k = 'f' + length + 'd1';
+      const cap = t[k + '_total'] ?? t[k + '_c'];
+      if (cap != null && additions[k] > cap) return false;
+      total += Math.max(t[k] ?? 0, cap ?? 0);
+    }
+    if (total > t.mufa * 1000 + 1e-6) return false;
+  }
   for (const [parent, children, factor] of groups) {
     if (t[parent] == null || !(parent in additions || children.some(k => k in additions))) continue;
     const sum = children.reduce((a, k) => a + (t[k] ?? 0), 0);

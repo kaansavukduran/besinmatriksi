@@ -1,4 +1,4 @@
-import { supplement } from './nutrient-supplements.mjs';
+import { supplement, compatible } from './nutrient-supplements.mjs';
 import { fillBls, fillBeluga, fillFridaAmino } from './composition-fill.mjs';
 import { curatedDietProfile } from '../data/diet-profiles.mjs';
 // Ham kaynaklardan (data/raw) uygulamanın çevrimdışı veri dosyalarını üretir.
@@ -202,6 +202,24 @@ const fridaMatches = new Map(JSON.parse(raw('FRIDA_55_SUBSET.json')).records.map
 const research = new Map([JSON.parse(raw('APRICOT_KUUS_TR_2026.json')), ...JSON.parse(raw('FOOD_STUDIES_2026.json'))]
   .map(record => [record.id, record]));
 const labels = new Map(JSON.parse(raw('LABEL_PROFILES_2026.json')).map(record => [record.id, record]));
+function appendCiqual(foodId, f) {
+  const row = f.usda?.ndb ? ciqualMatches.get(`${foodId}/${f.key}`) : ciqual.get(f.ciqual.id);
+  if (row.id !== f.ciqual.id) throw Error('Ciqual kimliği uyuşmuyor: ' + foodId);
+  for (const [k, value] of Object.entries(row.extra ?? {})) {
+    if (!NUTRIENT_BY_KEY[k] || !Number.isFinite(value) || value < 0 || (row.form && value === 0)) {
+      throw Error(`Ciqual alanı geçersiz: ${foodId}/${k}`);
+    }
+    if (f.v[k] != null || !compatible(f.v, { [k]: value })) continue;
+    f.v[k] = value;
+    f.s[k] = 'A';
+  }
+  for (const [k, limit] of Object.entries(row.limits ?? {})) {
+    if (row.form || !NUTRIENT_BY_KEY[k] || f.v[k] != null ||
+        !(limit === 'trace' || (Number.isFinite(limit) && limit > 0))) throw Error(`Ciqual sınırı geçersiz: ${foodId}/${k}`);
+    (f.limits ??= {})[k] = limit;
+  }
+}
+
 function fillFromCiqual(foodId, key, v, s) {
   const row = ciqualMatches.get(`${foodId}/${key}`);
   if (!row) return null;
@@ -310,6 +328,30 @@ function sanitize(v, s, base = 'u') {
     for (const k of g.kids) if (v[k] != null && tag(k) !== tag(g.parent)) { delete v[k]; if (s) delete s[k]; gateDrops++; }
   }
 }
+// Only estimate missing amino acids when the known profile represents ≥95% of recipe protein.
+function estimateRecipeAmino(parts, v, s) {
+  if (!(v.protein > 0) || parts.some(x => !x.inert && x.v.protein == null)) return {};
+  const contributors = parts.filter(x => x.v.protein > 0);
+  const protein = xs => xs.reduce((a, x) => a + x.g * x.v.protein, 0);
+  const total = protein(contributors);
+  const additions = {}, coverage = {};
+  for (const k of AA_KEYS) {
+    if (v[k] != null) continue;
+    const known = contributors.filter(x => x.v[k] != null);
+    const covered = protein(known);
+    if (!covered || covered < total * 0.95) continue;
+    const value = round(v.protein * known.reduce((a, x) => a + x.g * x.v[k], 0) / covered);
+    if (value > 0) {
+      additions[k] = value;
+      coverage[k] = Math.floor(covered / total * 100);
+    }
+  }
+  if (!Object.keys(additions).length || !compatible(v, additions)) return {};
+  Object.assign(v, additions);
+  for (const k of Object.keys(additions)) s[k] = 'r';
+  return { aminoCoverage: coverage };
+}
+
 function fillFromFoundation(ndb, v, s) {
   const ff = ffByNdb.get(ndb);
   if (!ff) return null;
@@ -463,18 +505,20 @@ for (const food of FOODS) {
       if (!record) throw new Error('Ürün etiketi yok: ' + ndb);
       const { id, brand, url, servingGrams, servingMl, amounts } = record;
       const basis = servingGrams ?? servingMl;
+      const zeros = record.declaredZero ?? [];
+      if (zeros.some(k => amounts[k] !== 0)) throw Error('Etiket sıfırı geçersiz: ' + id);
       if (new URL(url).protocol !== 'https:' || !brand || !(basis > 0) || !Number.isFinite(basis) ||
           (servingMl != null && (servingGrams != null || key !== 'icecek'))) {
         throw new Error('Ürün etiketi geçersiz: ' + ndb);
       }
       for (const [nutrient, amount] of Object.entries(amounts)) {
-        if (!NUTRIENT_BY_KEY[nutrient] || !Number.isFinite(amount) || amount <= 0) {
+        if (!NUTRIENT_BY_KEY[nutrient] || !Number.isFinite(amount) || amount < 0 || (amount === 0) !== zeros.includes(nutrient)) {
           throw new Error(`Ürün etiketi değeri geçersiz: ${id}/${nutrient}`);
         }
         v[nutrient] = amount / basis * 100;
         s[nutrient] = 'T';
       }
-      const labelRecord = { id, brand, url };
+      const labelRecord = { id, brand, url, ...(zeros.length && { declaredZero: zeros }) };
       if (servingMl != null) {
         const volumeMeasurement = { ...labelRecord, ml: servingMl, values: amounts };
         return { key, label: custom || FORM_LABELS[key], usda: null, labelRecord, ifct: null, estFrom: null, portions: [], v: {}, s: {}, volumeMeasurement };
@@ -600,6 +644,7 @@ for (const food of FOODS) {
         v[n.key] = round(val); s[n.key] = 'r';
       }
       return { key, label: custom || FORM_LABELS[key], usda: null, ifct: null, estFrom: null,
+        ...(yld === 1 && estimateRecipeAmino(parts, v, s)),
         recipeOf: parts.map((x) => ({ ...(x.fdc ? { fdc: x.fdc } : { ndb: x.code }), ...(x.bls && AA_KEYS.some(k => v[k] != null) ? { bls: x.bls.code } : {}), desc: x.desc, pct: Math.round((x.g / total) * 1000) / 10 })), ...(yld < 1 ? { recipeYield: food.recipeYield } : {}),
         portions: food.recipePortion ? [{ g: food.recipePortion, label: '1 fincan (tarif)', en: '1 cup (recipe)', r: 1 }] : key === 'icecek' ? [{ g: 200, label: '1 su bardağı (≈200 g)', en: '1 glass (≈200 g)' }] : [], v, s };
     }
@@ -634,6 +679,7 @@ for (const food of FOODS) {
     const fridaAmino = fillFridaAmino(f, AA_KEYS);
     if (fridaAmino) f.fridaAmino = fridaAmino;
     if (f.usda?.ndb) Object.assign(f, supplement(f.usda.ndb, f.v, f.s, food.drop?.[f.key]));
+    if (f.ciqual) appendCiqual(food.id, f);
     if (food.id === 'siyah_mercimek' && f.key === 'kuru') fillBeluga(f, usdaValues('16069'), AA_KEYS);
     // Ham USDA ortalamasında aykırı numune (ör. kuru nohutta 329 mg Mn içeren tek örnek) → katalogda açıkça belirtilen bileşen gösterilmez
     for (const k of food.drop?.[f.key] || []) { if (f.v) delete f.v[k]; if (f.s) delete f.s[k]; }

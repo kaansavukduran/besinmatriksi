@@ -82,6 +82,7 @@ export function resolve(ref) {
       study: form.study || null,
       labelRecord: form.labelRecord || null,
       volumeMeasurement: form.volumeMeasurement || null,
+      limits: form.limits, aminoCoverage: form.aminoCoverage,
       cnf: form.cnf, mext: form.mext,
       bls: form.bls || null, fridaAmino: form.fridaAmino || null,
       frida: form.frida || null,

@@ -51,7 +51,10 @@
       "form": "enginar/cig",
       "nutrients": [
         "iodine"
-      ]
+      ],
+      "extra": {
+        "starch": 0.6
+      }
     },
     {
       "id": "20057",
@@ -75,7 +78,10 @@
         "chloride": 98.0,
         "na": 79.5
       },
-      "form": "ispanak/cig"
+      "form": "ispanak/cig",
+      "extra": {
+        "la": 29.0
+      }
     },
     {
       "id": "20065",
@@ -90,7 +96,11 @@
       "form": "alabas/cig",
       "nutrients": [
         "iodine"
-      ]
+      ],
+      "extra": {
+        "la": 21.0,
+        "ala_fa": 27.0
+      }
     },
     {
       "id": "20103",
@@ -107,7 +117,11 @@
       "nutrients": [
         "chloride",
         "iodine"
-      ]
+      ],
+      "extra": {
+        "sfa": 0.5,
+        "vite": 0.06
+      }
     },
     {
       "id": "20105",
@@ -131,7 +145,10 @@
         "chloride": 50.0,
         "na": 13.0
       },
-      "form": "lahana/cig"
+      "form": "lahana/cig",
+      "extra": {
+        "ala_fa": 40.0
+      }
     },
     {
       "id": "20127",
@@ -201,7 +218,11 @@
       "nutrients": [
         "chloride",
         "iodine"
-      ]
+      ],
+      "extra": {
+        "la": 47.0,
+        "ala_fa": 110.0
+      }
     },
     {
       "id": "20181",
@@ -216,7 +237,11 @@
       "form": "yaban_havucu/cig",
       "nutrients": [
         "iodine"
-      ]
+      ],
+      "extra": {
+        "la": 43.0,
+        "ala_fa": 3.8
+      }
     },
     {
       "id": "20199",
@@ -231,7 +256,10 @@
       "form": "tere/cig",
       "nutrients": [
         "iodine"
-      ]
+      ],
+      "extra": {
+        "ala_fa": 170.0
+      }
     },
     {
       "id": "20201",
@@ -246,7 +274,10 @@
       "form": "isvec_salgami/cig",
       "nutrients": [
         "iodine"
-      ]
+      ],
+      "extra": {
+        "ala_fa": 30.0
+      }
     },
     {
       "id": "20521",
@@ -261,7 +292,11 @@
       "form": "mercimek_filizi/filiz",
       "nutrients": [
         "fiber"
-      ]
+      ],
+      "extra": {
+        "la": 180.0,
+        "ala_fa": 38.0
+      }
     },
     {
       "id": "53100",
@@ -291,7 +326,11 @@
       "form": "yer_elmasi/cig",
       "nutrients": [
         "iodine"
-      ]
+      ],
+      "extra": {
+        "la": 0.79,
+        "ala_fa": 0.21
+      }
     },
     {
       "id": "13007",
@@ -308,7 +347,11 @@
       "nutrients": [
         "iodine",
         "fiber"
-      ]
+      ],
+      "extra": {
+        "se": 1.1,
+        "folate_dfe": 12.1
+      }
     },
     {
       "id": "13020",
@@ -368,7 +411,14 @@
       "form": "murver/cig",
       "nutrients": [
         "iodine"
-      ]
+      ],
+      "extra": {
+        "fructose": 3.12,
+        "glucose": 3.15,
+        "la": 130.0,
+        "ala_fa": 110.0,
+        "vite": 1.0
+      }
     },
     {
       "id": "15026",
@@ -442,6 +492,38 @@
         "panto": 0.058,
         "b6": 0.019,
         "folate": 6.32
+      },
+      "limits": {
+        "sugars": "trace",
+        "fructose": 0.1,
+        "galactose": 0.1,
+        "glucose": 0.1,
+        "lactose": 0.1,
+        "maltose": 0.1,
+        "sucrose": 0.1,
+        "ash": 0.25,
+        "f4d0": 10.0,
+        "f6d0": 10.0,
+        "f10d0": 10.0,
+        "ala_fa": 10.0,
+        "aa_fa": 10.0,
+        "epa": 10.0,
+        "dha": 10.0,
+        "chloride": 20.0,
+        "se": 20.0,
+        "na": 5.0,
+        "vitk": 0.8,
+        "thiamin": 0.015,
+        "riboflavin": 0.01,
+        "niacin": 0.1
+      },
+      "extra": {
+        "f8d0": 10.0,
+        "f12d0": 30.0,
+        "f14d0": 40.0,
+        "f16d0": 190.0,
+        "f18d0": 80.0,
+        "la": 110.0
       }
     },
     {
@@ -478,6 +560,32 @@
         "panto": 0.29,
         "b6": 0.066,
         "folate": 23.1
+      },
+      "limits": {
+        "fructose": 0.1,
+        "galactose": 0.1,
+        "lactose": 0.1,
+        "maltose": 0.1,
+        "f4d0": 10.0,
+        "f6d0": 10.0,
+        "f8d0": 10.0,
+        "f10d0": 10.0,
+        "f12d0": 10.0,
+        "f14d0": 10.0,
+        "aa_fa": 10.0,
+        "epa": 10.0,
+        "dha": 10.0,
+        "chloride": 20.0,
+        "se": 20.0,
+        "na": 5.0,
+        "vite": 0.08,
+        "riboflavin": 0.01
+      },
+      "extra": {
+        "f16d0": 130.0,
+        "f18d0": 30.0,
+        "la": 290.0,
+        "ala_fa": 70.0
       }
     },
     {
@@ -490,7 +598,12 @@
         "chloride": 110.0,
         "na": 12.0
       },
-      "form": "arpa/kuru"
+      "form": "arpa/kuru",
+      "extra": {
+        "starch": 52.2,
+        "la": 820.0,
+        "ala_fa": 73.0
+      }
     },
     {
       "id": "9360",
@@ -502,7 +615,12 @@
         "chloride": 60.0,
         "na": 2.0
       },
-      "form": "sorgum/kuru"
+      "form": "sorgum/kuru",
+      "extra": {
+        "starch": 62.9,
+        "la": 440.0,
+        "ala_fa": 54.0
+      }
     },
     {
       "id": "9380",
@@ -534,7 +652,10 @@
       "nutrients": [
         "chloride",
         "iodine"
-      ]
+      ],
+      "extra": {
+        "la": 680.0
+      }
     },
     {
       "id": "9610",
@@ -549,7 +670,14 @@
       "form": "irmik/toz",
       "nutrients": [
         "iodine"
-      ]
+      ],
+      "extra": {
+        "la": 400.0,
+        "ala_fa": 28.0,
+        "aa_fa": 1.4,
+        "vite": 0.1,
+        "vitk": 30.0
+      }
     },
     {
       "id": "9690",
@@ -564,7 +692,14 @@
       "form": "bulgur/kuru",
       "nutrients": [
         "iodine"
-      ]
+      ],
+      "extra": {
+        "sucrose": 0.41,
+        "starch": 60.0,
+        "la": 500.0,
+        "ala_fa": 35.0,
+        "aa_fa": 2.2
+      }
     },
     {
       "id": "40052",
@@ -632,6 +767,31 @@
         "b6": 0.26,
         "folate": 17.2,
         "b12": 2.37
+      },
+      "limits": {
+        "carb_avail": "trace",
+        "f4d0": 10.0,
+        "f6d0": 10.0,
+        "f8d0": 10.0,
+        "f10d0": 10.0,
+        "f12d0": 10.0,
+        "iodine": 20.0,
+        "mn": 0.01,
+        "se": 20.0,
+        "retinol": 21.0,
+        "thiamin": 0.015,
+        "riboflavin": 0.01
+      },
+      "extra": {
+        "sugars": 0.0,
+        "f14d0": 200.0,
+        "f16d0": 870.0,
+        "f18d0": 180.0,
+        "la": 740.0,
+        "ala_fa": 160.0,
+        "aa_fa": 30.0,
+        "epa": 180.0,
+        "dha": 420.0
       }
     },
     {
@@ -671,6 +831,25 @@
         "b6": 0.47,
         "folate": 3.18,
         "b12": 8.6
+      },
+      "limits": {
+        "sugars": "trace",
+        "f4d0": "trace",
+        "f6d0": "trace",
+        "f8d0": "trace",
+        "f10d0": "trace",
+        "f12d0": "trace",
+        "bcarotene": "trace"
+      },
+      "extra": {
+        "carb_avail": 0.0,
+        "f14d0": 340.0,
+        "f16d0": 1920.0,
+        "f18d0": 400.0,
+        "la": 120.0,
+        "ala_fa": 380.0,
+        "epa": 1260.0,
+        "dha": 1840.0
       }
     },
     {
@@ -709,6 +888,20 @@
         "niacin": 1.2,
         "b6": 0.24,
         "folate": 7.0
+      },
+      "limits": {
+        "sugars": "trace"
+      },
+      "extra": {
+        "f12d0": 1.8,
+        "f14d0": 76.0,
+        "f16d0": 300.0,
+        "f18d0": 78.0,
+        "la": 61.0,
+        "ala_fa": 17.0,
+        "aa_fa": 22.0,
+        "epa": 24.0,
+        "dha": 140.0
       }
     },
     {
@@ -746,6 +939,24 @@
         "b6": 0.43,
         "folate": 5.0,
         "b12": 3.16
+      },
+      "limits": {
+        "carb_avail": "trace",
+        "cu": 0.1,
+        "mn": 0.1,
+        "bcarotene": 0.008
+      },
+      "extra": {
+        "sugars": 0.0,
+        "f12d0": 2.4,
+        "f14d0": 200.0,
+        "f16d0": 750.0,
+        "f18d0": 180.0,
+        "la": 320.0,
+        "ala_fa": 37.0,
+        "aa_fa": 10.0,
+        "epa": 310.0,
+        "dha": 560.0
       }
     },
     {
@@ -770,6 +981,17 @@
         "k": 35.0,
         "na": 540.0,
         "zn": 0.68
+      },
+      "extra": {
+        "carb_avail": 0.0,
+        "sugars": 0.0,
+        "f14d0": 370.0,
+        "f16d0": 1490.0,
+        "f18d0": 480.0,
+        "la": 290.0,
+        "ala_fa": 200.0,
+        "epa": 500.0,
+        "dha": 97.0
       }
     },
     {
@@ -789,7 +1011,10 @@
         "chloride",
         "iodine",
         "k2"
-      ]
+      ],
+      "extra": {
+        "aa_fa": 30.0
+      }
     },
     {
       "id": "22010",
@@ -838,6 +1063,20 @@
         "b6": 0.12,
         "folate": 44.0,
         "b12": 1.11
+      },
+      "extra": {
+        "galactose": 0.075,
+        "f8d0": 3.0,
+        "f10d0": 3.0,
+        "f12d0": 3.0,
+        "f14d0": 35.0,
+        "f16d0": 2350.0,
+        "f18d0": 570.0,
+        "la": 1200.0,
+        "ala_fa": 52.0,
+        "aa_fa": 100.0,
+        "epa": 4.2,
+        "dha": 32.0
       }
     },
     {
@@ -880,6 +1119,14 @@
         "b6": 0.14,
         "folate": 35.0,
         "b12": 0.71
+      },
+      "extra": {
+        "f4d0": 3.9,
+        "f8d0": 3.9,
+        "f14d0": 19.0,
+        "f16d0": 2180.0,
+        "f18d0": 790.0,
+        "dha": 58.0
       }
     },
     {
@@ -946,7 +1193,12 @@
       "nutrients": [
         "chloride",
         "iodine"
-      ]
+      ],
+      "extra": {
+        "sugars": 4.5,
+        "lactose": 4.5,
+        "la": 170.0
+      }
     },
     {
       "id": "19021",
@@ -961,7 +1213,12 @@
       "form": "sut_tozu/toz",
       "nutrients": [
         "iodine"
-      ]
+      ],
+      "extra": {
+        "lactose": 37.7,
+        "la": 560.0,
+        "ala_fa": 200.0
+      }
     },
     {
       "id": "19593",
@@ -1000,6 +1257,39 @@
         "folate_dfe": 7.05,
         "food_folate": 6.2,
         "b12": 0.15
+      },
+      "limits": {
+        "fructose": 0.08,
+        "maltose": 0.08,
+        "sucrose": 0.08,
+        "starch": 0.1,
+        "fiber": "trace",
+        "aa_fa": 2.0,
+        "epa": 2.0,
+        "dha": 2.0,
+        "cu": 0.02,
+        "fe": 0.25,
+        "mn": 0.02,
+        "bcarotene": 30.0,
+        "vitd": "trace",
+        "d3": 0.4,
+        "vite": 0.1,
+        "vitc": 2.0,
+        "niacin": 0.1,
+        "folic_acid": 1.0
+      },
+      "extra": {
+        "galactose": 0.7,
+        "f4d0": 64.0,
+        "f6d0": 39.0,
+        "f8d0": 20.0,
+        "f10d0": 46.0,
+        "f12d0": 55.0,
+        "f14d0": 180.0,
+        "f16d0": 510.0,
+        "f18d0": 120.0,
+        "la": 22.0,
+        "ala_fa": 11.0
       }
     },
     {
@@ -1034,6 +1324,44 @@
         "folate_dfe": 7.95,
         "food_folate": 7.1,
         "b12": 0.16
+      },
+      "limits": {
+        "fat": 0.1,
+        "fructose": 0.08,
+        "glucose": 0.08,
+        "maltose": 0.08,
+        "sucrose": 0.08,
+        "starch": 0.1,
+        "sfa": 0.15,
+        "mufa": 0.15,
+        "pufa": 0.15,
+        "f4d0": 150.0,
+        "f6d0": 150.0,
+        "f8d0": 150.0,
+        "f10d0": 150.0,
+        "f12d0": 150.0,
+        "f14d0": 150.0,
+        "f16d0": 150.0,
+        "f18d0": 150.0,
+        "la": 150.0,
+        "ala_fa": 150.0,
+        "aa_fa": 150.0,
+        "epa": 150.0,
+        "dha": 150.0,
+        "cu": 0.02,
+        "fe": 0.25,
+        "mn": 0.02,
+        "retinol": 16.0,
+        "bcarotene": 30.0,
+        "vitd": "trace",
+        "d3": 0.4,
+        "vite": 0.1,
+        "vitc": 2.0,
+        "niacin": 0.1,
+        "folic_acid": 1.0
+      },
+      "extra": {
+        "galactose": 0.65
       }
     },
     {
@@ -1074,6 +1402,34 @@
         "b6": 0.087,
         "folate": 20.0,
         "b12": 1.84
+      },
+      "limits": {
+        "carb_avail": "trace",
+        "sugars": "trace",
+        "fructose": 0.1,
+        "galactose": 0.1,
+        "glucose": 0.1,
+        "lactose": 0.1,
+        "maltose": 0.1,
+        "sucrose": 0.1,
+        "epa": 10.0,
+        "dha": 10.0,
+        "se": 10.0,
+        "vitc": "trace"
+      },
+      "extra": {
+        "fiber": 0.0,
+        "f4d0": 1110.0,
+        "f6d0": 710.0,
+        "f8d0": 430.0,
+        "f10d0": 720.0,
+        "f12d0": 900.0,
+        "f14d0": 3230.0,
+        "f16d0": 9320.0,
+        "f18d0": 2630.0,
+        "la": 350.0,
+        "ala_fa": 110.0,
+        "aa_fa": 20.0
       }
     },
     {
@@ -1113,6 +1469,29 @@
         "b6": 0.076,
         "folate": 16.0,
         "b12": 1.54
+      },
+      "limits": {
+        "carb_avail": "trace",
+        "fructose": 0.1,
+        "glucose": 0.1,
+        "lactose": 0.1,
+        "maltose": 0.1,
+        "sucrose": 0.1,
+        "se": 10.0
+      },
+      "extra": {
+        "sugars": 0.0,
+        "fiber": 0.0,
+        "f4d0": 990.0,
+        "f6d0": 460.0,
+        "f8d0": 300.0,
+        "f10d0": 590.0,
+        "f12d0": 490.0,
+        "f14d0": 2930.0,
+        "f16d0": 8020.0,
+        "f18d0": 2970.0,
+        "la": 250.0,
+        "ala_fa": 120.0
       }
     },
     {
@@ -1153,6 +1532,37 @@
         "folate_dfe": 17.4,
         "food_folate": 16.5,
         "b12": 0.93
+      },
+      "limits": {
+        "fructose": 0.1,
+        "galactose": 0.1,
+        "glucose": 0.1,
+        "maltose": 0.1,
+        "sucrose": 0.1,
+        "epa": 11.0,
+        "dha": 11.0,
+        "fe": 0.25,
+        "mn": 0.02,
+        "vitd": 0.6,
+        "d2": 0.1,
+        "d3": 0.5,
+        "niacin": 0.2,
+        "b6": 0.04,
+        "folic_acid": 1.0
+      },
+      "extra": {
+        "fiber": 0.0,
+        "f4d0": 820.0,
+        "f6d0": 540.0,
+        "f8d0": 270.0,
+        "f10d0": 630.0,
+        "f12d0": 730.0,
+        "f14d0": 2240.0,
+        "f16d0": 6140.0,
+        "f18d0": 2090.0,
+        "la": 370.0,
+        "ala_fa": 88.0,
+        "aa_fa": 26.0
       }
     },
     {
@@ -1197,6 +1607,29 @@
         "b6": 0.037,
         "folate": 7.0,
         "b12": 2.28
+      },
+      "limits": {
+        "fructose": 0.1,
+        "galactose": 0.1,
+        "glucose": 0.1,
+        "maltose": 0.1,
+        "sucrose": 0.1,
+        "epa": 10.0,
+        "dha": 10.0
+      },
+      "extra": {
+        "fiber": 0.0,
+        "f4d0": 620.0,
+        "f6d0": 410.0,
+        "f8d0": 260.0,
+        "f10d0": 480.0,
+        "f12d0": 600.0,
+        "f14d0": 1950.0,
+        "f16d0": 5430.0,
+        "f18d0": 1610.0,
+        "la": 340.0,
+        "ala_fa": 60.0,
+        "aa_fa": 20.0
       }
     },
     {
@@ -1208,6 +1641,12 @@
         "protein": 0.1,
         "carb_avail": 0.9,
         "sugars": 0.4
+      },
+      "limits": {
+        "fat": 0.5,
+        "fiber": "trace",
+        "ash": 0.1,
+        "sfa": 0.5
       }
     },
     {
@@ -1238,7 +1677,11 @@
       "form": "tereyagi/yag",
       "nutrients": [
         "k2"
-      ]
+      ],
+      "extra": {
+        "lactose": 0.73,
+        "starch": 0.088
+      }
     },
     {
       "id": "9621",
@@ -1253,7 +1696,16 @@
       "form": "bugday_kepegi/kuru",
       "nutrients": [
         "iodine"
-      ]
+      ],
+      "extra": {
+        "fructose": 0.48,
+        "glucose": 0.49,
+        "sucrose": 1.42,
+        "starch": 20.3,
+        "la": 2060.0,
+        "ala_fa": 140.0,
+        "aa_fa": 7.2
+      }
     },
     {
       "id": "11014",
@@ -1299,6 +1751,36 @@
         "b6": 0.14,
         "folate_dfe": 72.1,
         "food_folate": 72.1
+      },
+      "limits": {
+        "fat": 0.5,
+        "fructose": 0.2,
+        "lactose": 0.2,
+        "maltose": 0.2,
+        "sucrose": 0.2,
+        "starch": 0.35,
+        "sfa": 0.01,
+        "mufa": 0.01,
+        "pufa": 0.01,
+        "f4d0": 10.0,
+        "f6d0": 10.0,
+        "f8d0": 10.0,
+        "f10d0": 10.0,
+        "f12d0": 10.0,
+        "f14d0": 10.0,
+        "f16d0": 10.0,
+        "f18d0": 10.0,
+        "la": 10.0,
+        "ala_fa": 10.0,
+        "aa_fa": 10.0,
+        "epa": 10.0,
+        "dha": 10.0,
+        "iodine": 20.0,
+        "se": 20.0,
+        "vitd": 0.25,
+        "d2": 0.25,
+        "vitc": 0.5,
+        "niacin": 0.1
       }
     },
     {
@@ -1337,6 +1819,35 @@
         "b6": 0.091,
         "folate": 38.5,
         "b12": 0.019
+      },
+      "limits": {
+        "fructose": 0.1,
+        "galactose": 0.1,
+        "lactose": 0.1,
+        "maltose": 0.1,
+        "starch": 0.35,
+        "f4d0": 10.0,
+        "f6d0": 10.0,
+        "f8d0": 10.0,
+        "f10d0": 10.0,
+        "f12d0": 10.0,
+        "f14d0": 10.0,
+        "aa_fa": 10.0,
+        "epa": 10.0,
+        "dha": 10.0,
+        "chloride": 20.0,
+        "iodine": 20.0,
+        "se": 20.0,
+        "bcarotene": 5.0,
+        "vitd": 0.25,
+        "d2": 0.25,
+        "vitc": 0.5
+      },
+      "extra": {
+        "f16d0": 400.0,
+        "f18d0": 140.0,
+        "la": 2510.0,
+        "ala_fa": 240.0
       }
     }
   ]

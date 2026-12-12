@@ -1,3 +1,10 @@
+# 🫐 Besin Matriksi 1.1.2 Beta 96
+
+- Ana katalogda 229 besinin 258 biçimine 1.367 sayısal değer, ek kataloğa üç değer eklendi. Şalgamda ayrıca iki etiket değeri 100 mL üzerinden gösteriliyor.
+- 48 tarifte 807 amino asit değeri tahmin edildi. Sütlü latte ve yulaf sütlü cappuccino gibi içeceklerin porsiyonunu değiştirince bu miktarlar da değişir. Tahminler ≈ ile işaretli.
+- Ciqual kaynaklı 190 üst sınır ve 19 eser miktar bildirimi ayrıntılarda, karşılaştırmada ve CSV’de görünür. Etikette beyan edilen sıfırlar yuvarlamadan kaynaklanabilir.
+- Gün kurusu kayısının araştırma örneğinde enerji yaklaşık 273 kcal/100 g. Dovido ürününün etiket değeri ayrı tutuldu.
+
 # 🫐 Besin Matriksi 1.1.2 Beta 95
 
 - 479 besinin 586 tüketim biçimine 2.340 değer, Tam Katalog’daki 2.969 kayda 5.453 değer eklendi. Önceden kayıtlı miktarlar ve kaynaklar korundu.

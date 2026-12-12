@@ -9,17 +9,37 @@ export function scaleItem(item, grams) {
   for (const [k, x] of Object.entries(item.v)) { v[k] = x * f; s[k] = item.s[k]; }
   for (const [k, x] of Object.entries(item.alt || {})) alt[k] = x * f;
   for (const [k, x] of Object.entries(item.sd || {})) sd[k] = x * f;
+  // The two dried samples report proximate composition on one common mass basis.
+  const mixedEstimates = {};
+  if (['KUus-tr', 'RC-SICILY'].includes(item.study?.id) && v.carb == null &&
+      ['water', 'protein', 'fat', 'ash'].every(k => s[k] === 'S' && Number.isFinite(v[k]))) {
+    const remainder = grams - (v.water + v.protein + v.fat + v.ash);
+    if (remainder > 0) {
+      v.carb = remainder;
+      s.carb = 'd';
+      mixedEstimates.carb = true;
+      if (item.study.id === 'KUus-tr' && v.energy == null) {
+        // Atwater specific factors for dried apricot (USDA NDB 09032). No composition copied.
+        v.energy = 3.36 * v.protein + 8.37 * v.fat + 3.60 * remainder;
+        s.energy = 'd';
+        mixedEstimates.energy = true;
+      }
+    }
+  }
   addDerived(v, s);
   // Amino asit skoru için protein tabanı: amino asitlerle aynı kaynaktaki protein
   if (v.lys != null) {
     const basis = s.lys === 'i' && alt.protein != null ? alt.protein : v.protein;
     v._aaProtein = basis;
   }
-  const mixedEstimates = {};
   if (s.carb_avail === 'd' && (estimates.has(s.fiber) || estimates.has(s.carb))) mixedEstimates.carb_avail = true;
   if (s.salt === 'd' && estimates.has(s.na)) mixedEstimates.salt = true;
-  if (s.energy_kj === 'd' && estimates.has(s.energy)) mixedEstimates.energy_kj = true;
-  return { v, s, alt, sd, grams, n: 1, name: item.name, mixedEstimates };
+  if (s.energy_kj === 'd' && (estimates.has(s.energy) || mixedEstimates.energy)) mixedEstimates.energy_kj = true;
+  // Censored values stay outside numeric amounts and totals.
+  const limits = item.limits && Object.fromEntries(Object.entries(item.limits)
+    .filter(([k]) => v[k] == null)
+    .map(([k, bound]) => [k, bound === 'trace' ? bound : bound * f]));
+  return { v, s, alt, sd, ...(limits && { limits }), grams, n: 1, name: item.name, mixedEstimates };
 }
 
 function addDerived(v, s) {
